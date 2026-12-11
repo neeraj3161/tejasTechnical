@@ -131,7 +131,7 @@
       }
 
       .client-logo-grid > div {
-        min-height: 112px;
+        min-height: 136px;
       }
 
       .client-logo-item {
@@ -139,6 +139,16 @@
           transform 220ms ease,
           box-shadow 220ms ease,
           border-color 220ms ease;
+      }
+
+      .client-logo-grid .client-logo-item > img {
+        width: 56px;
+        height: 56px;
+      }
+
+      .client-logo-grid .client-logo-item > div img {
+        width: 44px;
+        height: 44px;
       }
 
       .client-logo-item:hover {
@@ -161,6 +171,31 @@
         filter: saturate(1.12);
       }
 
+      .sector-image-frame {
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        background: rgba(15, 23, 42, 0.6);
+      }
+
+      .sector-image {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        transition: transform 500ms ease;
+      }
+
+      .sector-card:hover .sector-image {
+        transform: scale(1.04);
+      }
+
+      .lifecycle-image-frame {
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        background: #e2e8f0;
+      }
+
       @keyframes infoImageFloat {
         0%,
         100% {
@@ -173,7 +208,7 @@
 
       @media (max-width: 639px) {
         .client-logo-grid > div {
-          min-height: 104px;
+          min-height: 128px;
         }
       }
 
@@ -845,9 +880,9 @@
                       </h2>
                     </div>
                     <img
-                      src="https://images.unsplash.com/photo-1513828583688-c52646e3b309?auto=format&fit=crop&w=120&q=80"
-                      alt=""
-                      class="info-image h-10 w-10 rounded-lg border border-sky-400/20"
+                      src="https://images.unsplash.com/photo-1513828583688-c52646e3b309?auto=format&fit=crop&w=320&q=85"
+                      alt="Industrial processing equipment"
+                      class="info-image h-14 w-14 sm:h-16 sm:w-16 rounded-xl border border-sky-400/20 object-cover"
                       loading="lazy"
                     />
                   </div>
@@ -1807,68 +1842,84 @@
 
                 <div class="mt-6 grid grid-cols-2 gap-3">
                   <div
-                    class="rounded-xl border border-slate-200 bg-slate-50 p-4"
+                    class="group overflow-hidden rounded-xl border border-slate-200 bg-slate-50"
                   >
-                    <img
-                      src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=120&q=80"
-                      alt=""
-                      class="info-image h-10 w-10 rounded-lg"
-                      loading="lazy"
-                    />
-                    <h3 class="mt-2 text-sm font-bold text-tts-navy">
-                      Front-End Design
-                    </h3>
-                    <p class="mt-1 text-xs text-slate-500">
-                      Feasibility, process simulation and FEED
-                    </p>
+                    <div class="lifecycle-image-frame">
+                      <img
+                        src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=720&q=85"
+                        alt="Engineer reviewing a process design"
+                        class="info-image h-full w-full object-cover"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div class="p-4">
+                      <h3 class="text-sm font-bold text-tts-navy">
+                        Front-End Design
+                      </h3>
+                      <p class="mt-1 text-xs text-slate-500">
+                        Feasibility, process simulation and FEED
+                      </p>
+                    </div>
                   </div>
                   <div
-                    class="rounded-xl border border-slate-200 bg-slate-50 p-4"
+                    class="group overflow-hidden rounded-xl border border-slate-200 bg-slate-50"
                   >
-                    <img
-                      src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=120&q=80"
-                      alt=""
-                      class="info-image h-10 w-10 rounded-lg"
-                      loading="lazy"
-                    />
-                    <h3 class="mt-2 text-sm font-bold text-tts-navy">
-                      Detailed Engineering
-                    </h3>
-                    <p class="mt-1 text-xs text-slate-500">
-                      Equipment, piping, civil and MEP design
-                    </p>
+                    <div class="lifecycle-image-frame">
+                      <img
+                        src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=720&q=85"
+                        alt="Detailed industrial engineering work"
+                        class="info-image h-full w-full object-cover"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div class="p-4">
+                      <h3 class="text-sm font-bold text-tts-navy">
+                        Detailed Engineering
+                      </h3>
+                      <p class="mt-1 text-xs text-slate-500">
+                        Equipment, piping, civil and MEP design
+                      </p>
+                    </div>
                   </div>
                   <div
-                    class="rounded-xl border border-slate-200 bg-slate-50 p-4"
+                    class="group overflow-hidden rounded-xl border border-slate-200 bg-slate-50"
                   >
-                    <img
-                      src="https://images.unsplash.com/photo-1581092335878-2d9ff86ca2bf?auto=format&fit=crop&w=120&q=80"
-                      alt=""
-                      class="info-image h-10 w-10 rounded-lg"
-                      loading="lazy"
-                    />
-                    <h3 class="mt-2 text-sm font-bold text-tts-navy">
-                      Implementation
-                    </h3>
-                    <p class="mt-1 text-xs text-slate-500">
-                      Vendor review, site support and erection
-                    </p>
+                    <div class="lifecycle-image-frame">
+                      <img
+                        src="https://images.unsplash.com/photo-1581092335878-2d9ff86ca2bf?auto=format&fit=crop&w=720&q=85"
+                        alt="Industrial plant implementation work"
+                        class="info-image h-full w-full object-cover"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div class="p-4">
+                      <h3 class="text-sm font-bold text-tts-navy">
+                        Implementation
+                      </h3>
+                      <p class="mt-1 text-xs text-slate-500">
+                        Vendor review, site support and erection
+                      </p>
+                    </div>
                   </div>
                   <div
-                    class="rounded-xl border border-slate-200 bg-slate-50 p-4"
+                    class="group overflow-hidden rounded-xl border border-slate-200 bg-slate-50"
                   >
-                    <img
-                      src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=120&q=80"
-                      alt=""
-                      class="info-image h-10 w-10 rounded-lg"
-                      loading="lazy"
-                    />
-                    <h3 class="mt-2 text-sm font-bold text-tts-navy">
-                      Startup & Training
-                    </h3>
-                    <p class="mt-1 text-xs text-slate-500">
-                      Commissioning, optimization and handover
-                    </p>
+                    <div class="lifecycle-image-frame">
+                      <img
+                        src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=720&q=85"
+                        alt="Technician commissioning process equipment"
+                        class="info-image h-full w-full object-cover"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div class="p-4">
+                      <h3 class="text-sm font-bold text-tts-navy">
+                        Startup & Training
+                      </h3>
+                      <p class="mt-1 text-xs text-slate-500">
+                        Commissioning, optimization and handover
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -2072,126 +2123,150 @@
 
             <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               <div
-                class="reveal-up bg-tts-navyLight border border-slate-700/80 rounded-2xl p-6 hover:border-tts-teal/60 transition"
+                class="sector-card reveal-up group overflow-hidden bg-tts-navyLight border border-slate-700/80 rounded-2xl hover:border-tts-teal/60 transition"
               >
-                <img
-                  src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=160&q=80"
-                  alt=""
-                  class="info-image mb-4 h-14 w-14 rounded-xl object-cover ring-1 ring-white/15"
-                  loading="lazy"
-                />
-                <h3 class="text-lg font-bold text-white">
-                  Specialty & Agrochemicals
-                </h3>
-                <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-                  Alkylated phenols (PTBP, OTBP, 2,4/2,6-DTBP), chlorinated
-                  phenols, chloro-toluenes, oxalic acid, weedicides,
-                  Bis-pyribac, 2-Coumarone, and export-grade agro-intermediates.
-                </p>
+                <div class="sector-image-frame">
+                  <img
+                    src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=900&q=85"
+                    alt="Specialty chemical laboratory"
+                    class="sector-image"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="p-6">
+                  <h3 class="text-lg font-bold text-white">
+                    Specialty & Agrochemicals
+                  </h3>
+                  <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                    Alkylated phenols (PTBP, OTBP, 2,4/2,6-DTBP), chlorinated
+                    phenols, chloro-toluenes, oxalic acid, weedicides,
+                    Bis-pyribac, 2-Coumarone, and export-grade agro-intermediates.
+                  </p>
+                </div>
               </div>
 
               <div
-                class="reveal-up bg-tts-navyLight border border-slate-700/80 rounded-2xl p-6 hover:border-tts-teal/60 transition"
+                class="sector-card reveal-up group overflow-hidden bg-tts-navyLight border border-slate-700/80 rounded-2xl hover:border-tts-teal/60 transition"
                 style="transition-delay: 60ms"
               >
-                <img
-                  src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=160&q=80"
-                  alt=""
-                  class="info-image mb-4 h-14 w-14 rounded-xl object-cover ring-1 ring-white/15"
-                  loading="lazy"
-                />
-                <h3 class="text-lg font-bold text-white">
-                  Oleochemicals & Fatty Acids
-                </h3>
-                <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-                  High-pressure fat splitters (25–250 TPD), fatty acid
-                  fractionation (C6–C18, Erucic acid), fatty alcohol plants
-                  (45,000 TPA), USP glycerin distillation, stearic acid
-                  hydrogenation, and soya lecithin plants.
-                </p>
+                <div class="sector-image-frame">
+                  <img
+                    src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=900&q=85"
+                    alt="Industrial processing equipment"
+                    class="sector-image"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="p-6">
+                  <h3 class="text-lg font-bold text-white">
+                    Oleochemicals & Fatty Acids
+                  </h3>
+                  <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                    High-pressure fat splitters (25–250 TPD), fatty acid
+                    fractionation (C6–C18, Erucic acid), fatty alcohol plants
+                    (45,000 TPA), USP glycerin distillation, stearic acid
+                    hydrogenation, and soya lecithin plants.
+                  </p>
+                </div>
               </div>
 
               <div
-                class="reveal-up bg-tts-navyLight border border-slate-700/80 rounded-2xl p-6 hover:border-tts-teal/60 transition"
+                class="sector-card reveal-up group overflow-hidden bg-tts-navyLight border border-slate-700/80 rounded-2xl hover:border-tts-teal/60 transition"
                 style="transition-delay: 120ms"
               >
-                <img
-                  src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=160&q=80"
-                  alt=""
-                  class="info-image mb-4 h-14 w-14 rounded-xl object-cover ring-1 ring-white/15"
-                  loading="lazy"
-                />
-                <h3 class="text-lg font-bold text-white">
-                  API, Bulk Drugs & Solvent Recovery
-                </h3>
-                <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-                  PLC-automated multipurpose solvent recovery systems for
-                  pharma-grade IPA, Acetone, Methanol, Ethanol, DMF, DMSO, DMAC,
-                  and THF-Toluene, plus catalytic reductive amination units.
-                </p>
+                <div class="sector-image-frame">
+                  <img
+                    src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=85"
+                    alt="Pharmaceutical production environment"
+                    class="sector-image"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="p-6">
+                  <h3 class="text-lg font-bold text-white">
+                    API, Bulk Drugs & Solvent Recovery
+                  </h3>
+                  <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                    PLC-automated multipurpose solvent recovery systems for
+                    pharma-grade IPA, Acetone, Methanol, Ethanol, DMF, DMSO, DMAC,
+                    and THF-Toluene, plus catalytic reductive amination units.
+                  </p>
+                </div>
               </div>
 
               <div
-                class="reveal-up bg-tts-navyLight border border-slate-700/80 rounded-2xl p-6 hover:border-tts-teal/60 transition"
+                class="sector-card reveal-up group overflow-hidden bg-tts-navyLight border border-slate-700/80 rounded-2xl hover:border-tts-teal/60 transition"
                 style="transition-delay: 180ms"
               >
-                <img
-                  src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=160&q=80"
-                  alt=""
-                  class="info-image mb-4 h-14 w-14 rounded-xl object-cover ring-1 ring-white/15"
-                  loading="lazy"
-                />
-                <h3 class="text-lg font-bold text-white">
-                  Petrochemicals & Aromatics
-                </h3>
-                <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-                  BTX, naphthalene, heavy aromatics distillation, NMP
-                  liquid-liquid extraction for paraffin dearomatization, MTBE
-                  cracking/extraction, LAB column revamps, and 2,000 TPD
-                  refinery units.
-                </p>
+                <div class="sector-image-frame">
+                  <img
+                    src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=900&q=85"
+                    alt="Petrochemical plant equipment"
+                    class="sector-image"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="p-6">
+                  <h3 class="text-lg font-bold text-white">
+                    Petrochemicals & Aromatics
+                  </h3>
+                  <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                    BTX, naphthalene, heavy aromatics distillation, NMP
+                    liquid-liquid extraction for paraffin dearomatization, MTBE
+                    cracking/extraction, LAB column revamps, and 2,000 TPD
+                    refinery units.
+                  </p>
+                </div>
               </div>
 
               <div
-                class="reveal-up bg-tts-navyLight border border-slate-700/80 rounded-2xl p-6 hover:border-tts-teal/60 transition"
+                class="sector-card reveal-up group overflow-hidden bg-tts-navyLight border border-slate-700/80 rounded-2xl hover:border-tts-teal/60 transition"
                 style="transition-delay: 240ms"
               >
-                <img
-                  src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=160&q=80"
-                  alt=""
-                  class="info-image mb-4 h-14 w-14 rounded-xl object-cover ring-1 ring-white/15"
-                  loading="lazy"
-                />
-                <h3 class="text-lg font-bold text-white">
-                  Perfumery & Aroma Chemicals
-                </h3>
-                <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-                  High-vacuum fractionation with falling film reboilers for
-                  Menthol crystals, Camphor, Terpineol, Alpha-Pinene, Iso-E
-                  Super, Dihydromyrcenol, Ionones, and Castor oil cracking to
-                  Undecylenic acid.
-                </p>
+                <div class="sector-image-frame">
+                  <img
+                    src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=900&q=85"
+                    alt="Botanical ingredients used in aroma chemicals"
+                    class="sector-image"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="p-6">
+                  <h3 class="text-lg font-bold text-white">
+                    Perfumery & Aroma Chemicals
+                  </h3>
+                  <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                    High-vacuum fractionation with falling film reboilers for
+                    Menthol crystals, Camphor, Terpineol, Alpha-Pinene, Iso-E
+                    Super, Dihydromyrcenol, Ionones, and Castor oil cracking to
+                    Undecylenic acid.
+                  </p>
+                </div>
               </div>
 
               <div
-                class="reveal-up bg-tts-navyLight border border-slate-700/80 rounded-2xl p-6 hover:border-tts-teal/60 transition"
+                class="sector-card reveal-up group overflow-hidden bg-tts-navyLight border border-slate-700/80 rounded-2xl hover:border-tts-teal/60 transition"
                 style="transition-delay: 300ms"
               >
-                <img
-                  src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=160&q=80"
-                  alt=""
-                  class="info-image mb-4 h-14 w-14 rounded-xl object-cover ring-1 ring-white/15"
-                  loading="lazy"
-                />
-                <h3 class="text-lg font-bold text-white">
-                  Fertilizers & Gas Scrubbing
-                </h3>
-                <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-                  Ammonia plant CO2 absorbers & strippers (Benfield, GV,
-                  MEA/DEA/MDEA), 3.5m–6.0m diameter H2S spray scrubbers,
-                  HCl/HF/NOx/Phosgene abatement towers, and Air Separation
-                  direct contact coolers.
-                </p>
+                <div class="sector-image-frame">
+                  <img
+                    src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=900&q=85"
+                    alt="Industrial power and gas processing infrastructure"
+                    class="sector-image"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="p-6">
+                  <h3 class="text-lg font-bold text-white">
+                    Fertilizers & Gas Scrubbing
+                  </h3>
+                  <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                    Ammonia plant CO2 absorbers & strippers (Benfield, GV,
+                    MEA/DEA/MDEA), 3.5m–6.0m diameter H2S spray scrubbers,
+                    HCl/HF/NOx/Phosgene abatement towers, and Air Separation
+                    direct contact coolers.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
