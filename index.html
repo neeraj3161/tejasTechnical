@@ -1,0 +1,3739 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Tejas Technical Services | Consultants for Chemical Process Industry
+    </title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono for technical specs -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              mono: ["JetBrains Mono", "monospace"],
+            },
+            colors: {
+              tts: {
+                navy: "#0B192C",
+                navyLight: "#132742",
+                teal: "#1EA1B2",
+                tealDark: "#167F8D",
+                tealLight: "#E6F6F8",
+                slate: "#334155",
+                surface: "#F8FAFC",
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* Subtle Blueprint / Engineering Grid Background */
+      .blueprint-grid {
+        background-color: #0b192c;
+        background-image:
+          linear-gradient(rgba(30, 161, 178, 0.08) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(30, 161, 178, 0.08) 1px, transparent 1px),
+          linear-gradient(rgba(30, 161, 178, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(30, 161, 178, 0.04) 1px, transparent 1px);
+        background-size:
+          80px 80px,
+          80px 80px,
+          16px 16px,
+          16px 16px;
+        background-position: -1px -1px;
+      }
+
+      .light-grid {
+        background-color: #f8fafc;
+        background-image:
+          linear-gradient(rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+        background-size: 32px 32px;
+      }
+
+      /* Smooth Page Transitions */
+      .page-section {
+        display: none;
+        animation: fadeSlideIn 0.28s ease-out forwards;
+      }
+      .page-section.active {
+        display: block;
+      }
+
+      @keyframes fadeSlideIn {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Strict Desktop Hamburger Hide Rule */
+      @media (min-width: 1024px) {
+        #mobile-menu-btn,
+        #mobile-menu {
+          display: none !important;
+        }
+      }
+
+      /* Scroll Reveal Animations */
+      .reveal-up,
+      .reveal-left,
+      .reveal-right,
+      .reveal-scale {
+        opacity: 0;
+        transition:
+          opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        will-change: opacity, transform;
+      }
+
+      .reveal-up {
+        transform: translateY(28px);
+      }
+
+      .reveal-left {
+        transform: translateX(-28px);
+      }
+
+      .reveal-right {
+        transform: translateX(28px);
+      }
+
+      .reveal-scale {
+        transform: scale(0.95);
+      }
+
+      .reveal-visible {
+        opacity: 1 !important;
+        transform: translate(0, 0) scale(1) !important;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0b192c;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #1ea1b2;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen selection:bg-tts-teal selection:text-white"
+  >
+    <!-- TOP UTILITY BAR -->
+    <div class="bg-tts-navy text-slate-300 text-xs border-b border-slate-800">
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2"
+      >
+        <div class="flex flex-wrap items-center gap-4">
+          <span class="inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-location-dot text-tts-teal"></i>
+            Thane (W) 400601, Maharashtra, India
+          </span>
+          <a
+            href="mailto:project@tejastechnical.com"
+            class="inline-flex items-center gap-1.5 hover:text-tts-teal transition"
+          >
+            <i class="fa-solid fa-envelope text-tts-teal"></i>
+            project@tejastechnical.com
+          </a>
+        </div>
+        <div class="flex items-center gap-4 font-mono">
+          <a href="tel:+919820064920" class="hover:text-white transition"
+            ><i class="fa-solid fa-phone text-tts-teal mr-1"></i>+91 98200
+            64920</a
+          >
+          <span class="text-slate-600">|</span>
+          <a href="tel:+919960891890" class="hover:text-white transition"
+            >+91 99608 91890</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- STICKY CORPORATE NAVIGATION HEADER -->
+    <header
+      class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20">
+          <!-- Brand Logo & Name -->
+          <button
+            onclick="navigateTo('home')"
+            class="flex items-center gap-3.5 text-left group focus:outline-none"
+          >
+            <!-- Custom SVG TTS Logo matching Teal Double-Oval Ring -->
+            <div
+              class="w-16 h-11 flex-shrink-0 transition-transform duration-300 group-hover:scale-105"
+            >
+              <svg
+                viewBox="0 0 220 140"
+                class="w-full h-full"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-label="TTS Logo"
+              >
+                <!-- Outer Swirl Arcs -->
+                <path
+                  d="M 85 12 C 30 22, 4 62, 14 98 C 22 124, 56 138, 96 138 C 64 132, 34 116, 26 90 C 17 58, 42 26, 85 12 Z"
+                  fill="#1EA1B2"
+                />
+                <path
+                  d="M 135 128 C 190 118, 216 78, 206 42 C 198 16, 164 2, 124 2 C 156 8, 186 24, 194 50 C 203 82, 178 114, 135 128 Z"
+                  fill="#1EA1B2"
+                />
+                <!-- Inner Continuous Oval Ring -->
+                <ellipse
+                  cx="110"
+                  cy="70"
+                  rx="78"
+                  ry="52"
+                  fill="none"
+                  stroke="#1EA1B2"
+                  stroke-width="8.5"
+                  transform="rotate(-8 110 70)"
+                />
+                <!-- Bold Geometric TTS Lettering -->
+                <g fill="#1EA1B2">
+                  <!-- First T -->
+                  <path
+                    d="M 54 53 L 91 53 L 88 62 L 77 62 L 77 89 L 66 89 L 66 62 L 51 62 Z"
+                  />
+                  <!-- Second T -->
+                  <path
+                    d="M 94 53 L 131 53 L 128 62 L 117 62 L 117 89 L 106 89 L 106 62 L 91 62 Z"
+                  />
+                  <!-- S -->
+                  <path
+                    d="M 166 53 L 143 53 C 136 53, 132 57, 132 63 C 132 69, 136 73, 143 73 L 154 73 C 156 73, 157 74, 157 76 C 157 78, 156 79, 154 79 L 132 79 L 129 89 L 156 89 C 164 89, 169 84, 169 77 C 169 70, 164 66, 156 66 L 146 66 C 144 66, 143 65, 143 63.5 C 143 62, 144 61, 146 61 L 163 61 Z"
+                  />
+                </g>
+              </svg>
+            </div>
+            <div>
+              <span
+                class="block text-base sm:text-lg font-extrabold tracking-tight text-tts-navy leading-none"
+              >
+                TEJAS TECHNICAL SERVICES
+              </span>
+              <span
+                class="block text-[11px] sm:text-xs font-semibold text-tts-teal tracking-wider uppercase mt-1"
+              >
+                Chemical Process Consultants • Est. 1992
+              </span>
+            </div>
+          </button>
+
+          <!-- Desktop Navigation Links -->
+          <nav class="hidden lg:flex items-center gap-1" id="desktop-nav">
+            <button
+              data-nav="home"
+              onclick="navigateTo('home')"
+              class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold transition"
+            >
+              Home
+            </button>
+            <button
+              data-nav="about"
+              onclick="navigateTo('about')"
+              class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold transition"
+            >
+              About & Leadership
+            </button>
+            <button
+              data-nav="capabilities"
+              onclick="navigateTo('capabilities')"
+              class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold transition"
+            >
+              Capabilities & Software
+            </button>
+            <button
+              data-nav="projects"
+              onclick="navigateTo('projects')"
+              class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold transition"
+            >
+              Projects & Clients
+            </button>
+            <button
+              data-nav="gallery"
+              onclick="navigateTo('gallery')"
+              class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold transition"
+            >
+              Gallery
+            </button>
+            <button
+              data-nav="contact"
+              onclick="navigateTo('contact')"
+              class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold transition"
+            >
+              Contact
+            </button>
+          </nav>
+
+          <!-- Header Brochure PPT Download CTA + Mobile Menu Toggle -->
+          <div class="flex items-center gap-2.5">
+            <button
+              onclick="downloadCompanyBrochure()"
+              class="inline-flex items-center gap-2 bg-tts-teal hover:bg-tts-tealDark text-white font-semibold text-xs sm:text-sm px-3.5 sm:px-4 py-2.5 rounded-lg shadow-sm hover:shadow transition cursor-pointer"
+            >
+              <i class="fa-solid fa-file-powerpoint text-sm"></i>
+              <span class="hidden sm:inline">Download Brochure (PPT)</span>
+              <span class="sm:hidden">Brochure</span>
+            </button>
+
+            <button
+              id="mobile-menu-btn"
+              onclick="toggleMobileMenu()"
+              class="lg:hidden p-2.5 rounded-lg text-slate-700 hover:bg-slate-100 focus:outline-none"
+              aria-label="Open Navigation Menu"
+            >
+              <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div
+        id="mobile-menu"
+        class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-1 shadow-lg"
+      >
+        <button
+          data-nav="home"
+          onclick="navigateTo('home')"
+          class="mobile-nav-btn block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold"
+        >
+          Home
+        </button>
+        <button
+          data-nav="about"
+          onclick="navigateTo('about')"
+          class="mobile-nav-btn block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold"
+        >
+          About & Leadership
+        </button>
+        <button
+          data-nav="capabilities"
+          onclick="navigateTo('capabilities')"
+          class="mobile-nav-btn block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold"
+        >
+          Capabilities & Software
+        </button>
+        <button
+          data-nav="projects"
+          onclick="navigateTo('projects')"
+          class="mobile-nav-btn block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold"
+        >
+          Projects & Clients
+        </button>
+        <button
+          data-nav="gallery"
+          onclick="navigateTo('gallery')"
+          class="mobile-nav-btn block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold"
+        >
+          Gallery (Photo Slots)
+        </button>
+        <button
+          data-nav="contact"
+          onclick="navigateTo('contact')"
+          class="mobile-nav-btn block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold"
+        >
+          Contact & Inquiry
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN MULTI-PAGE CONTENT CONTAINER -->
+    <main class="flex-grow">
+      <!-- =====================================================================
+         PAGE 1: HOME PAGE
+    ====================================================================== -->
+      <section id="page-home" class="page-section active">
+        <!-- Industrial Hero Section -->
+        <div class="blueprint-grid text-white relative overflow-hidden">
+          <!-- Chemical Process Factory & Distillation Towers Backdrop Image -->
+          <img
+            src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1920&q=85"
+            onerror="
+              this.onerror = null;
+              this.src =
+                'https://placehold.co/1920x900/0B192C/1EA1B2?text=Chemical+Process+Plant+%26+Distillation+Towers';
+            "
+            alt="Chemical Process Plant and Fractionating Distillation Columns"
+            class="absolute inset-0 w-full h-full object-cover object-center opacity-35 pointer-events-none"
+          />
+          <!-- Deep Navy Gradient Overlay for High Text Contrast -->
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-[#0B192C]/95 via-[#0B192C]/80 to-[#0B192C]/60 pointer-events-none"
+          ></div>
+
+          <!-- Technical accent circle -->
+          <div
+            class="absolute -right-24 -top-24 w-96 h-96 rounded-full border border-tts-teal/20 pointer-events-none"
+          ></div>
+          <div
+            class="absolute -right-12 -top-12 w-72 h-72 rounded-full border border-dashed border-tts-teal/20 pointer-events-none"
+          ></div>
+
+          <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative z-10"
+          >
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+              <div class="lg:col-span-7 space-y-6">
+                <div
+                  class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-tts-teal/15 border border-tts-teal/40 text-tts-teal text-xs font-mono uppercase tracking-wider"
+                >
+                  <span
+                    class="w-2 h-2 rounded-full bg-tts-teal animate-pulse"
+                  ></span>
+                  Founded 1992 • Dr. Satish R. Bhutada (Ph.D., U.D.C.T. / ICT
+                  Mumbai)
+                </div>
+
+                <h1
+                  class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight"
+                >
+                  TEJAS TECHNICAL SERVICES
+                  <span
+                    class="block text-tts-teal text-xl sm:text-3xl font-bold mt-2"
+                  >
+                    Consultants for Chemical Process Industry
+                  </span>
+                </h1>
+
+                <p
+                  class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl"
+                >
+                  Delivering rigorous Basic & Detailed Process Engineering,
+                  high-efficiency Mass Transfer Column design, Multiphase Jet
+                  Loop Reactors, and turnkey plant capacity revamps for leading
+                  chemical, pharmaceutical, oleochemical, and petrochemical
+                  enterprises across India and worldwide.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-4 pt-2">
+                  <button
+                    onclick="downloadCompanyBrochure()"
+                    class="inline-flex items-center gap-2.5 bg-tts-teal hover:bg-tts-tealDark text-white font-bold px-6 py-3.5 rounded-xl shadow-lg shadow-tts-teal/25 transition cursor-pointer"
+                  >
+                    <i class="fa-solid fa-file-powerpoint text-lg"></i>
+                    Download Company Brochure (PPT)
+                  </button>
+                  <button
+                    onclick="navigateTo('projects')"
+                    class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold px-6 py-3.5 rounded-xl transition cursor-pointer"
+                  >
+                    Explore 100+ Client Projects
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Right Engineering Spec Card -->
+              <div class="lg:col-span-5 reveal-right">
+                <div
+                  class="bg-tts-navyLight/90 backdrop-blur border border-slate-700/80 rounded-2xl p-6 sm:p-8 shadow-2xl"
+                >
+                  <div
+                    class="flex items-center justify-between border-b border-slate-700 pb-4 mb-6"
+                  >
+                    <div>
+                      <p
+                        class="text-xs font-mono text-tts-teal uppercase tracking-wider"
+                      >
+                        Engineering Credentials
+                      </p>
+                      <h2 class="text-lg font-bold text-white mt-0.5">
+                        Proven Industrial Track Record
+                      </h2>
+                    </div>
+                    <i class="fa-solid fa-industry text-2xl text-tts-teal"></i>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-4">
+                    <div
+                      class="bg-tts-navy/80 border border-slate-800 p-4 rounded-xl"
+                    >
+                      <div
+                        class="text-2xl sm:text-3xl font-extrabold text-tts-teal font-mono counter-metric"
+                        data-target="1992"
+                        data-suffix=""
+                      >
+                        1992
+                      </div>
+                      <div class="text-xs text-slate-300 font-medium mt-1">
+                        Year Established by Dr. Satish R. Bhutada
+                      </div>
+                    </div>
+                    <div
+                      class="bg-tts-navy/80 border border-slate-800 p-4 rounded-xl"
+                    >
+                      <div
+                        class="text-2xl sm:text-3xl font-extrabold text-white font-mono counter-metric"
+                        data-target="350"
+                        data-suffix="+"
+                      >
+                        350+
+                      </div>
+                      <div class="text-xs text-slate-300 font-medium mt-1">
+                        Fractionating Columns Designed & Commissioned
+                      </div>
+                    </div>
+                    <div
+                      class="bg-tts-navy/80 border border-slate-800 p-4 rounded-xl"
+                    >
+                      <div
+                        class="text-2xl sm:text-3xl font-extrabold text-white font-mono counter-metric"
+                        data-target="30"
+                        data-suffix="+"
+                      >
+                        30+
+                      </div>
+                      <div class="text-xs text-slate-300 font-medium mt-1">
+                        Jet Loop & Gas-Inducing Reactors Engineered
+                      </div>
+                    </div>
+                    <div
+                      class="bg-tts-navy/80 border border-slate-800 p-4 rounded-xl"
+                    >
+                      <div
+                        class="text-2xl sm:text-3xl font-extrabold text-tts-teal font-mono counter-metric"
+                        data-target="100"
+                        data-suffix="+"
+                      >
+                        100+
+                      </div>
+                      <div class="text-xs text-slate-300 font-medium mt-1">
+                        Domestic & Overseas Industrial Clients
+                      </div>
+                    </div>
+                  </div>
+
+                  <div
+                    class="mt-6 pt-4 border-t border-slate-700/80 flex items-center justify-between text-xs text-slate-400 font-mono"
+                  >
+                    <span>ASME • TEMA • API • ASPEN HYSYS</span>
+                    <span class="text-tts-teal">ISO-Grade Precision</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured Client Trust Bar -->
+        <div class="bg-white border-b border-slate-200 py-8">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p
+              class="text-center text-xs font-mono uppercase tracking-widest text-slate-500 mb-5"
+            >
+              Trusted Engineering Partner for Industry Leaders Across India,
+              Middle East & Southeast Asia
+            </p>
+            <div
+              class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 text-center"
+            >
+              <div
+                class="px-3 py-2.5 rounded-lg bg-slate-50 border border-slate-200/80 text-xs font-bold text-slate-700"
+              >
+                Reliance Industries
+              </div>
+              <div
+                class="px-3 py-2.5 rounded-lg bg-slate-50 border border-slate-200/80 text-xs font-bold text-slate-700"
+              >
+                Aditya Birla / Grasim
+              </div>
+              <div
+                class="px-3 py-2.5 rounded-lg bg-slate-50 border border-slate-200/80 text-xs font-bold text-slate-700"
+              >
+                Godrej Industries
+              </div>
+              <div
+                class="px-3 py-2.5 rounded-lg bg-slate-50 border border-slate-200/80 text-xs font-bold text-slate-700"
+              >
+                Vinati Organics
+              </div>
+              <div
+                class="px-3 py-2.5 rounded-lg bg-slate-50 border border-slate-200/80 text-xs font-bold text-slate-700"
+              >
+                Navin Fluorine
+              </div>
+              <div
+                class="px-3 py-2.5 rounded-lg bg-slate-50 border border-slate-200/80 text-xs font-bold text-slate-700"
+              >
+                Piramal Pharma
+              </div>
+              <div
+                class="px-3 py-2.5 rounded-lg bg-slate-50 border border-slate-200/80 text-xs font-bold text-slate-700"
+              >
+                Aarti Group
+              </div>
+              <div
+                class="px-3 py-2.5 rounded-lg bg-slate-50 border border-slate-200/80 text-xs font-bold text-slate-700"
+              >
+                Unilever Oleochemicals
+              </div>
+              <div
+                class="px-3 py-2.5 rounded-lg bg-slate-50 border border-slate-200/80 text-xs font-bold text-slate-700"
+              >
+                SRF Limited
+              </div>
+              <div
+                class="px-3 py-2.5 rounded-lg bg-slate-50 border border-slate-200/80 text-xs font-bold text-slate-700"
+              >
+                Laxmi Organics
+              </div>
+              <div
+                class="px-3 py-2.5 rounded-lg bg-slate-50 border border-slate-200/80 text-xs font-bold text-slate-700"
+              >
+                Indian Oil (IOC)
+              </div>
+              <div
+                class="px-3 py-2.5 rounded-lg bg-slate-50 border border-slate-200/80 text-xs font-bold text-slate-700"
+              >
+                RCF & IFFCO
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Core Engineering Pillars -->
+        <div class="py-16 lg:py-20 light-grid">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+              <span
+                class="text-xs font-mono font-semibold uppercase tracking-wider text-tts-teal"
+                >Core Process Capabilities</span
+              >
+              <h2
+                class="text-2xl sm:text-4xl font-extrabold text-tts-navy mt-1"
+              >
+                Specialized Unit Operations & Reactor Engineering
+              </h2>
+              <p class="text-slate-600 mt-3 text-base">
+                We combine fundamental chemical engineering research from
+                U.D.C.T. (ICT Mumbai) with three decades of commercial plant
+                commissioning to deliver robust, cost-optimized designs.
+              </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+              <!-- Pillar 1 -->
+              <div
+                class="reveal-up bg-white rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between"
+              >
+                <div>
+                  <div
+                    class="w-12 h-12 rounded-xl bg-tts-tealLight text-tts-teal flex items-center justify-center text-xl mb-5"
+                  >
+                    <i class="fa-solid fa-tower-observation"></i>
+                  </div>
+                  <h3 class="text-xl font-bold text-tts-navy">
+                    Mass Transfer Systems
+                  </h3>
+                  <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+                    Hydraulic & process design of binary, multi-component,
+                    azeotropic, and extractive distillation columns,
+                    absorption/stripping towers, scrubbing systems, and
+                    liquid-liquid extraction (LLE) units.
+                  </p>
+                  <ul class="mt-4 space-y-2 text-xs text-slate-700 font-medium">
+                    <li class="flex items-center gap-2">
+                      <i class="fa-solid fa-check text-tts-teal"></i> Random &
+                      Structured Packings (Norton, Montz, Raschig, Sulzer)
+                    </li>
+                    <li class="flex items-center gap-2">
+                      <i class="fa-solid fa-check text-tts-teal"></i> Bubble
+                      Cap, Sieve & Valve Trays + High-Efficiency Internals
+                    </li>
+                  </ul>
+                </div>
+                <button
+                  onclick="navigateTo('capabilities')"
+                  class="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-tts-teal hover:text-tts-tealDark"
+                >
+                  View Column Capabilities
+                  <i class="fa-solid fa-arrow-right text-xs"></i>
+                </button>
+              </div>
+
+              <!-- Pillar 2 -->
+              <div
+                class="reveal-up bg-white rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between"
+                style="transition-delay: 100ms"
+              >
+                <div>
+                  <div
+                    class="w-12 h-12 rounded-xl bg-tts-tealLight text-tts-teal flex items-center justify-center text-xl mb-5"
+                  >
+                    <i class="fa-solid fa-atom"></i>
+                  </div>
+                  <h3 class="text-xl font-bold text-tts-navy">
+                    Multiphase Reactor Engineering
+                  </h3>
+                  <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+                    Custom engineering of Buss-type Jet Loop Reactors,
+                    gas-inducing stirred tank reactors, and fixed-bed catalytic
+                    reactors for high-pressure gas-liquid-solid reactions up to
+                    40 bar.
+                  </p>
+                  <ul class="mt-4 space-y-2 text-xs text-slate-700 font-medium">
+                    <li class="flex items-center gap-2">
+                      <i class="fa-solid fa-check text-tts-teal"></i>
+                      Nitro-to-Amino Reduction & Benzene Ring Hydrogenation
+                    </li>
+                    <li class="flex items-center gap-2">
+                      <i class="fa-solid fa-check text-tts-teal"></i>
+                      Chlorination, Ethoxylation, Oxidation & Reductive
+                      Amination
+                    </li>
+                  </ul>
+                </div>
+                <button
+                  onclick="navigateTo('capabilities')"
+                  class="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-tts-teal hover:text-tts-tealDark"
+                >
+                  View Reactor Engineering
+                  <i class="fa-solid fa-arrow-right text-xs"></i>
+                </button>
+              </div>
+
+              <!-- Pillar 3 -->
+              <div
+                class="reveal-up bg-white rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between"
+                style="transition-delay: 200ms"
+              >
+                <div>
+                  <div
+                    class="w-12 h-12 rounded-xl bg-tts-tealLight text-tts-teal flex items-center justify-center text-xl mb-5"
+                  >
+                    <i class="fa-solid fa-fire-burner"></i>
+                  </div>
+                  <h3 class="text-xl font-bold text-tts-navy">
+                    Heat Transfer & Turnkey EPCM
+                  </h3>
+                  <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+                    Thermal & mechanical design of Shell & Tube heat exchangers,
+                    falling film reboilers, multi-effect evaporators, dryers,
+                    and complete Basic & Detailed Engineering packages.
+                  </p>
+                  <ul class="mt-4 space-y-2 text-xs text-slate-700 font-medium">
+                    <li class="flex items-center gap-2">
+                      <i class="fa-solid fa-check text-tts-teal"></i> Complete
+                      PFD, P&ID, Heat & Mass Balance, ASME/TEMA Codes
+                    </li>
+                    <li class="flex items-center gap-2">
+                      <i class="fa-solid fa-check text-tts-teal"></i> 3D Piping,
+                      Stress Analysis, Civil, Structural, Electrical & PLC/DCS
+                    </li>
+                  </ul>
+                </div>
+                <button
+                  onclick="navigateTo('capabilities')"
+                  class="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-tts-teal hover:text-tts-tealDark"
+                >
+                  Explore Turnkey Scope
+                  <i class="fa-solid fa-arrow-right text-xs"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Industry Verticals Served Section -->
+        <div
+          class="bg-tts-navy text-white py-16 lg:py-20 border-t border-slate-800"
+        >
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12 reveal-up">
+              <span
+                class="text-xs font-mono font-semibold uppercase tracking-wider text-tts-teal"
+                >Process Sectors & Applications</span
+              >
+              <h2 class="text-2xl sm:text-4xl font-extrabold mt-1">
+                Industry Verticals Served
+              </h2>
+              <p class="text-slate-300 mt-3 text-sm sm:text-base">
+                Tailored process design, debottlenecking, and greenfield plant
+                engineering across six core chemical manufacturing sectors.
+              </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div
+                class="reveal-up bg-tts-navyLight border border-slate-700/80 rounded-2xl p-6 hover:border-tts-teal/60 transition"
+              >
+                <div
+                  class="w-11 h-11 rounded-xl bg-tts-teal/15 text-tts-teal flex items-center justify-center text-lg mb-4"
+                >
+                  <i class="fa-solid fa-flask-vial"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white">
+                  Specialty & Agrochemicals
+                </h3>
+                <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                  Alkylated phenols (PTBP, OTBP, 2,4/2,6-DTBP), chlorinated
+                  phenols, chloro-toluenes, oxalic acid, weedicides,
+                  Bis-pyribac, 2-Coumarone, and export-grade agro-intermediates.
+                </p>
+              </div>
+
+              <div
+                class="reveal-up bg-tts-navyLight border border-slate-700/80 rounded-2xl p-6 hover:border-tts-teal/60 transition"
+                style="transition-delay: 60ms"
+              >
+                <div
+                  class="w-11 h-11 rounded-xl bg-tts-teal/15 text-tts-teal flex items-center justify-center text-lg mb-4"
+                >
+                  <i class="fa-solid fa-droplet"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white">
+                  Oleochemicals & Fatty Acids
+                </h3>
+                <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                  High-pressure fat splitters (25–250 TPD), fatty acid
+                  fractionation (C6–C18, Erucic acid), fatty alcohol plants
+                  (45,000 TPA), USP glycerin distillation, stearic acid
+                  hydrogenation, and soya lecithin plants.
+                </p>
+              </div>
+
+              <div
+                class="reveal-up bg-tts-navyLight border border-slate-700/80 rounded-2xl p-6 hover:border-tts-teal/60 transition"
+                style="transition-delay: 120ms"
+              >
+                <div
+                  class="w-11 h-11 rounded-xl bg-tts-teal/15 text-tts-teal flex items-center justify-center text-lg mb-4"
+                >
+                  <i class="fa-solid fa-capsules"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white">
+                  API, Bulk Drugs & Solvent Recovery
+                </h3>
+                <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                  PLC-automated multipurpose solvent recovery systems for
+                  pharma-grade IPA, Acetone, Methanol, Ethanol, DMF, DMSO, DMAC,
+                  and THF-Toluene, plus catalytic reductive amination units.
+                </p>
+              </div>
+
+              <div
+                class="reveal-up bg-tts-navyLight border border-slate-700/80 rounded-2xl p-6 hover:border-tts-teal/60 transition"
+                style="transition-delay: 180ms"
+              >
+                <div
+                  class="w-11 h-11 rounded-xl bg-tts-teal/15 text-tts-teal flex items-center justify-center text-lg mb-4"
+                >
+                  <i class="fa-solid fa-oil-well"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white">
+                  Petrochemicals & Aromatics
+                </h3>
+                <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                  BTX, naphthalene, heavy aromatics distillation, NMP
+                  liquid-liquid extraction for paraffin dearomatization, MTBE
+                  cracking/extraction, LAB column revamps, and 2,000 TPD
+                  refinery units.
+                </p>
+              </div>
+
+              <div
+                class="reveal-up bg-tts-navyLight border border-slate-700/80 rounded-2xl p-6 hover:border-tts-teal/60 transition"
+                style="transition-delay: 240ms"
+              >
+                <div
+                  class="w-11 h-11 rounded-xl bg-tts-teal/15 text-tts-teal flex items-center justify-center text-lg mb-4"
+                >
+                  <i class="fa-solid fa-leaf"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white">
+                  Perfumery & Aroma Chemicals
+                </h3>
+                <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                  High-vacuum fractionation with falling film reboilers for
+                  Menthol crystals, Camphor, Terpineol, Alpha-Pinene, Iso-E
+                  Super, Dihydromyrcenol, Ionones, and Castor oil cracking to
+                  Undecylenic acid.
+                </p>
+              </div>
+
+              <div
+                class="reveal-up bg-tts-navyLight border border-slate-700/80 rounded-2xl p-6 hover:border-tts-teal/60 transition"
+                style="transition-delay: 300ms"
+              >
+                <div
+                  class="w-11 h-11 rounded-xl bg-tts-teal/15 text-tts-teal flex items-center justify-center text-lg mb-4"
+                >
+                  <i class="fa-solid fa-cloud-arrow-down"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white">
+                  Fertilizers & Gas Scrubbing
+                </h3>
+                <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                  Ammonia plant CO2 absorbers & strippers (Benfield, GV,
+                  MEA/DEA/MDEA), 3.5m–6.0m diameter H2S spray scrubbers,
+                  HCl/HF/NOx/Phosgene abatement towers, and Air Separation
+                  direct contact coolers.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Gallery Preview Banner -->
+        <div class="bg-white py-16 border-t border-slate-200">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div
+              class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4"
+            >
+              <div>
+                <span
+                  class="text-xs font-mono font-semibold uppercase tracking-wider text-tts-teal"
+                  >Project & Equipment Visuals</span
+                >
+                <h2
+                  class="text-2xl sm:text-3xl font-extrabold text-tts-navy mt-1"
+                >
+                  Industrial Gallery & Image Slots
+                </h2>
+                <p class="text-slate-600 text-sm mt-1">
+                  Dedicated frames pre-configured for your commissioned
+                  distillation towers, jet loop reactors, and 3D piping layouts.
+                </p>
+              </div>
+              <button
+                onclick="navigateTo('gallery')"
+                class="inline-flex items-center gap-2 bg-tts-navy hover:bg-tts-navyLight text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition cursor-pointer self-start md:self-auto"
+              >
+                Open Full Gallery & Upload Tester
+                <i class="fa-solid fa-images"></i>
+              </button>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <!-- Preview Slot 1 -->
+              <div
+                onclick="navigateTo('gallery')"
+                class="reveal-scale group cursor-pointer rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm hover:shadow-md transition"
+              >
+                <div class="relative aspect-[4/3] bg-slate-900 overflow-hidden">
+                  <img
+                    src="https://placehold.co/800x600/0B192C/1EA1B2?text=GALLERY+SLOT+01%0ADistillation+%26+Fractionating+Columns"
+                    alt="Gallery Slot 01"
+                    class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                  />
+                  <span
+                    class="absolute top-3 left-3 bg-tts-navy/90 text-tts-teal text-[11px] font-mono px-2.5 py-1 rounded"
+                    >SLOT 01 • ADD PHOTO</span
+                  >
+                </div>
+                <div class="p-4">
+                  <h4 class="font-bold text-sm text-tts-navy">
+                    Fractionating Column Assembly
+                  </h4>
+                  <p class="text-xs text-slate-500 mt-1">
+                    Structured packing & vacuum distillation unit
+                  </p>
+                </div>
+              </div>
+
+              <!-- Preview Slot 2 -->
+              <div
+                onclick="navigateTo('gallery')"
+                class="reveal-scale group cursor-pointer rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm hover:shadow-md transition"
+                style="transition-delay: 80ms"
+              >
+                <div class="relative aspect-[4/3] bg-slate-900 overflow-hidden">
+                  <img
+                    src="https://placehold.co/800x600/132742/1EA1B2?text=GALLERY+SLOT+02%0AHigh-Pressure+Jet+Loop+Reactor"
+                    alt="Gallery Slot 02"
+                    class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                  />
+                  <span
+                    class="absolute top-3 left-3 bg-tts-navy/90 text-tts-teal text-[11px] font-mono px-2.5 py-1 rounded"
+                    >SLOT 02 • ADD PHOTO</span
+                  >
+                </div>
+                <div class="p-4">
+                  <h4 class="font-bold text-sm text-tts-navy">
+                    High-Pressure Jet Loop Reactor
+                  </h4>
+                  <p class="text-xs text-slate-500 mt-1">
+                    30 Bar catalytic hydrogenation reactor skid
+                  </p>
+                </div>
+              </div>
+
+              <!-- Preview Slot 3 -->
+              <div
+                onclick="navigateTo('gallery')"
+                class="reveal-scale group cursor-pointer rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm hover:shadow-md transition"
+                style="transition-delay: 160ms"
+              >
+                <div class="relative aspect-[4/3] bg-slate-900 overflow-hidden">
+                  <img
+                    src="https://placehold.co/800x600/0B192C/38BDF8?text=GALLERY+SLOT+03%0A3D+Plant+%26+Piping+CAD+Model"
+                    alt="Gallery Slot 03"
+                    class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                  />
+                  <span
+                    class="absolute top-3 left-3 bg-tts-navy/90 text-tts-teal text-[11px] font-mono px-2.5 py-1 rounded"
+                    >SLOT 03 • ADD PHOTO</span
+                  >
+                </div>
+                <div class="p-4">
+                  <h4 class="font-bold text-sm text-tts-navy">
+                    3D Equipment & Piping Layout
+                  </h4>
+                  <p class="text-xs text-slate-500 mt-1">
+                    Isometrics, stress analysis & structural steel
+                  </p>
+                </div>
+              </div>
+
+              <!-- Preview Slot 4 -->
+              <div
+                onclick="navigateTo('gallery')"
+                class="reveal-scale group cursor-pointer rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm hover:shadow-md transition"
+                style="transition-delay: 240ms"
+              >
+                <div class="relative aspect-[4/3] bg-slate-900 overflow-hidden">
+                  <img
+                    src="https://placehold.co/800x600/132742/38BDF8?text=GALLERY+SLOT+04%0ACommissioned+Chemical+Plant"
+                    alt="Gallery Slot 04"
+                    class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                  />
+                  <span
+                    class="absolute top-3 left-3 bg-tts-navy/90 text-tts-teal text-[11px] font-mono px-2.5 py-1 rounded"
+                    >SLOT 04 • ADD PHOTO</span
+                  >
+                </div>
+                <div class="p-4">
+                  <h4 class="font-bold text-sm text-tts-navy">
+                    Greenfield Oleochemical Complex
+                  </h4>
+                  <p class="text-xs text-slate-500 mt-1">
+                    Turnkey basic & detailed engineering execution
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thane Headquarters Location & Direct Consultation Strip -->
+        <div class="bg-slate-100 py-14 border-t border-slate-200">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div
+              class="grid lg:grid-cols-12 gap-8 items-center bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm"
+            >
+              <div class="lg:col-span-5 space-y-4">
+                <span
+                  class="text-xs font-mono font-semibold uppercase tracking-wider text-tts-teal"
+                  >Corporate Headquarters</span
+                >
+                <h3 class="text-2xl font-extrabold text-tts-navy">
+                  Visit Our Engineering Office in Thane
+                </h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  <strong>Office #4, Satguru Elegance,</strong> Behind Rutu
+                  Park, Majiwada, Thane (W) 400601, Maharashtra, India.
+                </p>
+                <div class="space-y-1.5 text-xs font-mono text-slate-700 pt-1">
+                  <div>
+                    <i class="fa-solid fa-envelope text-tts-teal mr-2"></i
+                    >project@tejastechnical.com
+                  </div>
+                  <div>
+                    <i class="fa-solid fa-phone text-tts-teal mr-2"></i>+91
+                    98200 64920 / +91 99608 91890
+                  </div>
+                </div>
+                <div class="pt-2 flex flex-wrap gap-3">
+                  <button
+                    onclick="navigateTo('contact')"
+                    class="inline-flex items-center gap-2 bg-tts-teal hover:bg-tts-tealDark text-white text-xs font-bold px-4 py-2.5 rounded-lg transition cursor-pointer"
+                  >
+                    Request Project Consultation
+                  </button>
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=Satguru+Elegance+Majiwada+Thane+West+400601"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-tts-navy text-xs font-semibold px-4 py-2.5 rounded-lg transition"
+                  >
+                    <i class="fa-solid fa-location-arrow text-tts-teal"></i>
+                    Open in Google Maps
+                  </a>
+                </div>
+              </div>
+              <div
+                class="lg:col-span-7 h-64 sm:h-72 rounded-xl overflow-hidden border border-slate-200"
+              >
+                <iframe
+                  title="Tejas Technical Services Location Map - Majiwada, Thane"
+                  src="https://maps.google.com/maps?q=Satguru%20Elegance%2C%20Majiwada%2C%20Thane%20West%20400601&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                  class="w-full h-full border-0"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                >
+                </iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+         PAGE 2: ABOUT & LEADERSHIP
+    ====================================================================== -->
+      <section id="page-about" class="page-section">
+        <div class="blueprint-grid text-white py-14">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <span
+              class="text-xs font-mono uppercase tracking-wider text-tts-teal"
+              >Company Heritage & Technical Leadership</span
+            >
+            <h1 class="text-3xl sm:text-4xl font-extrabold mt-1">
+              About Tejas Technical Services
+            </h1>
+            <p class="text-slate-300 mt-3 max-w-3xl text-sm sm:text-base">
+              Founded in 1992 by Dr. Satish R. Bhutada (Ph.D., U.D.C.T. / ICT
+              Mumbai), delivering technically sound, innovative, and
+              commercially viable process engineering solutions for over three
+              decades.
+            </p>
+          </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-16">
+          <!-- Company Overview & U.D.C.T. Heritage -->
+          <div class="grid lg:grid-cols-12 gap-10 items-start">
+            <div class="lg:col-span-7 space-y-5">
+              <h2 class="text-2xl font-extrabold text-tts-navy">
+                Over Three Decades of Process Engineering Excellence
+              </h2>
+              <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                <strong>Tejas Technical Services (TTS)</strong> was established
+                in <strong>1992</strong> by
+                <strong>Dr. Satish R. Bhutada</strong> upon completing his
+                doctoral degree from the prestigious
+                <em
+                  >University Department of Chemical Technology (U.D.C.T.),
+                  Bombay</em
+                >—now known as the
+                <strong>Institute of Chemical Technology (ICT), Mumbai</strong>.
+              </p>
+              <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                Since inception, TTS has focused on providing comprehensive
+                Basic and Detailed Engineering services to the chemical process
+                industry. Leveraging deep expertise in process thermodynamics,
+                mass transfer hydraulics, reactor engineering, and plant
+                optimization, we have supported over
+                <strong>100 clients across India and overseas</strong>—helping
+                them enhance throughput, improve product purity, reduce energy
+                consumption, and execute greenfield & brownfield projects
+                reliably.
+              </p>
+              <div class="grid sm:grid-cols-3 gap-4 pt-3">
+                <div
+                  class="p-4 rounded-xl bg-tts-tealLight/60 border border-tts-teal/20"
+                >
+                  <div class="text-xl font-extrabold text-tts-navy">350+</div>
+                  <div class="text-xs text-slate-700 font-medium mt-0.5">
+                    Fractionating Columns Commissioned
+                  </div>
+                </div>
+                <div
+                  class="p-4 rounded-xl bg-tts-tealLight/60 border border-tts-teal/20"
+                >
+                  <div class="text-xl font-extrabold text-tts-navy">30+</div>
+                  <div class="text-xs text-slate-700 font-medium mt-0.5">
+                    Multiphase Loop Reactors Engineered
+                  </div>
+                </div>
+                <div
+                  class="p-4 rounded-xl bg-tts-tealLight/60 border border-tts-teal/20"
+                >
+                  <div class="text-xl font-extrabold text-tts-navy">100+</div>
+                  <div class="text-xs text-slate-700 font-medium mt-0.5">
+                    Industrial Clients Served Globally
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Founder Spotlight Card -->
+            <div
+              class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm"
+            >
+              <div
+                class="flex items-center gap-4 pb-5 border-b border-slate-200"
+              >
+                <div
+                  class="w-16 h-16 rounded-2xl bg-tts-navy text-tts-teal flex items-center justify-center text-2xl font-extrabold flex-shrink-0"
+                >
+                  SB
+                </div>
+                <div>
+                  <span
+                    class="text-[11px] font-mono uppercase tracking-wider text-tts-teal font-semibold"
+                    >Founder & Principal Consultant</span
+                  >
+                  <h3 class="text-xl font-extrabold text-tts-navy">
+                    Dr. Satish R. Bhutada
+                  </h3>
+                  <p class="text-xs text-slate-500 font-medium">
+                    B.Tech (LIT Nagpur), M.Chem.Engg & Ph.D. (Tech), U.D.C.T. /
+                    ICT Mumbai
+                  </p>
+                </div>
+              </div>
+              <div class="mt-5 space-y-3 text-xs sm:text-sm text-slate-600">
+                <p class="font-semibold text-tts-navy">
+                  Doctoral & Master's Research:
+                </p>
+                <ul class="space-y-2">
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-microscope text-tts-teal mt-1"></i>
+                    <span
+                      ><strong>Ph.D. Dissertation:</strong> Hydrodynamic and
+                      Mass Transfer studies of the Jet Loop Reactor (U.D.C.T.,
+                      Bombay).</span
+                    >
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-flask text-tts-teal mt-1"></i>
+                    <span
+                      ><strong>M.Chem.Engg Research:</strong> Kinetics of
+                      esterification of Phthalic anhydride with 2-ethyl hexanol
+                      using Titanate catalysts.</span
+                    >
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-book-open text-tts-teal mt-1"></i>
+                    <span
+                      ><strong>Publications:</strong> Authored 5 peer-reviewed
+                      research papers in international chemical engineering
+                      journals.</span
+                    >
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-phone text-tts-teal mt-1"></i>
+                    <span
+                      ><strong>Direct Contact:</strong> +91 98200 64920</span
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Core Engineering & Technical Leadership Team -->
+          <div>
+            <div class="mb-8">
+              <span
+                class="text-xs font-mono font-semibold uppercase tracking-wider text-tts-teal"
+                >Multidisciplinary Strength</span
+              >
+              <h2
+                class="text-2xl sm:text-3xl font-extrabold text-tts-navy mt-1"
+              >
+                Core Engineering Leadership & Senior Specialists
+              </h2>
+              <p class="text-slate-600 text-sm mt-1">
+                Backed by experienced chemical, mechanical, and 3D piping
+                engineers alongside a dedicated 12-member CAD & fabrication
+                drafting team.
+              </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <!-- Member 1 -->
+              <div
+                class="reveal-up bg-white rounded-xl p-6 border border-slate-200 shadow-sm"
+              >
+                <div class="flex items-center justify-between mb-3">
+                  <span
+                    class="px-2.5 py-1 rounded bg-tts-tealLight text-tts-tealDark font-mono text-xs font-bold"
+                    >20+ Yrs Exp</span
+                  >
+                  <span class="text-xs font-mono text-slate-400"
+                    >+91 99608 91890</span
+                  >
+                </div>
+                <h3 class="text-lg font-bold text-tts-navy">
+                  Mr. Pradeep D. Mane
+                </h3>
+                <p
+                  class="text-xs font-semibold text-tts-teal uppercase tracking-wide mt-0.5"
+                >
+                  Senior Chemical Engineer • Process & Projects
+                </p>
+                <p class="text-xs text-slate-600 mt-3 leading-relaxed">
+                  Over 20 years of hands-on experience in chemical process
+                  simulation, PFD/P&ID development, and project execution.
+                  Previously with Resonance Specialities Ltd. (Tarapur); expert
+                  in process simulation and CAD packages.
+                </p>
+              </div>
+
+              <!-- Member 2 -->
+              <div
+                class="reveal-up bg-white rounded-xl p-6 border border-slate-200 shadow-sm"
+                style="transition-delay: 80ms"
+              >
+                <div class="flex items-center justify-between mb-3">
+                  <span
+                    class="px-2.5 py-1 rounded bg-tts-tealLight text-tts-tealDark font-mono text-xs font-bold"
+                    >18+ Yrs Exp</span
+                  >
+                  <span class="text-xs font-mono text-slate-400"
+                    >M.Tech (Mech)</span
+                  >
+                </div>
+                <h3 class="text-lg font-bold text-tts-navy">
+                  Mr. Anil Panchal
+                </h3>
+                <p
+                  class="text-xs font-semibold text-tts-teal uppercase tracking-wide mt-0.5"
+                >
+                  Lead Mechanical Engineer • Design & EPCM
+                </p>
+                <p class="text-xs text-slate-600 mt-3 leading-relaxed">
+                  M.Tech in Mechanical Engineering with 18+ years in pressure
+                  vessel design, manufacturing, and procurement. Former core
+                  engineering specialist at L&T Heavy Engineering, SNC-Lavalin,
+                  Jacobs Engineering, Reliance Industries (EPCM), and OilSERV
+                  (UAE).
+                </p>
+              </div>
+
+              <!-- Member 3 -->
+              <div
+                class="reveal-up bg-white rounded-xl p-6 border border-slate-200 shadow-sm"
+                style="transition-delay: 160ms"
+              >
+                <div class="flex items-center justify-between mb-3">
+                  <span
+                    class="px-2.5 py-1 rounded bg-tts-tealLight text-tts-tealDark font-mono text-xs font-bold"
+                    >15+ Yrs Exp</span
+                  >
+                  <span class="text-xs font-mono text-slate-400"
+                    >Ph.D. (BITS Pilani)</span
+                  >
+                </div>
+                <h3 class="text-lg font-bold text-tts-navy">
+                  Dr. Premnath V. Murge
+                </h3>
+                <p
+                  class="text-xs font-semibold text-tts-teal uppercase tracking-wide mt-0.5"
+                >
+                  Catalyst, Reactor & Hydrogen Specialist
+                </p>
+                <p class="text-xs text-slate-600 mt-3 leading-relaxed">
+                  Ph.D. from BITS Pilani-Hyderabad & M.Tech in Chemical
+                  Engineering. Former researcher at IICT & IISc; specialist in
+                  catalyst development, reactor design, syngas treatment for H2
+                  production, and co-inventor of 3 patents (CO2 capture &
+                  catalysis).
+                </p>
+              </div>
+
+              <!-- Member 4 -->
+              <div
+                class="reveal-up bg-white rounded-xl p-6 border border-slate-200 shadow-sm"
+                style="transition-delay: 240ms"
+              >
+                <div class="flex items-center justify-between mb-3">
+                  <span
+                    class="px-2.5 py-1 rounded bg-tts-tealLight text-tts-tealDark font-mono text-xs font-bold"
+                    >22+ Yrs Exp</span
+                  >
+                  <span class="text-xs font-mono text-slate-400"
+                    >Chem. Engg</span
+                  >
+                </div>
+                <h3 class="text-lg font-bold text-tts-navy">
+                  Mr. Mukesh W. Marathe
+                </h3>
+                <p
+                  class="text-xs font-semibold text-tts-teal uppercase tracking-wide mt-0.5"
+                >
+                  Senior Project & Process Engineer
+                </p>
+                <p class="text-xs text-slate-600 mt-3 leading-relaxed">
+                  Over 22 years of experience in distillation plant operations,
+                  solvent recovery systems, and project commissioning.
+                  Previously associated with Garg Distilleries.
+                </p>
+              </div>
+
+              <!-- Member 5 -->
+              <div
+                class="reveal-up bg-white rounded-xl p-6 border border-slate-200 shadow-sm"
+                style="transition-delay: 320ms"
+              >
+                <div class="flex items-center justify-between mb-3">
+                  <span
+                    class="px-2.5 py-1 rounded bg-tts-tealLight text-tts-tealDark font-mono text-xs font-bold"
+                    >14+ Yrs Exp</span
+                  >
+                  <span class="text-xs font-mono text-slate-400"
+                    >Chem. Engg</span
+                  >
+                </div>
+                <h3 class="text-lg font-bold text-tts-navy">
+                  Mr. Rinaldo Ernest
+                </h3>
+                <p
+                  class="text-xs font-semibold text-tts-teal uppercase tracking-wide mt-0.5"
+                >
+                  Process & Project Engineer
+                </p>
+                <p class="text-xs text-slate-600 mt-3 leading-relaxed">
+                  14+ years of experience in chemical process calculations,
+                  equipment sizing, and detailed engineering consultancy in
+                  Mumbai.
+                </p>
+              </div>
+
+              <!-- Member 6 -->
+              <div
+                class="reveal-up bg-white rounded-xl p-6 border border-slate-200 shadow-sm"
+                style="transition-delay: 400ms"
+              >
+                <div class="flex items-center justify-between mb-3">
+                  <span
+                    class="px-2.5 py-1 rounded bg-tts-tealLight text-tts-tealDark font-mono text-xs font-bold"
+                    >7+ Yrs Exp</span
+                  >
+                  <span class="text-xs font-mono text-slate-400"
+                    >3D CAD & Piping</span
+                  >
+                </div>
+                <h3 class="text-lg font-bold text-tts-navy">
+                  Mr. Rajat Nishad
+                </h3>
+                <p
+                  class="text-xs font-semibold text-tts-teal uppercase tracking-wide mt-0.5"
+                >
+                  Mechanical Engineer • 3D Equipment & Piping
+                </p>
+                <p class="text-xs text-slate-600 mt-3 leading-relaxed">
+                  Specializes in 3D plant modeling, equipment layout, and piping
+                  routing for chemical plants across Mumbai and Thane industrial
+                  belts.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Senior Design & Drafting Division + Specialist Associates -->
+          <div class="grid lg:grid-cols-12 gap-8">
+            <!-- Drafting Division -->
+            <div
+              class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm"
+            >
+              <h3 class="text-xl font-extrabold text-tts-navy mb-2">
+                Equipment Fabrication & Piping Drafting Division
+              </h3>
+              <p class="text-xs text-slate-500 mb-5">
+                Our in-house team brings 200+ combined years of General
+                Arrangement (GA), Fabrication, and Piping Isometric drafting
+                expertise:
+              </p>
+              <div class="grid sm:grid-cols-2 gap-3 text-xs">
+                <div
+                  class="p-3 rounded-lg bg-slate-50 border border-slate-200/70"
+                >
+                  <div class="font-bold text-tts-navy">
+                    Mr. Jiwan Zade
+                    <span class="text-tts-teal font-mono">(30+ Yrs)</span>
+                  </div>
+                  <div class="text-slate-500 mt-0.5">
+                    Fabrication / GA Drawings & Plant Layout
+                  </div>
+                </div>
+                <div
+                  class="p-3 rounded-lg bg-slate-50 border border-slate-200/70"
+                >
+                  <div class="font-bold text-tts-navy">
+                    Mr. Basavraj S. Balurgi
+                    <span class="text-tts-teal font-mono">(28+ Yrs)</span>
+                  </div>
+                  <div class="text-slate-500 mt-0.5">
+                    Mechanical Fabrication & Equipment GA
+                  </div>
+                </div>
+                <div
+                  class="p-3 rounded-lg bg-slate-50 border border-slate-200/70"
+                >
+                  <div class="font-bold text-tts-navy">
+                    Mr. Pankaj Tupe
+                    <span class="text-tts-teal font-mono">(25+ Yrs)</span>
+                  </div>
+                  <div class="text-slate-500 mt-0.5">
+                    Diploma Mech. Engg • Project Execution & Piping
+                  </div>
+                </div>
+                <div
+                  class="p-3 rounded-lg bg-slate-50 border border-slate-200/70"
+                >
+                  <div class="font-bold text-tts-navy">
+                    Mr. Prasad Sawant
+                    <span class="text-tts-teal font-mono">(20+ Yrs)</span>
+                  </div>
+                  <div class="text-slate-500 mt-0.5">
+                    Equipment Fabrication Mfg & Plant Layout
+                  </div>
+                </div>
+                <div
+                  class="p-3 rounded-lg bg-slate-50 border border-slate-200/70"
+                >
+                  <div class="font-bold text-tts-navy">
+                    Mrs. Smita B. Balurgi
+                    <span class="text-tts-teal font-mono">(18+ Yrs)</span>
+                  </div>
+                  <div class="text-slate-500 mt-0.5">
+                    Mechanical Fabrication & Equipment GA
+                  </div>
+                </div>
+                <div
+                  class="p-3 rounded-lg bg-slate-50 border border-slate-200/70"
+                >
+                  <div class="font-bold text-tts-navy">
+                    Mr. Amol G. Ramphale
+                    <span class="text-tts-teal font-mono">(16+ Yrs)</span>
+                  </div>
+                  <div class="text-slate-500 mt-0.5">
+                    Fabrication / GA Drawings & Plant Layout
+                  </div>
+                </div>
+                <div
+                  class="p-3 rounded-lg bg-slate-50 border border-slate-200/70"
+                >
+                  <div class="font-bold text-tts-navy">
+                    Mr. Mandar Bhalerao
+                    <span class="text-tts-teal font-mono">(15+ Yrs)</span>
+                  </div>
+                  <div class="text-slate-500 mt-0.5">
+                    Equipment GA & Plant Layout Drafting
+                  </div>
+                </div>
+                <div
+                  class="p-3 rounded-lg bg-slate-50 border border-slate-200/70"
+                >
+                  <div class="font-bold text-tts-navy">
+                    Mr. Tanaji S. Madake
+                    <span class="text-tts-teal font-mono">(14+ Yrs)</span>
+                  </div>
+                  <div class="text-slate-500 mt-0.5">
+                    Mechanical Fabrication & Equipment GA
+                  </div>
+                </div>
+                <div
+                  class="p-3 rounded-lg bg-slate-50 border border-slate-200/70"
+                >
+                  <div class="font-bold text-tts-navy">
+                    Mrs. Minita Sawardekar
+                    <span class="text-tts-teal font-mono">(11+ Yrs)</span>
+                  </div>
+                  <div class="text-slate-500 mt-0.5">
+                    Equipment GA, Piping Layout & Isometrics
+                  </div>
+                </div>
+                <div
+                  class="p-3 rounded-lg bg-slate-50 border border-slate-200/70"
+                >
+                  <div class="font-bold text-tts-navy">
+                    Mr. Augustine P. Alhat
+                    <span class="text-tts-teal font-mono">(10+ Yrs)</span>
+                  </div>
+                  <div class="text-slate-500 mt-0.5">
+                    Equipment GA, Piping Layout & Isometrics
+                  </div>
+                </div>
+                <div
+                  class="p-3 rounded-lg bg-slate-50 border border-slate-200/70 sm:col-span-2"
+                >
+                  <div class="font-bold text-tts-navy">
+                    Mr. Sahil J. Kamble
+                    <span class="text-tts-teal font-mono">(5+ Yrs)</span>
+                  </div>
+                  <div class="text-slate-500 mt-0.5">
+                    Mechanical Draftsman • Equipment Fabrication & GA Drawings
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Empaneled Engineering Associates -->
+            <div
+              class="lg:col-span-5 bg-tts-navy text-white rounded-2xl p-6 sm:p-8 shadow-sm"
+            >
+              <span
+                class="text-xs font-mono text-tts-teal uppercase tracking-wider"
+                >Turnkey Ecosystem</span
+              >
+              <h3 class="text-xl font-extrabold mt-1 mb-4">
+                Empaneled Specialist Associates
+              </h3>
+              <p class="text-xs text-slate-300 mb-6 leading-relaxed">
+                For complete single-window EPCM execution, TTS collaborates with
+                vetted specialist engineering partners:
+              </p>
+              <div class="space-y-4 text-xs">
+                <div
+                  class="p-3.5 rounded-xl bg-tts-navyLight border border-slate-700/80"
+                >
+                  <div class="font-bold text-tts-teal">
+                    1. Instrumentation & Automation
+                  </div>
+                  <div class="text-slate-200 mt-1">
+                    Nice Consultancy, Raj Engineering Consultant (Thane)
+                  </div>
+                </div>
+                <div
+                  class="p-3.5 rounded-xl bg-tts-navyLight border border-slate-700/80"
+                >
+                  <div class="font-bold text-tts-teal">
+                    2. 3D Modeling & Piping Detailing
+                  </div>
+                  <div class="text-slate-200 mt-1">
+                    Draftech Consultants, Techno Design Consultants (I) Pvt.
+                    Ltd.
+                  </div>
+                </div>
+                <div
+                  class="p-3.5 rounded-xl bg-tts-navyLight border border-slate-700/80"
+                >
+                  <div class="font-bold text-tts-teal">
+                    3. Electrical Calculations & Detailing
+                  </div>
+                  <div class="text-slate-200 mt-1">
+                    iKraft Electricals, Electrika Consultants and Engineers
+                  </div>
+                </div>
+                <div
+                  class="p-3.5 rounded-xl bg-tts-navyLight border border-slate-700/80"
+                >
+                  <div class="font-bold text-tts-teal">
+                    4. Equipment Fabrication Drawings
+                  </div>
+                  <div class="text-slate-200 mt-1">
+                    Detail Engineers Pvt. Ltd., Draftech Enterprises
+                  </div>
+                </div>
+                <div
+                  class="p-3.5 rounded-xl bg-tts-navyLight border border-slate-700/80"
+                >
+                  <div class="font-bold text-tts-teal">
+                    5. Civil & Structural Engineering
+                  </div>
+                  <div class="text-slate-200 mt-1">
+                    Anand Sawant and Associates, Next Step Engineering, Gharote
+                    Consultants
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+         PAGE 3: CAPABILITIES, SOFTWARE & TURNKEY ACTIVITIES
+    ====================================================================== -->
+      <section id="page-capabilities" class="page-section">
+        <div class="blueprint-grid text-white py-14">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <span
+              class="text-xs font-mono uppercase tracking-wider text-tts-teal"
+              >Technical Scope & Engineering Deliverables</span
+            >
+            <h1 class="text-3xl sm:text-4xl font-extrabold mt-1">
+              Design Capabilities & Turnkey Execution
+            </h1>
+            <p class="text-slate-300 mt-3 max-w-3xl text-sm sm:text-base">
+              From conceptual process simulations in ASPEN HYSYS & Chemcad to
+              ASME/TEMA mechanical fabrication drawings, 3D piping stress
+              analysis, electrical SLDs, and PLC/DCS instrumentation.
+            </p>
+          </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-16">
+          <!-- Core Process Design Capabilities -->
+          <div class="grid lg:grid-cols-2 gap-8">
+            <!-- A. Distillation, Absorption & Stripping -->
+            <div
+              class="reveal-left bg-white rounded-2xl border border-slate-200 p-7 shadow-sm"
+            >
+              <div class="flex items-center gap-3 mb-4">
+                <span
+                  class="w-10 h-10 rounded-lg bg-tts-navy text-tts-teal font-mono font-bold flex items-center justify-center"
+                  >A</span
+                >
+                <h2 class="text-xl font-extrabold text-tts-navy">
+                  Distillation, Absorption & Stripping Columns
+                </h2>
+              </div>
+              <ul class="space-y-3 text-sm text-slate-600">
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-circle-check text-tts-teal mt-1"></i>
+                  <span
+                    ><strong>Hydraulic & Internals Design:</strong> Packed
+                    columns (random and structured packings) and tray columns
+                    (Bubble cap, Sieve, and Valve trays) including liquid
+                    distributors, redistributors, and support plates.</span
+                  >
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-circle-check text-tts-teal mt-1"></i>
+                  <span
+                    ><strong>Global Technology Heritage:</strong> Extensive
+                    collaboration with former <strong>Norton (USA)</strong>,
+                    <strong>Montz GmbH</strong>, and
+                    <strong>Raschig GmbH (Germany)</strong> packing & tray
+                    rating methodologies.</span
+                  >
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-circle-check text-tts-teal mt-1"></i>
+                  <span
+                    ><strong>Complex Separations:</strong> Process design for
+                    binary, multi-component, high-vacuum, azeotropic, and
+                    extractive distillation systems.</span
+                  >
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-circle-check text-tts-teal mt-1"></i>
+                  <span
+                    ><strong>Simulation & Rating Suites:</strong> Proficient in
+                    <strong>ASPEN HYSYS</strong>, <strong>Chemcad</strong>, and
+                    Norton / Koch / Sulzer / Raschig hydraulic rating
+                    programs.</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <!-- B. Multiphase Reactors & Other Equipment -->
+            <div
+              class="reveal-right bg-white rounded-2xl border border-slate-200 p-7 shadow-sm"
+            >
+              <div class="flex items-center gap-3 mb-4">
+                <span
+                  class="w-10 h-10 rounded-lg bg-tts-navy text-tts-teal font-mono font-bold flex items-center justify-center"
+                  >B</span
+                >
+                <h2 class="text-xl font-extrabold text-tts-navy">
+                  Multiphase Reactors & Heat Transfer
+                </h2>
+              </div>
+              <ul class="space-y-3 text-sm text-slate-600">
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-circle-check text-tts-teal mt-1"></i>
+                  <span
+                    ><strong>Buss-Type Jet Loop Reactors:</strong> Specialized
+                    high-mass-transfer loop reactor design for catalytic
+                    hydrogenation, chlorination, and ethoxylation up to 40
+                    bar.</span
+                  >
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-circle-check text-tts-teal mt-1"></i>
+                  <span
+                    ><strong>Gas-Inducing Stirred Tank Reactors:</strong> Custom
+                    gas-inducing impellers and shaft calculations for
+                    gas-liquid-solid reactions (nitro-to-amino reduction, ring
+                    hydrogenation, oxidation).</span
+                  >
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-circle-check text-tts-teal mt-1"></i>
+                  <span
+                    ><strong>Fixed-Bed & Fluidized Catalytic Reactors:</strong>
+                    Vapor-phase catalytic reactors, continuous catalyst
+                    reformers, and downflow loop reactors.</span
+                  >
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-circle-check text-tts-teal mt-1"></i>
+                  <span
+                    ><strong>Thermal & Evaporation Equipment:</strong> Heat
+                    exchangers, falling film reboilers, multi-effect
+                    evaporators, dryers, direct contact heat exchangers, and
+                    humidification/dehumidification towers.</span
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Computational & Software Facilities -->
+          <div
+            class="reveal-up bg-tts-navy text-white rounded-2xl p-7 sm:p-9 shadow-md"
+          >
+            <div
+              class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-700 pb-5 mb-6"
+            >
+              <div>
+                <span
+                  class="text-xs font-mono text-tts-teal uppercase tracking-wider"
+                  >In-House Computational Infrastructure</span
+                >
+                <h2 class="text-2xl font-extrabold mt-1">
+                  Design, Simulation & Drafting Software Suite
+                </h2>
+              </div>
+              <span
+                class="px-3 py-1.5 rounded-lg bg-tts-teal/15 border border-tts-teal/40 text-tts-teal font-mono text-xs"
+                >ASME • TEMA • API Compliant</span
+              >
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 text-xs">
+              <div
+                class="bg-tts-navyLight p-5 rounded-xl border border-slate-700/80"
+              >
+                <i
+                  class="fa-solid fa-diagram-project text-tts-teal text-xl mb-3"
+                ></i>
+                <h3 class="font-bold text-sm text-white">Process Simulation</h3>
+                <p class="text-slate-300 mt-1.5 leading-relaxed">
+                  ASPEN HYSYS & Chemcad for rigorous thermodynamic modeling,
+                  heat & mass balances, and multi-column distillation sequences.
+                </p>
+              </div>
+              <div
+                class="bg-tts-navyLight p-5 rounded-xl border border-slate-700/80"
+              >
+                <i class="fa-solid fa-sliders text-tts-teal text-xl mb-3"></i>
+                <h3 class="font-bold text-sm text-white">
+                  Column & Internals Rating
+                </h3>
+                <p class="text-slate-300 mt-1.5 leading-relaxed">
+                  Norton, Koch, Sulzer, and Raschig hydraulic rating programs
+                  for packed towers, tray hydraulics, extraction, and absorption
+                  columns.
+                </p>
+              </div>
+              <div
+                class="bg-tts-navyLight p-5 rounded-xl border border-slate-700/80"
+              >
+                <i class="fa-solid fa-gears text-tts-teal text-xl mb-3"></i>
+                <h3 class="font-bold text-sm text-white">
+                  Mechanical & Vessel Design
+                </h3>
+                <p class="text-slate-300 mt-1.5 leading-relaxed">
+                  Licensed mechanical design software for Pressure Vessels, Heat
+                  Exchangers, and Tall Columns per ASME/TEMA codes, including
+                  reactor agitator shaft calculations.
+                </p>
+              </div>
+              <div
+                class="bg-tts-navyLight p-5 rounded-xl border border-slate-700/80"
+              >
+                <i
+                  class="fa-solid fa-compass-drafting text-tts-teal text-xl mb-3"
+                ></i>
+                <h3 class="font-bold text-sm text-white">
+                  2D/3D CAD & Drafting
+                </h3>
+                <p class="text-slate-300 mt-1.5 leading-relaxed">
+                  AutoCAD and ActCAD workstations for PFD/P&IDs, equipment
+                  fabrication drawings, 3D plant layouts, and piping isometrics.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4-Stage Engineering Execution Methodology -->
+          <div
+            class="reveal-up bg-white rounded-2xl border border-slate-200 p-7 sm:p-9 shadow-sm"
+          >
+            <div class="mb-7">
+              <span
+                class="text-xs font-mono font-semibold uppercase tracking-wider text-tts-teal"
+                >Quality & Delivery Workflow</span
+              >
+              <h2 class="text-2xl font-extrabold text-tts-navy mt-1">
+                Our 4-Stage Engineering Execution Methodology
+              </h2>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div
+                class="relative p-5 rounded-xl bg-slate-50 border border-slate-200"
+              >
+                <span
+                  class="inline-block font-mono text-xs font-extrabold text-white bg-tts-navy px-2.5 py-1 rounded mb-3"
+                  >STAGE 01</span
+                >
+                <h3 class="font-bold text-tts-navy text-base">
+                  Process Simulation & Feasibility
+                </h3>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                  Lab/pilot data evaluation, ASPEN HYSYS / Chemcad simulation,
+                  heat & mass balance, and existing plant adequacy audits.
+                </p>
+              </div>
+              <div
+                class="relative p-5 rounded-xl bg-slate-50 border border-slate-200"
+              >
+                <span
+                  class="inline-block font-mono text-xs font-extrabold text-white bg-tts-teal px-2.5 py-1 rounded mb-3"
+                  >STAGE 02</span
+                >
+                <h3 class="font-bold text-tts-navy text-base">
+                  Basic Engineering Package (BEP)
+                </h3>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                  PFD & P&ID freeze, hydraulic column sizing, reactor sizing,
+                  process data sheets, utility summaries, and hazardous area
+                  classification.
+                </p>
+              </div>
+              <div
+                class="relative p-5 rounded-xl bg-slate-50 border border-slate-200"
+              >
+                <span
+                  class="inline-block font-mono text-xs font-extrabold text-white bg-tts-navy px-2.5 py-1 rounded mb-3"
+                  >STAGE 03</span
+                >
+                <h3 class="font-bold text-tts-navy text-base">
+                  Detailed Multi-Discipline Engineering
+                </h3>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                  ASME/TEMA fabrication drawings, 3D piping & stress analysis,
+                  structural steel BOM, MCC/PCC electrical SLDs, and PLC/DCS I/O
+                  specs.
+                </p>
+              </div>
+              <div
+                class="relative p-5 rounded-xl bg-slate-50 border border-slate-200"
+              >
+                <span
+                  class="inline-block font-mono text-xs font-extrabold text-white bg-tts-teal px-2.5 py-1 rounded mb-3"
+                  >STAGE 04</span
+                >
+                <h3 class="font-bold text-tts-navy text-base">
+                  Vendor Inspection & Commissioning
+                </h3>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                  Vendor drawing review, stage-wise equipment & transformer
+                  inspection, erection supervision, and performance guarantee
+                  test runs.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Complete Turnkey Activities Undertaken (All 7 Disciplines) -->
+          <div>
+            <div class="mb-8">
+              <span
+                class="text-xs font-mono font-semibold uppercase tracking-wider text-tts-teal"
+                >End-to-End Project Deliverables</span
+              >
+              <h2
+                class="text-2xl sm:text-3xl font-extrabold text-tts-navy mt-1"
+              >
+                Activities Undertaken Across 7 Engineering Disciplines
+              </h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <!-- 1. Basic Engineering Package -->
+              <div
+                class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm"
+              >
+                <div
+                  class="flex items-center gap-2.5 text-tts-navy font-extrabold text-base mb-3"
+                >
+                  <i class="fa-solid fa-file-lines text-tts-teal"></i>
+                  1. Basic Engineering Package
+                </div>
+                <ul class="space-y-1.5 text-xs text-slate-600">
+                  <li>• Complete Heat and Mass Balance</li>
+                  <li>• Rigorous Process Simulations</li>
+                  <li>• Utility Requirements & Summaries</li>
+                  <li>• Process Flow Diagrams (PFD) & P&IDs</li>
+                  <li>• Process Equipment Detailing & Data Sheets</li>
+                </ul>
+              </div>
+
+              <!-- 2. Mechanical Equipment Design -->
+              <div
+                class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm"
+              >
+                <div
+                  class="flex items-center gap-2.5 text-tts-navy font-extrabold text-base mb-3"
+                >
+                  <i class="fa-solid fa-industry text-tts-teal"></i>
+                  2. Mechanical Equipment Design
+                </div>
+                <ul class="space-y-1.5 text-xs text-slate-600">
+                  <li>• Mechanical Design of Equipment per ASME/TEMA</li>
+                  <li>• Detailed Fabrication Drawings of Equipment</li>
+                  <li>• Technical Data Sheets of Out-Sourced Equipment</li>
+                  <li>• Detailing of Utility, Cooling Tower Basins & ETP</li>
+                </ul>
+              </div>
+
+              <!-- 3. Civil & Structural Detailing -->
+              <div
+                class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm"
+              >
+                <div
+                  class="flex items-center gap-2.5 text-tts-navy font-extrabold text-base mb-3"
+                >
+                  <i class="fa-solid fa-building-columns text-tts-teal"></i>
+                  3. Civil & Structural Detailing
+                </div>
+                <ul class="space-y-1.5 text-xs text-slate-600">
+                  <li>• Design of Civil Equipment & Column Foundations</li>
+                  <li>• Detailing of Civil & Structural Steel Buildings</li>
+                  <li>• Complete Structural Bill of Materials (BOM)</li>
+                  <li>• 2D and 3D Equipment Layout Modeling</li>
+                </ul>
+              </div>
+
+              <!-- 4. Piping Layout & Stress Analysis -->
+              <div
+                class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm"
+              >
+                <div
+                  class="flex items-center gap-2.5 text-tts-navy font-extrabold text-base mb-3"
+                >
+                  <i class="fa-solid fa-bezier-curve text-tts-teal"></i>
+                  4. Piping Layout & Stress Analysis
+                </div>
+                <ul class="space-y-1.5 text-xs text-slate-600">
+                  <li>• Piping Specifications, Line Sizing & Detailing</li>
+                  <li>• Piping Flexibility & Thermal Stress Analysis</li>
+                  <li>• Piping Isometrics, BOM & Valve Data Sheets</li>
+                  <li>• Pipe Rack Layout, Structural & Civil Footings</li>
+                  <li>• Piping Support Details, Insulation Design & BOQ</li>
+                </ul>
+              </div>
+
+              <!-- 5. Tank Farm Detailing -->
+              <div
+                class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm"
+              >
+                <div
+                  class="flex items-center gap-2.5 text-tts-navy font-extrabold text-base mb-3"
+                >
+                  <i class="fa-solid fa-database text-tts-teal"></i>
+                  5. Tank Farm Detailing (API Codes)
+                </div>
+                <ul class="space-y-1.5 text-xs text-slate-600">
+                  <li>• Storage Tank Design as per API Codes</li>
+                  <li>• Complete Tank Fabrication Drawings</li>
+                  <li>• Tank Foundation Design & Detailing</li>
+                  <li>• Tank Farm Layout, Pump House & Piping Detailing</li>
+                </ul>
+              </div>
+
+              <!-- 6. Electrical Engineering -->
+              <div
+                class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm"
+              >
+                <div
+                  class="flex items-center gap-2.5 text-tts-navy font-extrabold text-base mb-3"
+                >
+                  <i class="fa-solid fa-bolt text-tts-teal"></i>
+                  6. Complete Electrical Detailing
+                </div>
+                <ul class="space-y-1.5 text-xs text-slate-600">
+                  <li>• Single Line Diagram (SLD) of the Plant</li>
+                  <li>• MCC / PCC Panel Design & Drawings</li>
+                  <li>• Cable Tray Layout & Complete Electrical BOM</li>
+                  <li>• Preparation of Electrical Tender Documents</li>
+                  <li>• Stage & Final Inspection of Transformers</li>
+                </ul>
+              </div>
+
+              <!-- 7. Instrumentation & Control -->
+              <div
+                class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm md:col-span-2 lg:col-span-3"
+              >
+                <div
+                  class="flex items-center gap-2.5 text-tts-navy font-extrabold text-base mb-3"
+                >
+                  <i class="fa-solid fa-microchip text-tts-teal"></i>
+                  7. Process Instrumentation & Control Room Engineering
+                </div>
+                <div
+                  class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs text-slate-600"
+                >
+                  <div>• Control Philosophy & Instrumentation Logic Design</div>
+                  <div>• Comprehensive I/O List & PLC / DCS Data Sheets</div>
+                  <div>
+                    • Data Sheets for All Field Instruments & Control Valves
+                  </div>
+                  <div>
+                    • Instrument Cable Tray Routing & Junction Box Drawings
+                  </div>
+                  <div>• Field Instrument Location Drawings</div>
+                  <div>• Ergonomic Layout of Main Control Room</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+         PAGE 4: PROJECTS & CLIENTS (SEARCHABLE & FILTERABLE)
+    ====================================================================== -->
+      <section id="page-projects" class="page-section">
+        <div class="blueprint-grid text-white py-14">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <span
+              class="text-xs font-mono uppercase tracking-wider text-tts-teal"
+              >350+ Columns • 30+ Loop Reactors • 100+ Clients</span
+            >
+            <h1 class="text-3xl sm:text-4xl font-extrabold mt-1">
+              Major Projects & Industrial Track Record
+            </h1>
+            <p class="text-slate-300 mt-3 max-w-3xl text-sm sm:text-base">
+              Explore our executed and ongoing engineering assignments across
+              Specialty Chemicals, Oleochemicals, Pharmaceuticals,
+              Petrochemicals, Aromatics, and International Refineries.
+            </p>
+          </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <!-- International & Export Footprint Highlight -->
+          <div
+            class="reveal-up bg-gradient-to-r from-tts-navy to-tts-navyLight text-white rounded-2xl p-6 sm:p-7 mb-8 border border-slate-700/80 shadow-sm"
+          >
+            <div
+              class="flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+            >
+              <div class="space-y-1.5">
+                <span
+                  class="text-xs font-mono uppercase tracking-wider text-tts-teal font-semibold"
+                  >Global Engineering Footprint</span
+                >
+                <h2 class="text-xl font-extrabold">
+                  Executed International Projects Across 7+ Countries
+                </h2>
+                <p class="text-xs text-slate-300 max-w-2xl">
+                  Beyond major Indian industrial hubs (Maharashtra, Gujarat,
+                  M.P., Karnataka, Telangana, West Bengal, Odisha, Uttarakhand),
+                  TTS has delivered process engineering packages for
+                  international facilities:
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span
+                  class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-tts-teal"
+                  >🇦🇪 UAE (Dubai Refinery & MEG)</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-white"
+                  >🇴🇲 Oman (OMIFCO Ammonia)</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-white"
+                  >🇸🇦 Saudi Arabia (MDEA)</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-white"
+                  >🇹🇭 Thailand (Aditya Birla)</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-white"
+                  >🇲🇾 Malaysia (Biocon / MPOB / Carotino)</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-white"
+                  >🇮🇩 Indonesia (Unilever / Wilmar)</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-white"
+                  >🇵🇭 Philippines (Pan Century)</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-white"
+                  >🇧🇩 Bangladesh (CVO Petrochem)</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Search & Category Filter Controls -->
+          <div
+            class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm mb-8"
+          >
+            <div
+              class="flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+            >
+              <!-- Filter Pills -->
+              <div class="flex flex-wrap gap-2" id="project-filters">
+                <button
+                  onclick="filterProjects('all')"
+                  data-filter="all"
+                  class="filter-btn active px-3.5 py-2 rounded-lg text-xs font-bold bg-tts-navy text-white transition cursor-pointer"
+                >
+                  All Projects
+                </button>
+                <button
+                  onclick="filterProjects('ongoing')"
+                  data-filter="ongoing"
+                  class="filter-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer"
+                >
+                  Ongoing Assignments
+                </button>
+                <button
+                  onclick="filterProjects('reactors')"
+                  data-filter="reactors"
+                  class="filter-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer"
+                >
+                  Jet Loop & Hydrogenation Reactors
+                </button>
+                <button
+                  onclick="filterProjects('distillation')"
+                  data-filter="distillation"
+                  class="filter-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer"
+                >
+                  Distillation & Absorption
+                </button>
+                <button
+                  onclick="filterProjects('oleochemicals')"
+                  data-filter="oleochemicals"
+                  class="filter-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer"
+                >
+                  Oleochemicals & Fatty Acids
+                </button>
+                <button
+                  onclick="filterProjects('pharma')"
+                  data-filter="pharma"
+                  class="filter-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer"
+                >
+                  Pharma & Solvent Recovery
+                </button>
+                <button
+                  onclick="filterProjects('international')"
+                  data-filter="international"
+                  class="filter-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer"
+                >
+                  International & Petrochem
+                </button>
+              </div>
+
+              <!-- Search Input -->
+              <div class="relative w-full lg:w-72 flex-shrink-0">
+                <i
+                  class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"
+                ></i>
+                <input
+                  type="text"
+                  id="project-search"
+                  oninput="renderProjects()"
+                  placeholder="Search client, chemical, location..."
+                  class="w-full pl-9 pr-4 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-tts-teal"
+                />
+              </div>
+            </div>
+            <div
+              class="mt-3 text-xs text-slate-500 font-mono"
+              id="project-count-label"
+            >
+              Showing all featured case studies
+            </div>
+          </div>
+
+          <!-- Projects Grid (Populated via JS) -->
+          <div
+            id="projects-grid"
+            class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
+          ></div>
+
+          <!-- Dedicated Solvent Recovery Job-Work Clients Directory -->
+          <div
+            class="mt-14 bg-white rounded-2xl border border-slate-200 p-7 shadow-sm"
+          >
+            <div
+              class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-200 mb-5"
+            >
+              <div>
+                <span
+                  class="text-xs font-mono text-tts-teal uppercase font-semibold"
+                  >Pharma-Grade Regeneration</span
+                >
+                <h3 class="text-xl font-extrabold text-tts-navy">
+                  Multipurpose Solvent Recovery Plants Engineered
+                </h3>
+              </div>
+              <span class="text-xs font-mono text-slate-500"
+                >Greenfield Total Engineering Scope</span
+              >
+            </div>
+            <p class="text-xs text-slate-600 mb-4">
+              Complete greenfield engineering for multipurpose distillation
+              facilities regenerating pharma-grade pure solvents from industrial
+              waste streams:
+            </p>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+              <div
+                class="p-3 rounded-lg bg-slate-50 border border-slate-200/70 font-medium text-slate-800"
+              >
+                1. Shivshakti Oxalates Pvt. Ltd., Kurkumbh MIDC, Daund
+              </div>
+              <div
+                class="p-3 rounded-lg bg-slate-50 border border-slate-200/70 font-medium text-slate-800"
+              >
+                2. Vardaan Petrochemicals, Panoli
+              </div>
+              <div
+                class="p-3 rounded-lg bg-slate-50 border border-slate-200/70 font-medium text-slate-800"
+              >
+                3. Swastik Petrochemicals Pvt. Ltd., Butibori MIDC, Nagpur
+              </div>
+              <div
+                class="p-3 rounded-lg bg-slate-50 border border-slate-200/70 font-medium text-slate-800"
+              >
+                4. Vyankatesh Udyog, Butibori MIDC, Nagpur
+              </div>
+              <div
+                class="p-3 rounded-lg bg-slate-50 border border-slate-200/70 font-medium text-slate-800"
+              >
+                5. Rushi Chemicals, Nardana MIDC, Dhulia
+              </div>
+              <div
+                class="p-3 rounded-lg bg-slate-50 border border-slate-200/70 font-medium text-slate-800"
+              >
+                6. Vardhaman Industries, Rayagada, Odisha
+              </div>
+              <div
+                class="p-3 rounded-lg bg-slate-50 border border-slate-200/70 font-medium text-slate-800"
+              >
+                7. Radiant Recyclers, SEZ Kandla (Cellosolve to Brake Fluids)
+              </div>
+              <div
+                class="p-3 rounded-lg bg-slate-50 border border-slate-200/70 font-medium text-slate-800"
+              >
+                8. Sri Gajanan Industries, Rabale MIDC, Navi Mumbai
+              </div>
+              <div
+                class="p-3 rounded-lg bg-slate-50 border border-slate-200/70 font-medium text-slate-800"
+              >
+                9. Garg Distilleries, Shirpur, Dist. Dhulia
+              </div>
+              <div
+                class="p-3 rounded-lg bg-slate-50 border border-slate-200/70 font-medium text-slate-800"
+              >
+                10. Inventys Research Company, Nagpur, Maharashtra
+              </div>
+              <div
+                class="p-3 rounded-lg bg-slate-50 border border-slate-200/70 font-medium text-slate-800"
+              >
+                11. Speciochem Products Pvt. Ltd., Tarapur, Maharashtra
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+         PAGE 5: GALLERY (DEDICATED IMAGE SLOTS FOR LATER UPLOAD)
+    ====================================================================== -->
+      <section id="page-gallery" class="page-section">
+        <div class="blueprint-grid text-white py-14">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div
+              class="flex flex-col md:flex-row md:items-center justify-between gap-4"
+            >
+              <div>
+                <span
+                  class="text-xs font-mono uppercase tracking-wider text-tts-teal"
+                  >Equipment, Plant Sites & 3D CAD Visuals</span
+                >
+                <h1 class="text-3xl sm:text-4xl font-extrabold mt-1">
+                  Project & Engineering Gallery
+                </h1>
+                <p class="text-slate-300 mt-2 max-w-2xl text-sm">
+                  Pre-structured gallery frames ready for your actual plant
+                  photographs, fabricated column shots, reactor skids, and 3D
+                  piping layouts.
+                </p>
+              </div>
+              <button
+                onclick="resetGallerySlots()"
+                class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition cursor-pointer self-start md:self-auto"
+              >
+                <i class="fa-solid fa-rotate-left"></i> Reset Dummy Placeholders
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <!-- Developer / Owner Helper Banner -->
+          <div
+            class="bg-tts-tealLight border border-tts-teal/30 rounded-2xl p-5 mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+          >
+            <div class="flex items-start gap-3">
+              <i
+                class="fa-solid fa-circle-info text-tts-teal text-lg mt-0.5"
+              ></i>
+              <div class="text-xs sm:text-sm text-tts-navy">
+                <strong>Ready for Your Real Photos:</strong> Each slot below has
+                a clear ID (<code
+                  class="font-mono bg-white px-1.5 py-0.5 rounded border border-tts-teal/20"
+                  >SLOT 01</code
+                >
+                –
+                <code
+                  class="font-mono bg-white px-1.5 py-0.5 rounded border border-tts-teal/20"
+                  >SLOT 08</code
+                >) and recommended dimensions (<code class="font-mono"
+                  >1200×900px</code
+                >). You can click <strong>"Preview Local Image"</strong> on any
+                card to test your own photos live right now, or replace the
+                <code class="font-mono">src</code> URLs in the HTML later.
+              </div>
+            </div>
+          </div>
+
+          <!-- 8 Categorized Gallery Slots -->
+          <div
+            id="gallery-grid"
+            class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"
+          ></div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+         PAGE 6: CONTACT & PROJECT INQUIRY
+    ====================================================================== -->
+      <section id="page-contact" class="page-section">
+        <div class="blueprint-grid text-white py-14">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <span
+              class="text-xs font-mono uppercase tracking-wider text-tts-teal"
+              >Get In Touch With Our Engineering Team</span
+            >
+            <h1 class="text-3xl sm:text-4xl font-extrabold mt-1">
+              Contact & Technical Consultation
+            </h1>
+            <p class="text-slate-300 mt-3 max-w-2xl text-sm sm:text-base">
+              Reach out to discuss greenfield chemical plants, distillation
+              column revamps, multiphase loop reactors, or complete Basic &
+              Detailed Engineering packages.
+            </p>
+          </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+          <div class="grid lg:grid-cols-12 gap-10">
+            <!-- Left Contact Details -->
+            <div class="lg:col-span-5 space-y-6">
+              <div
+                class="bg-white rounded-2xl border border-slate-200 p-7 shadow-sm space-y-6"
+              >
+                <div>
+                  <span
+                    class="text-xs font-mono uppercase tracking-wider text-tts-teal font-semibold"
+                    >Headquarters</span
+                  >
+                  <h2 class="text-xl font-extrabold text-tts-navy mt-1">
+                    Tejas Technical Services
+                  </h2>
+                  <p class="text-xs text-slate-500 mt-0.5">
+                    Consultants for Chemical Process Industry
+                  </p>
+                </div>
+
+                <div class="space-y-4 text-sm">
+                  <div class="flex items-start gap-3.5">
+                    <div
+                      class="w-10 h-10 rounded-xl bg-tts-tealLight text-tts-teal flex items-center justify-center flex-shrink-0"
+                    >
+                      <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div>
+                      <div class="font-bold text-tts-navy">
+                        Registered Office
+                      </div>
+                      <p class="text-slate-600 text-xs mt-0.5 leading-relaxed">
+                        Office #4, Satguru Elegance,<br />
+                        Behind Rutu Park, Majiwada,<br />
+                        Thane (W) 400601, Maharashtra, India.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="flex items-start gap-3.5">
+                    <div
+                      class="w-10 h-10 rounded-xl bg-tts-tealLight text-tts-teal flex items-center justify-center flex-shrink-0"
+                    >
+                      <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <div>
+                      <div class="font-bold text-tts-navy">
+                        Project & Technical Inquiries
+                      </div>
+                      <a
+                        href="mailto:project@tejastechnical.com"
+                        class="text-tts-teal font-semibold text-xs hover:underline mt-0.5 block"
+                      >
+                        project@tejastechnical.com
+                      </a>
+                    </div>
+                  </div>
+
+                  <div class="flex items-start gap-3.5">
+                    <div
+                      class="w-10 h-10 rounded-xl bg-tts-tealLight text-tts-teal flex items-center justify-center flex-shrink-0"
+                    >
+                      <i class="fa-solid fa-phone-volume"></i>
+                    </div>
+                    <div class="space-y-2 text-xs">
+                      <div>
+                        <div class="font-bold text-tts-navy">
+                          Dr. Satish R. Bhutada (Founder)
+                        </div>
+                        <a
+                          href="tel:+919820064920"
+                          class="text-slate-600 hover:text-tts-teal font-mono"
+                          >+91 98200 64920</a
+                        >
+                      </div>
+                      <div>
+                        <div class="font-bold text-tts-navy">
+                          Mr. Pradeep D. Mane (Sr. Chemical Engg)
+                        </div>
+                        <a
+                          href="tel:+919960891890"
+                          class="text-slate-600 hover:text-tts-teal font-mono"
+                          >+91 99608 91890</a
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pt-4 border-t border-slate-200">
+                  <button
+                    onclick="downloadCompanyBrochure()"
+                    class="w-full inline-flex items-center justify-center gap-2 bg-tts-navy hover:bg-tts-navyLight text-white font-bold text-xs py-3.5 px-4 rounded-xl transition cursor-pointer"
+                  >
+                    <i
+                      class="fa-solid fa-file-powerpoint text-tts-teal text-base"
+                    ></i>
+                    Download Company Brochure (PPT)
+                  </button>
+                </div>
+              </div>
+
+              <!-- Interactive Location Map Card -->
+              <div
+                class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm"
+              >
+                <div
+                  class="p-4 border-b border-slate-200 flex items-center justify-between"
+                >
+                  <span
+                    class="text-xs font-bold text-tts-navy flex items-center gap-2"
+                  >
+                    <i class="fa-solid fa-map-location-dot text-tts-teal"></i>
+                    Majiwada, Thane (W) Office Map
+                  </span>
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=Satguru+Elegance+Majiwada+Thane+West+400601"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-[11px] font-semibold text-tts-teal hover:underline"
+                  >
+                    Get Directions →
+                  </a>
+                </div>
+                <div class="h-60 w-full">
+                  <iframe
+                    title="Tejas Technical Services Thane Office Map"
+                    src="https://maps.google.com/maps?q=Satguru%20Elegance%2C%20Majiwada%2C%20Thane%20West%20400601&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                    class="w-full h-full border-0"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                  >
+                  </iframe>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Project Inquiry Form -->
+            <div
+              class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-7 sm:p-9 shadow-sm"
+            >
+              <h2 class="text-2xl font-extrabold text-tts-navy">
+                Submit a Project or Engineering Inquiry
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-6">
+                Share your process requirements (capacity, unit operation, or
+                revamp scope) and our engineering leads will respond promptly.
+              </p>
+
+              <form
+                id="inquiry-form"
+                onsubmit="handleInquirySubmit(event)"
+                class="space-y-5"
+              >
+                <div class="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5"
+                      >Full Name *</label
+                    >
+                    <input
+                      type="text"
+                      required
+                      placeholder="e.g., Rajesh Kulkarni"
+                      class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-tts-teal"
+                    />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5"
+                      >Company / Organization *</label
+                    >
+                    <input
+                      type="text"
+                      required
+                      placeholder="e.g., Specialty Chemicals Ltd."
+                      class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-tts-teal"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5"
+                      >Corporate Email *</label
+                    >
+                    <input
+                      type="email"
+                      required
+                      placeholder="name@company.com"
+                      class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-tts-teal"
+                    />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5"
+                      >Phone / WhatsApp *</label
+                    >
+                    <input
+                      type="tel"
+                      required
+                      placeholder="+91 98XXX XXXXX"
+                      class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-tts-teal"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5"
+                    >Engineering Scope / Requirement Area</label
+                  >
+                  <select
+                    class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-tts-teal bg-white"
+                  >
+                    <option>
+                      Distillation / Absorption / Stripping Column Design &
+                      Revamp
+                    </option>
+                    <option>
+                      Jet Loop Reactor / Hydrogenation / Multiphase Reactor
+                    </option>
+                    <option>
+                      Complete Basic & Detailed Engineering Package (Greenfield
+                      Plant)
+                    </option>
+                    <option>
+                      Solvent Recovery Plant (IPA, Acetone, Methanol, DMF, etc.)
+                    </option>
+                    <option>
+                      Oleochemicals / Fat Splitter / Fatty Acid / Glycerin Plant
+                    </option>
+                    <option>
+                      ASME / TEMA Heat Exchanger & Pressure Vessel Mechanical
+                      Design
+                    </option>
+                    <option>
+                      3D Plant Layout, Piping Stress Analysis, Civil /
+                      Electrical / Instrumentation
+                    </option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5"
+                    >Process Specifications & Project Brief *</label
+                  >
+                  <textarea
+                    rows="4"
+                    required
+                    placeholder="Describe feed composition, target capacity (TPD / TPA / KLPD), operating pressure/temperature, or timeline..."
+                    class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-tts-teal"
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  class="inline-flex items-center gap-2 bg-tts-teal hover:bg-tts-tealDark text-white font-bold text-sm px-7 py-3.5 rounded-xl shadow-md transition cursor-pointer"
+                >
+                  <i class="fa-solid fa-paper-plane"></i>
+                  Send Technical Inquiry
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- CORPORATE FOOTER -->
+    <footer class="bg-tts-navy text-slate-300 border-t border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div
+          class="grid md:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-slate-800"
+        >
+          <!-- Brand Info -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-8">
+                <svg
+                  viewBox="0 0 220 140"
+                  class="w-full h-full"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M 85 12 C 30 22, 4 62, 14 98 C 22 124, 56 138, 96 138 C 64 132, 34 116, 26 90 C 17 58, 42 26, 85 12 Z"
+                    fill="#1EA1B2"
+                  />
+                  <path
+                    d="M 135 128 C 190 118, 216 78, 206 42 C 198 16, 164 2, 124 2 C 156 8, 186 24, 194 50 C 203 82, 178 114, 135 128 Z"
+                    fill="#1EA1B2"
+                  />
+                  <ellipse
+                    cx="110"
+                    cy="70"
+                    rx="78"
+                    ry="52"
+                    fill="none"
+                    stroke="#1EA1B2"
+                    stroke-width="8.5"
+                    transform="rotate(-8 110 70)"
+                  />
+                  <g fill="#1EA1B2">
+                    <path
+                      d="M 54 53 L 91 53 L 88 62 L 77 62 L 77 89 L 66 89 L 66 62 L 51 62 Z"
+                    />
+                    <path
+                      d="M 94 53 L 131 53 L 128 62 L 117 62 L 117 89 L 106 89 L 106 62 L 91 62 Z"
+                    />
+                    <path
+                      d="M 166 53 L 143 53 C 136 53, 132 57, 132 63 C 132 69, 136 73, 143 73 L 154 73 C 156 73, 157 74, 157 76 C 157 78, 156 79, 154 79 L 132 79 L 129 89 L 156 89 C 164 89, 169 84, 169 77 C 169 70, 164 66, 156 66 L 146 66 C 144 66, 143 65, 143 63.5 C 143 62, 144 61, 146 61 L 163 61 Z"
+                    />
+                  </g>
+                </svg>
+              </div>
+              <div>
+                <span
+                  class="block text-white font-extrabold text-base tracking-tight"
+                  >TEJAS TECHNICAL SERVICES</span
+                >
+                <span
+                  class="block text-[11px] text-tts-teal font-mono uppercase"
+                  >Consultants for Chemical Process Industry</span
+                >
+              </div>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed max-w-md">
+              Established in 1992 by Dr. Satish R. Bhutada (Ph.D., U.D.C.T.
+              Mumbai). Specialized in Basic & Detailed Process Engineering,
+              Distillation Columns, Jet Loop Reactors, and Turnkey Chemical
+              Plant Design.
+            </p>
+            <button
+              onclick="downloadCompanyBrochure()"
+              class="inline-flex items-center gap-2 bg-tts-teal hover:bg-tts-tealDark text-white font-semibold text-xs px-4 py-2.5 rounded-lg transition cursor-pointer"
+            >
+              <i class="fa-solid fa-file-powerpoint"></i>
+              Download Company Brochure (PPT)
+            </button>
+          </div>
+
+          <!-- Quick Navigation -->
+          <div class="lg:col-span-3 space-y-2.5 text-xs">
+            <h4
+              class="text-white font-bold uppercase tracking-wider text-xs mb-3"
+            >
+              Quick Navigation
+            </h4>
+            <button
+              onclick="navigateTo('home')"
+              class="block hover:text-tts-teal transition"
+            >
+              Home Overview
+            </button>
+            <button
+              onclick="navigateTo('about')"
+              class="block hover:text-tts-teal transition"
+            >
+              About & Leadership Team
+            </button>
+            <button
+              onclick="navigateTo('capabilities')"
+              class="block hover:text-tts-teal transition"
+            >
+              Capabilities & Software
+            </button>
+            <button
+              onclick="navigateTo('projects')"
+              class="block hover:text-tts-teal transition"
+            >
+              Projects & Client Directory
+            </button>
+            <button
+              onclick="navigateTo('gallery')"
+              class="block hover:text-tts-teal transition"
+            >
+              Plant & Equipment Gallery
+            </button>
+            <button
+              onclick="navigateTo('contact')"
+              class="block hover:text-tts-teal transition"
+            >
+              Contact & Inquiry
+            </button>
+          </div>
+
+          <!-- Contact Coordinates -->
+          <div class="lg:col-span-4 space-y-2.5 text-xs">
+            <h4
+              class="text-white font-bold uppercase tracking-wider text-xs mb-3"
+            >
+              Corporate Office
+            </h4>
+            <p class="text-slate-400 leading-relaxed">
+              Office #4, Satguru Elegance, Behind Rutu Park,<br />
+              Majiwada, Thane (W) 400601, Maharashtra, India.
+            </p>
+            <p class="pt-1">
+              <span class="text-slate-400">Email:</span>
+              <a
+                href="mailto:project@tejastechnical.com"
+                class="text-tts-teal hover:underline font-medium"
+                >project@tejastechnical.com</a
+              >
+            </p>
+            <p class="font-mono text-slate-300">
+              Dr. Satish R. Bhutada: +91 98200 64920<br />
+              Mr. Pradeep D. Mane: +91 99608 91890
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2"
+        >
+          <p>© 1992–2025 Tejas Technical Services. All Rights Reserved.</p>
+          <p class="font-mono">
+            Process • Mechanical • Piping • Civil • Electrical • Instrumentation
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- CUSTOM TOAST / NOTIFICATION MESSAGE BOX (Replaces alert()) -->
+    <div
+      id="toast-box"
+      class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-tts-navy text-white border border-tts-teal/60 rounded-xl p-4 shadow-2xl transition-all"
+    >
+      <div class="flex items-start gap-3">
+        <i
+          id="toast-icon"
+          class="fa-solid fa-circle-check text-tts-teal text-lg mt-0.5"
+        ></i>
+        <div class="flex-1">
+          <h4
+            id="toast-title"
+            class="text-xs font-bold uppercase tracking-wider text-tts-teal"
+          >
+            Notification
+          </h4>
+          <p
+            id="toast-message"
+            class="text-xs text-slate-200 mt-1 leading-relaxed"
+          ></p>
+        </div>
+        <button
+          onclick="hideToast()"
+          class="text-slate-400 hover:text-white text-xs"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- LIGHTBOX MODAL FOR GALLERY INSPECTION -->
+    <div
+      id="lightbox-modal"
+      class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4"
+      onclick="closeLightbox(event)"
+    >
+      <div
+        class="bg-white rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl"
+        onclick="event.stopPropagation()"
+      >
+        <div
+          class="flex items-center justify-between px-5 py-3.5 bg-tts-navy text-white"
+        >
+          <span id="lightbox-title" class="text-sm font-bold"
+            >Gallery Preview</span
+          >
+          <button
+            onclick="closeLightbox()"
+            class="text-slate-300 hover:text-white text-lg"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div
+          class="bg-slate-900 flex items-center justify-center max-h-[75vh] overflow-hidden"
+        >
+          <img
+            id="lightbox-img"
+            src=""
+            alt="Expanded Gallery View"
+            class="max-h-[75vh] w-auto object-contain"
+          />
+        </div>
+        <div
+          class="p-4 bg-slate-50 flex items-center justify-between text-xs text-slate-600"
+        >
+          <span id="lightbox-desc"></span>
+          <span
+            id="lightbox-spec"
+            class="font-mono text-tts-teal font-semibold"
+          ></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- JAVASCRIPT APPLICATION LOGIC -->
+    <script>
+      // =========================================================================
+      // 1. MULTI-PAGE ROUTING & NAVIGATION
+      // =========================================================================
+      let currentPage = "home";
+
+      function navigateTo(pageId) {
+        currentPage = pageId;
+
+        // Hide all sections & show target section
+        document.querySelectorAll(".page-section").forEach((sec) => {
+          sec.classList.remove("active");
+        });
+        const target = document.getElementById("page-" + pageId);
+        if (target) {
+          target.classList.add("active");
+        }
+
+        // Update Desktop & Mobile Nav active styling
+        document.querySelectorAll(".nav-btn").forEach((btn) => {
+          if (btn.dataset.nav === pageId) {
+            btn.classList.add("bg-tts-tealLight", "text-tts-tealDark");
+            btn.classList.remove(
+              "text-slate-600",
+              "hover:text-tts-navy",
+              "hover:bg-slate-100",
+            );
+          } else {
+            btn.classList.remove("bg-tts-tealLight", "text-tts-tealDark");
+            btn.classList.add(
+              "text-slate-600",
+              "hover:text-tts-navy",
+              "hover:bg-slate-100",
+            );
+          }
+        });
+
+        document.querySelectorAll(".mobile-nav-btn").forEach((btn) => {
+          if (btn.dataset.nav === pageId) {
+            btn.classList.add("bg-tts-tealLight", "text-tts-tealDark");
+            btn.classList.remove("text-slate-700");
+          } else {
+            btn.classList.remove("bg-tts-tealLight", "text-tts-tealDark");
+            btn.classList.add("text-slate-700");
+          }
+        });
+
+        // Close mobile menu if open
+        const mobileMenu = document.getElementById("mobile-menu");
+        if (!mobileMenu.classList.contains("hidden")) {
+          mobileMenu.classList.add("hidden");
+        }
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        // Re-trigger scroll reveal observer for newly displayed page elements
+        setTimeout(initScrollAnimations, 60);
+      }
+
+      function toggleMobileMenu() {
+        const mobileMenu = document.getElementById("mobile-menu");
+        mobileMenu.classList.toggle("hidden");
+      }
+
+      // =========================================================================
+      // 2. TOAST NOTIFICATION SYSTEM
+      // =========================================================================
+      let toastTimeout;
+      function showToast(title, message, isError = false) {
+        const box = document.getElementById("toast-box");
+        const icon = document.getElementById("toast-icon");
+        document.getElementById("toast-title").textContent = title;
+        document.getElementById("toast-message").textContent = message;
+
+        icon.className = isError
+          ? "fa-solid fa-circle-exclamation text-amber-400 text-lg mt-0.5"
+          : "fa-solid fa-circle-check text-tts-teal text-lg mt-0.5";
+
+        box.classList.remove("hidden");
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(hideToast, 5500);
+      }
+
+      function hideToast() {
+        document.getElementById("toast-box").classList.add("hidden");
+      }
+
+      // =========================================================================
+      // 3. PROJECTS & CLIENTS DATA (FROM TTS PROFILE)
+      // =========================================================================
+      const projectsData = [
+        {
+          client: "Vinati Organics Ltd.",
+          location: "Lote MIDC, Mahad & Chiplun (Maharashtra)",
+          category: "ongoing",
+          tag: "Ongoing & Major",
+          title:
+            "2,4-DTBP, 2,6-DTBP, Metilox, MTHP, Anisole & IBB Capacity Expansion",
+          details:
+            "Technology transfer & detailed engineering for Anisole, 2,4/2,6-DTBP, Metilox & MTHP plants. Increased IBB plant distillation throughput by 120%, converted IBB condensers to hot-water heat recovery, revamped hot oil system, and designed ATBS columns (ACN, DMF, Methanol, Triple Effect Evaporator).",
+        },
+        {
+          client: "Al-Bahr Al Arabi",
+          location: "Dubai, UAE",
+          category: "international",
+          tag: "Ongoing • International",
+          title: "2,000 TPD Refinery Dehydration & Distillation Complex",
+          details:
+            "Ongoing complete basic and detailed engineering services for a 2,000 TPD refinery project comprising a 500 TPD dehydration unit and 3 × 500 TPD distillation trains.",
+        },
+        {
+          client: "Unilever Oleochemicals & Technithon Technologies",
+          location: "Indonesia",
+          category: "oleochemicals",
+          tag: "Ongoing • International",
+          title: "Fatty Acid Column Adequacy & DAMPA Recovery Column",
+          details:
+            "Comprehensive design study, hydraulic adequacy check for fatty acid distillation columns, and engineering of DAMPA recovery column for Unilever Indonesia.",
+        },
+        {
+          client: "GFL EV Products Ltd.",
+          location: "Bharuch, Gujarat",
+          category: "reactors",
+          tag: "Ongoing • EV Battery Chemicals",
+          title: "Pilot Plant High-Efficiency Loop Reactor",
+          details:
+            "Ongoing process design and detailed engineering services for a specialized pilot-plant multiphase loop reactor system.",
+        },
+        {
+          client: "Godrej Industries Ltd.",
+          location: "Vikhroli, Ambernath & Valia (All Locations)",
+          category: "oleochemicals",
+          tag: "Oleochemicals Flagship",
+          title:
+            "45,000 TPA Fatty Alcohol, 250 TPD Fat Splitter & Erucic Acid Plants",
+          details:
+            "Associated since 1999: Fatty alcohol distillation expansion (30,000 to 45,000 TPA), 250 TPD PFAD fat splitter, 50 TPD continuous hydrogenation, 50 & 75 TPD Erucic acid recovery, 150 TPD 3-column PFAD fractionation, APG plant, and 30,000 TPA EOU fatty alcohol plant.",
+        },
+        {
+          client: "Reliance Heat Transfer / Deepak Nitrite / Jayant Oil",
+          location: "Mumbai, Maharashtra",
+          category: "reactors",
+          tag: "Jet Loop Reactors",
+          title:
+            "High-Pressure Buss-Type Jet Loop & Gas-Inducing Reactors (10–30 Bar)",
+          details:
+            "Developed Jet Loop & Gas-Inducing reactors for Deepak Nitrite (3 kL, Nitro-to-Amino at 30 Bar), Bombay Oil (2 kL, Benzene ring hydrogenation at 20 Bar), and Jayant Oil Mills (10 kL, Castor oil hydrogenation at 10 Bar).",
+        },
+        {
+          client: "Aditya Birla Group & Grasim Industries",
+          location: "Thailand, Philippines, Malaysia, Nagda & Vilayat",
+          category: "international",
+          tag: "Domestic & International",
+          title: "Epichlorohydrin, 70 TPD USP Glycerin & 6m Dia H2S Scrubbers",
+          details:
+            "Epichlorohydrin revamp (15 to 20 KTPA, Thailand), 50–70 TPD USP glycerin distillation (Philippines), fatty acid columns (Malaysia), 50% CPW capacity boost & HCl abatement (Nagda), and 3.5m–6.0m dia H2S spray scrubbers (Vilayat).",
+        },
+        {
+          client: "Aarti Group (Aarti Drugs & Aarti Healthcare)",
+          location: "Vapi, Jhagadia, Tarapur & Dombivli",
+          category: "reactors",
+          tag: "Multiphase Reactors",
+          title: "2 kL, 4 kL & 10 kL Jet Loop Hydrogenation Reactors",
+          details:
+            "Engineered a 100 kg multipurpose pilot plant (Tarapur), 1,000 kg commercial unit (Dombivli), and 2 kL, 4 kL & 10 kL Jet Loop Reactors for nitro-to-amino and double-bond catalytic reductions.",
+        },
+        {
+          client: "Munters India / Former Norton Chemical (USA)",
+          location: "Pan-India & Oman (OMIFCO)",
+          category: "distillation",
+          tag: "Mass Transfer & Packed Towers",
+          title: "350+ Packed Towers, CO2 Absorbers & Refinery Internals",
+          details:
+            "Process & mechanical design of packed towers, internals & trays with EIL, Uhde, Toyo, Haldor Topsoe & Snam Progetti. Revamped CO2 absorbers at RCF Thal (reducing CO2 slip from 1000 ppm to 400 ppm), OMIFCO Oman Ammonia plant, IOC MTBE LLE, and Haldia Petrochemicals.",
+        },
+        {
+          client: "Prasol Chemicals Ltd.",
+          location: "Khopoli, Maharashtra",
+          category: "distillation",
+          tag: "Import Substitution",
+          title: "20,000 TPA Phenol & 10,000 TPA Acetone Plant + H2 PSA",
+          details:
+            "First indigenous Indian detailed process design for a 20,000 TPA Phenol–Acetone plant (built at ₹50 Cr vs ₹150 Cr imported know-how), plus Jet Loop Hydrogenation for DAA/Mesityl Oxide and Methanol-to-Hydrogen 4-bed PSA system.",
+        },
+        {
+          client: "Sheel Chand Agroils Pvt. Ltd.",
+          location: "Rudrapur, Uttarakhand",
+          category: "oleochemicals",
+          tag: "₹70 Cr Turnkey Complex",
+          title:
+            "100 TPD Fat Splitter, Glycerin Distillation & Stearic Acid Loop Reactor",
+          details:
+            "Complete Basic & Detailed Engineering (Civil, Structural, 3D Modeling, Piping Stress, Instrumentation & Electrical) for a ₹70 Crore integrated oleochemical complex.",
+        },
+        {
+          client: "Privi Organics Ltd.",
+          location: "Mahad, Maharashtra",
+          category: "distillation",
+          tag: "Aroma Chemicals",
+          title: "100 TPM Iso-E Super & 250 TPM Dihydromyrcenol Plants",
+          details:
+            "Continuous 6-column fractionation train for Iso-E Super, alpha-pinene hydrogenator & pyrolysis distillation for 250 TPM Dihydromyrcenol, and innovative low-CAPEX tank reactor design for Ionones.",
+        },
+        {
+          client: "Navin Fluorine Industries",
+          location: "Surat, Gujarat",
+          category: "reactors",
+          tag: "Fluoro-Specialty",
+          title: "1 Ton & 2 Ton Batch Jet Loop Reactors for Fluoro Compounds",
+          details:
+            "Designed high-efficiency batch jet loop reactor system for catalytic hydrogenation of Trifluoro-Nitrobenzene to its corresponding fluoro-amine.",
+        },
+        {
+          client: "Ipca Laboratories Ltd.",
+          location: "Mahad, Maharashtra",
+          category: "pharma",
+          tag: "Pharma & API",
+          title:
+            "2x Hydrogenation Reactor Productivity & IPA Azeotropic Distillation",
+          details:
+            "Doubled capacity of furfural reductive amination hydrogenation reactor at Mahad; designed & installed IPA-Water azeotropic distillation column and batch specialty intermediate unit.",
+        },
+        {
+          client: "Benzochem Industries Pvt. Ltd.",
+          location: "Maharashtra",
+          category: "distillation",
+          tag: "₹40 Cr Agro-Intermediates",
+          title:
+            "Export Agro-Intermediate Plant (Syngenta & Dow Agrochemicals)",
+          details:
+            "Complete basic & detailed engineering for ₹40 Cr facility manufacturing 2-Coumarone, 3-Isochromanone, and Prop CM Ester with high-pressure reactors, NH3/Br2/Cl2 scrubbers, and continuous belt dryers.",
+        },
+        {
+          client: "Narmada Chematur Petrochemicals Ltd.",
+          location: "Bharuch, Gujarat",
+          category: "distillation",
+          tag: "150% Capacity Revamp",
+          title: "Nitrobenzene, Aniline & TDI Plant Debottlenecking",
+          details:
+            "Increased distillation/absorption capacity to 150% across Nitrobenzene, Aniline, and TDI units; redesigned Phosgene absorption tower to eliminate recurrent 6-monthly maintenance shutdowns.",
+        },
+        {
+          client: "Chemithon Engineers / Wilmar / Carotino / MPOB",
+          location: "Dahej, Indonesia & Malaysia",
+          category: "international",
+          tag: "International Oleochemicals",
+          title:
+            "300 TPD Bio-Diesel Fixed Bed Hydrogenation & Methyl Ester Systems",
+          details:
+            "Methanol recovery & high-vacuum condensing for Wilmar (Indonesia), 300 TPD continuous fixed-bed hydrogenation for Carotino (Malaysia, IV 20 to 0.1), multipurpose loop reactor pilot plant for Malaysian Palm Oil Board, and BASF Dahej ammonia system.",
+        },
+        {
+          client: "Mangalam Organics Ltd.",
+          location: "Khopoli, Maharashtra",
+          category: "distillation",
+          tag: "200% Capacity Expansion",
+          title:
+            "Camphor, Terpineol, Resin & Turpentine Vacuum Distillation Complex",
+          details:
+            "Expanded plant capacity by 200% with high-vacuum falling film reboiler columns for Alpha-Pinene, Camphene, IsoBorneol acetate, Camphor, and Dipentene, including 3D layout & commissioning.",
+        },
+        {
+          client: "Kutch Chemical Industries Ltd.",
+          location: "Vadodara, Gujarat",
+          category: "reactors",
+          tag: "40 Bar Loop Reactors",
+          title: "10 Bar & 40 Bar Loop Reactors (5T Batch) for Chloro-Toluenes",
+          details:
+            "Engineered two high-pressure loop reactor systems (10 Bar and 40 Bar, 5T batch capacity) for toluidines and chloro-toluidines alongside downstream batch purification columns.",
+        },
+        {
+          client: "Godrej Agrovet Ltd.",
+          location: "Mumbai & Pan-India",
+          category: "distillation",
+          tag: "Agrochemicals",
+          title: "Bis-Pyribac & Proprietary Cotton Weedicide Greenfield Plants",
+          details:
+            "Complete basic & detailed engineering for proprietary cotton weedicide (200% subsequent expansion) and full plant engineering & commissioning for Bis-Pyribac based on client R&D.",
+        },
+        {
+          client: "Perfect / Servotech / Shankar Soya / Amitex",
+          location: "Nagpur, Indore & Julwania",
+          category: "oleochemicals",
+          tag: "Technology Transfer",
+          title: "Soya Lecithin Powder (3–10 TPD) & PC-35 Pharma Grade Plants",
+          details:
+            "Complete technology transfer, process design, detailed engineering, and commissioning of multiple 3 TPD, 4 TPD, 5 TPD & 10 TPD Lecithin Powder and 1–2 TPD PC-35 plants.",
+        },
+        {
+          client: "Watson Pharma, Sandoz, Fresenius Kabi & Biocon",
+          location: "Navi Mumbai, Kalyani, Bangalore & Malaysia",
+          category: "pharma",
+          tag: "Pharma Solvent Recovery",
+          title: "PLC-Automated Solvent Recovery & Natural Extraction Units",
+          details:
+            "Acetone/IPA recovery with PLC controls (Watson Pharma), Ethanol recovery (Sandoz), LLE & falling film solvent recovery (Fresenius Kabi Oncology), and ACN batch/continuous distillation (Biocon Malaysia).",
+        },
+        {
+          client: "The Dharamsi Morarji Chemicals Co. Ltd. (DMCC)",
+          location: "Roha, Dahej & Dubai",
+          category: "international",
+          tag: "Domestic & UAE",
+          title: "Ethylene Glycol (Dubai), Methanol (Roha) & DHDPS (Dahej)",
+          details:
+            "Detailed engineering for Ethylene Glycol distillation in Dubai, Methanol distillation & NOx recovery at Roha, and DHDPS project at Dahej.",
+        },
+        {
+          client: "Mehta Petro Refineries & Ecooils Sdn. Bhd.",
+          location: "Palghar, Dahej, Indonesia & Malaysia",
+          category: "international",
+          tag: "Refining & Extraction",
+          title:
+            "100 TPD NMP Aromatics Extraction & 300 TPD Spent Bleaching Earth Extraction",
+          details:
+            "100 TPD NMP liquid-liquid extraction & heavy crude distillation (Mehta Petro) and 300 TPD Hexane solid-liquid extraction & miscella refining BEP for Ecooils (Surabaya, Dumai & Johor).",
+        },
+      ];
+
+      let activeProjectFilter = "all";
+
+      function filterProjects(category) {
+        activeProjectFilter = category;
+        document.querySelectorAll(".filter-btn").forEach((btn) => {
+          if (btn.dataset.filter === category) {
+            btn.classList.add("bg-tts-navy", "text-white");
+            btn.classList.remove("bg-slate-100", "text-slate-700");
+          } else {
+            btn.classList.remove("bg-tts-navy", "text-white");
+            btn.classList.add("bg-slate-100", "text-slate-700");
+          }
+        });
+        renderProjects();
+      }
+
+      function renderProjects() {
+        const grid = document.getElementById("projects-grid");
+        const query = (document.getElementById("project-search")?.value || "")
+          .toLowerCase()
+          .trim();
+
+        const filtered = projectsData.filter((item) => {
+          const matchesCat =
+            activeProjectFilter === "all" ||
+            item.category === activeProjectFilter;
+          const matchesQuery =
+            !query ||
+            item.client.toLowerCase().includes(query) ||
+            item.location.toLowerCase().includes(query) ||
+            item.title.toLowerCase().includes(query) ||
+            item.details.toLowerCase().includes(query);
+          return matchesCat && matchesQuery;
+        });
+
+        document.getElementById("project-count-label").textContent =
+          `Displaying ${filtered.length} of ${projectsData.length} major engineering case studies`;
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center">
+            <i class="fa-solid fa-folder-open text-3xl text-slate-300 mb-3"></i>
+            <h3 class="text-base font-bold text-tts-navy">No matching case studies found</h3>
+            <p class="text-xs text-slate-500 mt-1">Try clearing your search keyword or selecting "All Projects".</p>
+          </div>
+        `;
+          return;
+        }
+
+        grid.innerHTML = filtered
+          .map(
+            (p) => `
+        <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-md bg-tts-tealLight text-tts-tealDark font-mono text-[11px] font-bold">
+                ${p.tag}
+              </span>
+              <span class="text-[11px] text-slate-400 font-medium text-right">
+                <i class="fa-solid fa-location-dot text-tts-teal mr-1"></i>${p.location}
+              </span>
+            </div>
+            <h3 class="text-base font-extrabold text-tts-navy">${p.client}</h3>
+            <h4 class="text-xs font-bold text-tts-tealDark mt-1">${p.title}</h4>
+            <p class="text-xs text-slate-600 mt-3 leading-relaxed">${p.details}</p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-mono text-slate-400">
+            <span>TTS Process & Detailed Engg</span>
+            <i class="fa-solid fa-check-double text-tts-teal"></i>
+          </div>
+        </article>
+      `,
+          )
+          .join("");
+      }
+
+      // =========================================================================
+      // 4. GALLERY IMAGE SLOTS (DUMMY PLACEHOLDERS + LIVE LOCAL PREVIEWER)
+      // =========================================================================
+      const defaultGallerySlots = [
+        {
+          id: "SLOT 01",
+          category: "Mass Transfer",
+          title: "Fractionating & Vacuum Distillation Columns",
+          desc: "High-efficiency structured & random packed distillation columns with falling film reboilers.",
+          spec: "Recommended: 1200×900px (4:3)",
+          img: "https://placehold.co/1200x900/0B192C/1EA1B2?text=SLOT+01%3A+DISTILLATION+COLUMNS%0A(Replace+with+Column+Site+Photo)",
+        },
+        {
+          id: "SLOT 02",
+          category: "Reactor Engineering",
+          title: "High-Pressure Buss-Type Jet Loop Reactor",
+          desc: "30 Bar catalytic hydrogenation reactor skid with external heat exchanger & gas-inducing nozzle.",
+          spec: "Recommended: 1200×900px (4:3)",
+          img: "https://placehold.co/1200x900/132742/1EA1B2?text=SLOT+02%3A+JET+LOOP+REACTOR%0A(Replace+with+Reactor+Skid+Photo)",
+        },
+        {
+          id: "SLOT 03",
+          category: "3D Modeling & CAD",
+          title: "3D Plant Equipment & Piping Isometric Model",
+          desc: "Complete 3D plant layout, pipe rack routing, flexibility stress analysis, and structural steel.",
+          spec: "Recommended: 1200×900px (4:3)",
+          img: "https://placehold.co/1200x900/0B192C/38BDF8?text=SLOT+03%3A+3D+PLANT+%26+PIPING+CAD%0A(Replace+with+3D+Model+Screenshot)",
+        },
+        {
+          id: "SLOT 04",
+          category: "Greenfield Plant",
+          title: "Integrated Oleochemical & Fat Splitting Plant",
+          desc: "Turnkey basic & detailed engineering for 100–250 TPD fatty acid & USP glycerin distillation.",
+          spec: "Recommended: 1200×900px (4:3)",
+          img: "https://placehold.co/1200x900/132742/38BDF8?text=SLOT+04%3A+OLEOCHEMICAL+PLANT%0A(Replace+with+Plant+Exterior+Photo)",
+        },
+        {
+          id: "SLOT 05",
+          category: "Heat Transfer",
+          title: "ASME / TEMA Shell & Tube Heat Exchangers",
+          desc: "Custom thermal & mechanical fabrication drawings for condensers, reboilers & multi-effect evaporators.",
+          spec: "Recommended: 1200×900px (4:3)",
+          img: "https://placehold.co/1200x900/0B192C/1EA1B2?text=SLOT+05%3A+HEAT+EXCHANGERS%0A(Replace+with+Fabrication+Photo)",
+        },
+        {
+          id: "SLOT 06",
+          category: "Solvent Recovery",
+          title: "PLC-Automated Pharma Solvent Recovery Unit",
+          desc: "Multipurpose azeotropic & extractive columns for pharma-grade IPA, Acetone, Methanol & DMF.",
+          spec: "Recommended: 1200×900px (4:3)",
+          img: "https://placehold.co/1200x900/132742/1EA1B2?text=SLOT+06%3A+SOLVENT+RECOVERY%0A(Replace+with+Skid+or+Column+Photo)",
+        },
+        {
+          id: "SLOT 07",
+          category: "Gas Scrubbing",
+          title: "Large-Diameter H2S, CO2 & Acid Gas Scrubbers",
+          desc: "3.5m to 6.0m diameter absorption spray columns and packed towers for pollution abatement.",
+          spec: "Recommended: 1200×900px (4:3)",
+          img: "https://placehold.co/1200x900/0B192C/38BDF8?text=SLOT+07%3A+SCRUBBING+TOWERS%0A(Replace+with+Absorber+Photo)",
+        },
+        {
+          id: "SLOT 08",
+          category: "Commissioning",
+          title: "On-Site Erection & Control Room Commissioning",
+          desc: "Field engineering supervision, hydro-testing, and DCS/PLC control loop commissioning.",
+          spec: "Recommended: 1200×900px (4:3)",
+          img: "https://placehold.co/1200x900/132742/38BDF8?text=SLOT+08%3A+SITE+COMMISSIONING%0A(Replace+with+Team+%2F+Site+Photo)",
+        },
+      ];
+
+      let galleryState = JSON.parse(JSON.stringify(defaultGallerySlots));
+
+      function renderGallery() {
+        const grid = document.getElementById("gallery-grid");
+        if (!grid) return;
+
+        grid.innerHTML = galleryState
+          .map(
+            (slot, idx) => `
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="relative aspect-[4/3] bg-slate-900 overflow-hidden group cursor-pointer" onclick="openLightbox(${idx})">
+              <img src="${slot.img}" alt="${slot.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+              <div class="absolute top-3 left-3 flex items-center gap-1.5">
+                <span class="bg-tts-navy/90 text-tts-teal font-mono text-[10px] font-bold px-2.5 py-1 rounded">${slot.id}</span>
+                <span class="bg-tts-teal text-white text-[10px] font-bold px-2 py-1 rounded">${slot.category}</span>
+              </div>
+              <div class="absolute inset-0 bg-tts-navy/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                <span class="bg-white text-tts-navy text-xs font-bold px-3.5 py-2 rounded-lg shadow">
+                  <i class="fa-solid fa-expand mr-1.5 text-tts-teal"></i>Inspect Frame
+                </span>
+              </div>
+            </div>
+
+            <div class="p-4">
+              <h3 class="text-sm font-extrabold text-tts-navy">${slot.title}</h3>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${slot.desc}</p>
+              <p class="text-[11px] font-mono text-slate-400 mt-2">${slot.spec}</p>
+            </div>
+          </div>
+
+          <div class="px-4 pb-4 pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+            <label class="flex-1 inline-flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-tts-tealLight text-tts-navy hover:text-tts-tealDark text-xs font-bold py-2 px-3 rounded-lg cursor-pointer transition">
+              <i class="fa-solid fa-upload text-tts-teal"></i>
+              <span>Preview Local Image</span>
+              <input type="file" accept="image/*" class="hidden" onchange="previewSlotImage(event, ${idx})" />
+            </label>
+          </div>
+        </div>
+      `,
+          )
+          .join("");
+      }
+
+      function previewSlotImage(event, index) {
+        const file = event.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          galleryState[index].img = e.target.result;
+          renderGallery();
+          showToast(
+            "Gallery Slot Updated",
+            `Loaded "${file.name}" into ${galleryState[index].id} for live preview.`,
+          );
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function resetGallerySlots() {
+        galleryState = JSON.parse(JSON.stringify(defaultGallerySlots));
+        renderGallery();
+        showToast(
+          "Placeholders Restored",
+          "All 8 gallery image slots have been reset to labeled placeholders.",
+        );
+      }
+
+      function openLightbox(index) {
+        const slot = galleryState[index];
+        document.getElementById("lightbox-title").textContent =
+          `${slot.id} — ${slot.title}`;
+        document.getElementById("lightbox-img").src = slot.img;
+        document.getElementById("lightbox-desc").textContent = slot.desc;
+        document.getElementById("lightbox-spec").textContent = slot.spec;
+        document.getElementById("lightbox-modal").classList.remove("hidden");
+      }
+
+      function closeLightbox(event) {
+        if (!event || event.target.id === "lightbox-modal") {
+          document.getElementById("lightbox-modal").classList.add("hidden");
+        }
+      }
+
+      // =========================================================================
+      // 5. DOWNLOADABLE COMPANY BROCHURE (PPT FILE GENERATOR)
+      // =========================================================================
+      function downloadCompanyBrochure() {
+        // Generates a clean, multi-slide HTML-based PowerPoint (.ppt) brochure
+        // containing the complete Tejas Technical Services corporate profile.
+        const pptHtmlContent = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office'
+              xmlns:w='urn:schemas-microsoft-com:office:word'
+              xmlns:p='urn:schemas-microsoft-com:office:powerpoint'
+              xmlns='http://www.w3.org/TR/REC-html40'>
+        <head>
+          <meta charset="utf-8">
+          <title>Tejas Technical Services — Company Profile Brochure</title>
+          <style>
+            body { font-family: Calibri, Arial, sans-serif; color: #0B192C; margin: 24px; }
+            .slide { border: 2px solid #1EA1B2; padding: 24px; margin-bottom: 28px; page-break-after: always; background: #FFFFFF; }
+            .header-bar { background: #0B192C; color: #FFFFFF; padding: 18px 22px; border-bottom: 5px solid #1EA1B2; }
+            h1 { margin: 0; font-size: 26pt; color: #FFFFFF; }
+            h2 { color: #0B192C; border-bottom: 2px solid #1EA1B2; padding-bottom: 6px; font-size: 18pt; }
+            h3 { color: #167F8D; font-size: 13pt; margin-bottom: 4px; }
+            .subtitle { color: #1EA1B2; font-size: 13pt; font-weight: bold; margin-top: 4px; }
+            .meta { font-size: 10pt; color: #CBD5E1; margin-top: 8px; }
+            table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 10.5pt; }
+            th { background: #0B192C; color: #FFFFFF; padding: 8px; text-align: left; }
+            td { border: 1px solid #CBD5E1; padding: 8px; vertical-align: top; }
+            ul { margin-top: 6px; padding-left: 18px; font-size: 11pt; line-height: 1.45; }
+          </style>
+        </head>
+        <body>
+          <!-- SLIDE 1: COVER -->
+          <div class="slide">
+            <div class="header-bar">
+              <h1>TEJAS TECHNICAL SERVICES (TTS)</h1>
+              <div class="subtitle">Consultants for Chemical Process Industry • Established 1992</div>
+              <div class="meta">
+                Office #4, Satguru Elegance, Behind Rutu Park, Majiwada, Thane (W) 400601, Maharashtra, India<br>
+                Email: project@tejastechnical.com | Tel: +91 98200 64920 / +91 99608 91890
+              </div>
+            </div>
+            <h2>Corporate Overview & Credentials</h2>
+            <p style="font-size:11.5pt; line-height:1.5;">
+              Founded in 1992 by <strong>Dr. Satish R. Bhutada</strong> (Ph.D., U.D.C.T. / ICT Mumbai), Tejas Technical Services delivers comprehensive Basic & Detailed Process Engineering, Equipment Design, and Plant Optimization services to chemical process industries in India and overseas.
+            </p>
+            <table>
+              <tr>
+                <th>350+ Fractionating Columns</th>
+                <th>30+ Jet Loop Reactors</th>
+                <th>100+ Industrial Clients</th>
+              </tr>
+              <tr>
+                <td>Hydraulic sizing, random & structured packings, sieve/valve/bubble cap trays & internals commissioned.</td>
+                <td>High-pressure Buss-type Jet Loop & gas-inducing reactors for hydrogenation, chlorination & ethoxylation.</td>
+                <td>Trusted across India, UAE, Oman, Saudi Arabia, Thailand, Malaysia, Indonesia & Philippines.</td>
+              </tr>
+            </table>
+          </div>
+
+          <!-- SLIDE 2: DESIGN CAPABILITIES & SOFTWARE -->
+          <div class="slide">
+            <h2>Core Process Design Capabilities & Software</h2>
+            <h3>A. Distillation, Absorption & Stripping Columns</h3>
+            <ul>
+              <li>Hydraulic & process design of packed (random & structured) and tray (bubble, sieve, valve) columns.</li>
+              <li>Close collaboration with former Norton (USA), Montz GmbH, and Raschig GmbH (Germany).</li>
+              <li>Binary, multi-component, azeotropic & extractive distillation using ASPEN HYSYS, Chemcad, Sulzer/Koch/Norton rating tools.</li>
+            </ul>
+            <h3>B. Multiphase Reactors & Heat Transfer Equipment</h3>
+            <ul>
+              <li>Buss-type Jet Loop Reactors & gas-inducing stirred tank reactors (up to 40 Bar) for nitro-to-amino reduction, ring hydrogenation, chlorination & ethoxylation.</li>
+              <li>Fixed-bed catalytic reactors, Shell & Tube heat exchangers, falling film reboilers, multi-effect evaporators & dryers.</li>
+              <li>ASME/TEMA mechanical design software (including reactor shaft calculations), AutoCAD & ActCAD.</li>
+            </ul>
+          </div>
+
+          <!-- SLIDE 3: TURNKEY ENGINEERING SCOPE -->
+          <div class="slide">
+            <h2>Activities Undertaken Across 7 Engineering Disciplines</h2>
+            <table>
+              <tr>
+                <th>Discipline</th>
+                <th>Key Engineering Deliverables</th>
+              </tr>
+              <tr>
+                <td><strong>1. Basic Engineering</strong></td>
+                <td>Complete Heat & Mass Balance, Simulations, Utility Requirements, PFD, P&ID, Equipment Data Sheets.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Mechanical Design</strong></td>
+                <td>ASME/TEMA Pressure Vessel & Heat Exchanger Design, Fabrication Drawings, Out-sourced Equipment Specs, ETP & Cooling Tower Basins.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Civil & Structural</strong></td>
+                <td>Equipment & Column Foundations, Structural Steel Buildings with BOM, 2D & 3D Equipment Layouts.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Piping & Stress</strong></td>
+                <td>Piping Specs, Sizing, Flexibility & Stress Analysis, Isometrics, BOM, Pipe Rack Drawings, Valve Data Sheets & Insulation BOQ.</td>
+              </tr>
+              <tr>
+                <td><strong>5. Tank Farm (API)</strong></td>
+                <td>Storage Tank Design per API Codes, Fabrication Drawings, Tank Foundations, Pump & Piping Layouts.</td>
+              </tr>
+              <tr>
+                <td><strong>6. Electrical</strong></td>
+                <td>Plant SLD, MCC/PCC Design & Drawings, Cable Tray Layouts, Electrical BOM, Tender Documents & Transformer Inspection.</td>
+              </tr>
+              <tr>
+                <td><strong>7. Instrumentation</strong></td>
+                <td>Control Logic, I/O List, PLC/DCS Data Sheets, Field Instrument Specs, Cable Tray Routing & Control Room Layout.</td>
+              </tr>
+            </table>
+          </div>
+
+          <!-- SLIDE 4: KEY CLIENTS & LEADERSHIP -->
+          <div class="slide">
+            <h2>Key Clients & Leadership Team</h2>
+            <p style="font-size:10.5pt;">
+              <strong>Major Clients:</strong> Reliance Industries, Aditya Birla Group / Grasim, Godrej Industries, Vinati Organics, Navin Fluorine, Piramal Pharma, Aarti Group, Unilever Indonesia, SRF Ltd., Laxmi Organics, Indian Oil (IOC), RCF, IFFCO, OMIFCO (Oman), Al-Bahr Al Arabi (Dubai), Biocon, Ipca Labs, Privi Organics, Prasol Chemicals, Mangalam Organics, and DMCC.
+            </p>
+            <h3>Leadership & Contact</h3>
+            <ul>
+              <li><strong>Dr. Satish R. Bhutada</strong> — Founder (B.Tech LIT Nagpur, M.Chem.Engg & Ph.D. U.D.C.T. Mumbai) | +91 98200 64920</li>
+              <li><strong>Mr. Pradeep D. Mane</strong> — Senior Chemical Engineer (20+ Yrs Exp) | +91 99608 91890</li>
+              <li><strong>Mr. Anil Panchal</strong> — Lead Mechanical Engineer, M.Tech (18+ Yrs Exp)</li>
+              <li><strong>Dr. Premnath V. Murge</strong> — Catalyst, Reactor & Hydrogen Specialist, Ph.D. BITS Pilani (15+ Yrs Exp)</li>
+            </ul>
+          </div>
+        </body>
+        </html>
+      `;
+
+        const blob = new Blob(["\ufeff", pptHtmlContent], {
+          type: "application/vnd.ms-powerpoint;charset=utf-8",
+        });
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "TTS_Company_Profile_Brochure.ppt";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+
+        showToast(
+          "Company Brochure Downloaded",
+          "TTS_Company_Profile_Brochure.ppt has been saved to your device.",
+        );
+      }
+
+      // =========================================================================
+      // 6. CONTACT FORM HANDLER
+      // =========================================================================
+      function handleInquirySubmit(event) {
+        event.preventDefault();
+        event.target.reset();
+        showToast(
+          "Project Inquiry Received",
+          "Thank you! Your technical inquiry has been logged for Dr. Satish R. Bhutada & Mr. Pradeep D. Mane (project@tejastechnical.com).",
+        );
+      }
+
+      // =========================================================================
+      // 7. SCROLL-REVEAL ANIMATIONS & ANIMATED METRIC COUNTERS
+      // =========================================================================
+      let revealObserver = null;
+
+      function animateCounter(el) {
+        if (el.dataset.counted === "true") return;
+        el.dataset.counted = "true";
+
+        const target = parseInt(el.dataset.target, 10);
+        const suffix = el.dataset.suffix || "";
+        const duration = 1200;
+        const startTime = performance.now();
+        const startVal = target === 1992 ? 1950 : 0;
+
+        function update(now) {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = Math.round(startVal + (target - startVal) * eased);
+          el.textContent = current + suffix;
+          if (progress < 1) {
+            requestAnimationFrame(update);
+          }
+        }
+        requestAnimationFrame(update);
+      }
+
+      function initScrollAnimations() {
+        if (revealObserver) {
+          revealObserver.disconnect();
+        }
+
+        const activeSection = document.querySelector(".page-section.active");
+        if (!activeSection) return;
+
+        const revealElements = activeSection.querySelectorAll(
+          ".reveal-up, .reveal-left, .reveal-right, .reveal-scale",
+        );
+        const counterElements =
+          activeSection.querySelectorAll(".counter-metric");
+
+        revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("reveal-visible");
+                if (entry.target.classList.contains("counter-metric")) {
+                  animateCounter(entry.target);
+                }
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.12,
+            rootMargin: "0px 0px -20px 0px",
+          },
+        );
+
+        revealElements.forEach((el) => revealObserver.observe(el));
+        counterElements.forEach((el) => revealObserver.observe(el));
+      }
+
+      // Initialize App on Load
+      window.addEventListener("DOMContentLoaded", () => {
+        navigateTo("home");
+        renderProjects();
+        renderGallery();
+        initScrollAnimations();
+      });
+    </script>
+  </body>
+</html>
