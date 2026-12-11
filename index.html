@@ -92,11 +92,9 @@
       @keyframes fadeSlideIn {
         from {
           opacity: 0;
-          transform: translateY(8px);
         }
         to {
           opacity: 1;
-          transform: translateY(0);
         }
       }
 
@@ -187,7 +185,7 @@
         isolation: isolate;
         background:
           radial-gradient(
-            circle at 82% 82%,
+            circle at 82% 12%,
             rgba(30, 161, 178, 0.18),
             transparent 24%
           ),
@@ -201,9 +199,10 @@
         z-index: 1;
         background: linear-gradient(
           90deg,
-          rgba(7, 21, 34, 0.78) 0%,
-          rgba(7, 21, 34, 0.56) 36%,
-          rgba(7, 21, 34, 0.12) 72%,
+          rgba(7, 21, 34, 0.82) 0%,
+          rgba(7, 21, 34, 0.58) 32%,
+          rgba(7, 21, 34, 0.2) 62%,
+          rgba(7, 21, 34, 0) 84%,
           rgba(7, 21, 34, 0) 100%
         );
         pointer-events: none;
@@ -226,15 +225,14 @@
       }
 
       .hero-background-video {
-        opacity: 1;
-        filter: saturate(0.9) contrast(1.05);
         position: absolute;
         inset: 0;
         width: 100%;
         height: 100%;
         object-fit: cover;
         object-position: center;
-        border: 0;
+        opacity: 1;
+        filter: saturate(0.9) contrast(1.05);
         pointer-events: none;
         animation: heroVideoDrift 18s ease-in-out infinite alternate;
       }
@@ -507,7 +505,6 @@
         .cad-flow,
         .cad-pulse,
         .hero-background-video,
-        .hero-background-video,
         .hero-animate,
         .hero-credential-card,
         .info-image {
@@ -748,21 +745,23 @@
             aria-hidden="true"
           >
             <video
-              class="hero-background-video"
+              class="hero-background-video absolute inset-0"
               autoplay
               muted
               loop
               playsinline
               preload="metadata"
               poster="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1600&q=85"
-              aria-hidden="true"
+              title="Industrial plant background video"
+              tabindex="-1"
             >
               <source
-                src="https://videos.pexels.com/video-files/2675515/2675515-hd_1920_1080_30fps.mp4"
+                src="./11887095-sd_960_540_25fps.mp4"
                 type="video/mp4"
               />
             </video>
           </div>
+
           <!-- Technical accent circle -->
           <div
             class="hero-accent absolute -right-24 -top-24 w-96 h-96 rounded-full border border-tts-teal/20 pointer-events-none"
@@ -772,7 +771,7 @@
           ></div>
 
           <div
-            class="hero-inner max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 relative z-10"
+            class="hero-inner relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8"
           >
             <div class="grid lg:grid-cols-12 gap-12 items-center">
               <div class="lg:col-span-7 space-y-6">
@@ -846,7 +845,7 @@
                       </h2>
                     </div>
                     <img
-                      src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=120&q=80"
+                      src="https://images.unsplash.com/photo-1513828583688-c52646e3b309?auto=format&fit=crop&w=120&q=80"
                       alt=""
                       class="info-image h-10 w-10 rounded-lg border border-sky-400/20"
                       loading="lazy"
@@ -1765,11 +1764,12 @@
                     muted
                     loop
                     playsinline
+                    preload="metadata"
                     poster="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1600&q=85"
                     aria-label="Tejas Technical Services project showcase video"
                   >
                     <source
-                      src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+                      src="./11887095-sd_960_540_25fps.mp4"
                       type="video/mp4"
                     />
                     Your browser does not support the video tag.
@@ -1826,7 +1826,7 @@
                     class="rounded-xl border border-slate-200 bg-slate-50 p-4"
                   >
                     <img
-                      src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=120&q=80"
+                      src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=120&q=80"
                       alt=""
                       class="info-image h-10 w-10 rounded-lg"
                       loading="lazy"
@@ -1842,7 +1842,7 @@
                     class="rounded-xl border border-slate-200 bg-slate-50 p-4"
                   >
                     <img
-                      src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=120&q=80"
+                      src="https://images.unsplash.com/photo-1581092335878-2d9ff86ca2bf?auto=format&fit=crop&w=120&q=80"
                       alt=""
                       class="info-image h-10 w-10 rounded-lg"
                       loading="lazy"
@@ -1858,7 +1858,7 @@
                     class="rounded-xl border border-slate-200 bg-slate-50 p-4"
                   >
                     <img
-                      src="https://images.unsplash.com/photo-1581094271901-8022df4466f9?auto=format&fit=crop&w=120&q=80"
+                      src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=120&q=80"
                       alt=""
                       class="info-image h-10 w-10 rounded-lg"
                       loading="lazy"
@@ -2157,7 +2157,7 @@
                 style="transition-delay: 240ms"
               >
                 <img
-                  src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=160&q=80"
+                  src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=160&q=80"
                   alt=""
                   class="info-image mb-4 h-14 w-14 rounded-xl object-cover ring-1 ring-white/15"
                   loading="lazy"
@@ -2637,7 +2637,7 @@
                 </p>
                 <ul class="space-y-2">
                   <li class="flex items-start gap-2">
-                    <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=96&q=80" alt="" class="info-image mt-0.5 h-7 w-7 flex-none rounded-md" loading="lazy" />
+                    <i class="fa-solid fa-microscope text-tts-teal mt-1"></i>
                     <span
                       ><strong>Ph.D. Dissertation:</strong> Hydrodynamic and
                       Mass Transfer studies of the Jet Loop Reactor (U.D.C.T.,
@@ -2645,7 +2645,7 @@
                     >
                   </li>
                   <li class="flex items-start gap-2">
-                    <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=96&q=80" alt="" class="info-image mt-0.5 h-7 w-7 flex-none rounded-md" loading="lazy" />
+                    <i class="fa-solid fa-flask text-tts-teal mt-1"></i>
                     <span
                       ><strong>M.Chem.Engg Research:</strong> Kinetics of
                       esterification of Phthalic anhydride with 2-ethyl hexanol
@@ -2653,7 +2653,7 @@
                     >
                   </li>
                   <li class="flex items-start gap-2">
-                    <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=96&q=80" alt="" class="info-image mt-0.5 h-7 w-7 flex-none rounded-md" loading="lazy" />
+                    <i class="fa-solid fa-book-open text-tts-teal mt-1"></i>
                     <span
                       ><strong>Publications:</strong> Authored 5 peer-reviewed
                       research papers in international chemical engineering
@@ -3239,12 +3239,9 @@
               <div
                 class="bg-tts-navyLight p-5 rounded-xl border border-slate-700/80"
               >
-                <img
-                  src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=160&q=80"
-                  alt=""
-                  class="info-image mb-3 h-12 w-12 rounded-lg"
-                  loading="lazy"
-                />
+                <i
+                  class="fa-solid fa-diagram-project text-tts-teal text-xl mb-3"
+                ></i>
                 <h3 class="font-bold text-sm text-white">Process Simulation</h3>
                 <p class="text-slate-300 mt-1.5 leading-relaxed">
                   ASPEN HYSYS & Chemcad for rigorous thermodynamic modeling,
@@ -3254,12 +3251,7 @@
               <div
                 class="bg-tts-navyLight p-5 rounded-xl border border-slate-700/80"
               >
-                <img
-                  src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=160&q=80"
-                  alt=""
-                  class="info-image mb-3 h-12 w-12 rounded-lg"
-                  loading="lazy"
-                />
+                <i class="fa-solid fa-sliders text-tts-teal text-xl mb-3"></i>
                 <h3 class="font-bold text-sm text-white">
                   Column & Internals Rating
                 </h3>
@@ -3272,12 +3264,7 @@
               <div
                 class="bg-tts-navyLight p-5 rounded-xl border border-slate-700/80"
               >
-                <img
-                  src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=160&q=80"
-                  alt=""
-                  class="info-image mb-3 h-12 w-12 rounded-lg"
-                  loading="lazy"
-                />
+                <i class="fa-solid fa-gears text-tts-teal text-xl mb-3"></i>
                 <h3 class="font-bold text-sm text-white">
                   Mechanical & Vessel Design
                 </h3>
@@ -3290,12 +3277,9 @@
               <div
                 class="bg-tts-navyLight p-5 rounded-xl border border-slate-700/80"
               >
-                <img
-                  src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=160&q=80"
-                  alt=""
-                  class="info-image mb-3 h-12 w-12 rounded-lg"
-                  loading="lazy"
-                />
+                <i
+                  class="fa-solid fa-compass-drafting text-tts-teal text-xl mb-3"
+                ></i>
                 <h3 class="font-bold text-sm text-white">
                   2D/3D CAD & Drafting
                 </h3>
@@ -3409,7 +3393,7 @@
                 <div
                   class="flex items-center gap-2.5 text-tts-navy font-extrabold text-base mb-3"
                 >
-                  <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=120&q=80" alt="" class="info-image h-9 w-9 flex-none rounded-md" loading="lazy" />
+                  <i class="fa-solid fa-file-lines text-tts-teal"></i>
                   1. Basic Engineering Package
                 </div>
                 <ul class="space-y-1.5 text-xs text-slate-600">
@@ -3428,7 +3412,7 @@
                 <div
                   class="flex items-center gap-2.5 text-tts-navy font-extrabold text-base mb-3"
                 >
-                  <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=120&q=80" alt="" class="info-image h-9 w-9 flex-none rounded-md" loading="lazy" />
+                  <i class="fa-solid fa-industry text-tts-teal"></i>
                   2. Mechanical Equipment Design
                 </div>
                 <ul class="space-y-1.5 text-xs text-slate-600">
@@ -3446,7 +3430,7 @@
                 <div
                   class="flex items-center gap-2.5 text-tts-navy font-extrabold text-base mb-3"
                 >
-                  <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=120&q=80" alt="" class="info-image h-9 w-9 flex-none rounded-md" loading="lazy" />
+                  <i class="fa-solid fa-building-columns text-tts-teal"></i>
                   3. Civil & Structural Detailing
                 </div>
                 <ul class="space-y-1.5 text-xs text-slate-600">
@@ -3464,7 +3448,7 @@
                 <div
                   class="flex items-center gap-2.5 text-tts-navy font-extrabold text-base mb-3"
                 >
-                  <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=120&q=80" alt="" class="info-image h-9 w-9 flex-none rounded-md" loading="lazy" />
+                  <i class="fa-solid fa-bezier-curve text-tts-teal"></i>
                   4. Piping Layout & Stress Analysis
                 </div>
                 <ul class="space-y-1.5 text-xs text-slate-600">
@@ -3483,7 +3467,7 @@
                 <div
                   class="flex items-center gap-2.5 text-tts-navy font-extrabold text-base mb-3"
                 >
-                  <img src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=120&q=80" alt="" class="info-image h-9 w-9 flex-none rounded-md" loading="lazy" />
+                  <i class="fa-solid fa-database text-tts-teal"></i>
                   5. Tank Farm Detailing (API Codes)
                 </div>
                 <ul class="space-y-1.5 text-xs text-slate-600">
@@ -3501,7 +3485,7 @@
                 <div
                   class="flex items-center gap-2.5 text-tts-navy font-extrabold text-base mb-3"
                 >
-                  <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=120&q=80" alt="" class="info-image h-9 w-9 flex-none rounded-md" loading="lazy" />
+                  <i class="fa-solid fa-bolt text-tts-teal"></i>
                   6. Complete Electrical Detailing
                 </div>
                 <ul class="space-y-1.5 text-xs text-slate-600">
@@ -3520,7 +3504,7 @@
                 <div
                   class="flex items-center gap-2.5 text-tts-navy font-extrabold text-base mb-3"
                 >
-                  <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=120&q=80" alt="" class="info-image h-9 w-9 flex-none rounded-md" loading="lazy" />
+                  <i class="fa-solid fa-microchip text-tts-teal"></i>
                   7. Process Instrumentation & Control Room Engineering
                 </div>
                 <div
@@ -4814,12 +4798,9 @@
                 <i class="fa-solid fa-location-dot text-tts-teal mr-1.5"></i>${p.location}
               </span>
             </div>
-            <img
-              src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=160&q=80"
-              alt=""
-              class="info-image mb-4 h-12 w-12 rounded-lg object-cover shadow-sm"
-              loading="lazy"
-            />
+            <div class="w-10 h-10 rounded-lg bg-tts-navy text-tts-teal flex items-center justify-center mb-4 shadow-sm">
+              <i class="fa-solid fa-industry"></i>
+            </div>
             <h3 class="text-lg font-extrabold text-tts-navy">${p.client}</h3>
             <h4 class="text-sm font-bold text-tts-tealDark mt-2 leading-snug">${p.title}</h4>
             <p class="text-xs text-slate-600 mt-3 leading-relaxed">${p.details}</p>
