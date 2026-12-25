@@ -6890,26 +6890,33 @@
         },
       ];
 
+      function getClientMapProjects(location) {
+        const searchTerms = location.matchTerms.map((term) => term.toLowerCase());
+        return projectsData.filter((project) => {
+          const projectText =
+            `${project.location} ${project.details}`.toLowerCase();
+          return searchTerms.some((term) => projectText.includes(term));
+        });
+      }
+
+      const visibleClientMapLocations = clientMapLocations.filter(
+        (location) => getClientMapProjects(location).length > 0,
+      );
+
       let clientWorldMap = null;
       let activeClientMapLocationId = "all-projects";
       const clientMapMarkers = new Map();
 
       function selectClientMapLocation(locationId, focusMap = false) {
         const showAllProjects = locationId === "all-projects";
-        const selected = clientMapLocations.find(
+        const selected = visibleClientMapLocations.find(
           (location) => location.id === locationId,
         );
         if (!selected && !showAllProjects) return;
         activeClientMapLocationId = locationId;
-        const searchTerms =
-          selected?.matchTerms.map((term) => term.toLowerCase()) || [];
         const matchingProjects = showAllProjects
           ? projectsData
-          : projectsData.filter((project) => {
-              const projectText =
-                `${project.location} ${project.details}`.toLowerCase();
-              return searchTerms.some((term) => projectText.includes(term));
-            });
+          : getClientMapProjects(selected);
         const panelProjectsMarkup = matchingProjects.length
           ? `<ul class="client-map-project-list mt-3 max-h-72 space-y-2 overflow-y-auto border-t border-white/10 pt-3">
               ${matchingProjects
@@ -7029,7 +7036,7 @@
         );
         if (!mapContainer || !locations || !mapInfoOverlay) return;
 
-        locations.innerHTML = clientMapLocations
+        locations.innerHTML = visibleClientMapLocations
           .map(
             (location) => `
               <button
@@ -7097,7 +7104,7 @@
             '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
         }).addTo(clientWorldMap);
 
-        clientMapLocations.forEach((location) => {
+        visibleClientMapLocations.forEach((location) => {
           const marker = L.circleMarker(
             [location.latitude, location.longitude],
             {
