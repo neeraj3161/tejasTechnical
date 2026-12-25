@@ -2851,14 +2851,7 @@
                   </div>
                 </div>
                 <button
-                  onclick="
-                    openImageLightbox(
-                      '/massTransferSystem.png',
-                      'Column Capabilities',
-                      'Industrial distillation and mass transfer equipment',
-                      this,
-                    )
-                  "
+                  onclick="navigateTo('capabilities')"
                   class="mx-7 mb-7 mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-tts-teal hover:text-tts-tealDark"
                 >
                   View Column Capabilities
@@ -2876,7 +2869,7 @@
                     type="button"
                     class="group relative block h-48 w-full overflow-hidden bg-slate-900 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tts-teal"
                     aria-label="View Multiphase Reactor Engineering image full size"
-                    data-lightbox-src="https://images.unsplash.com/photo-1581094271901-8022df4466f9?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+                    data-lightbox-src="multi.png"
                     data-lightbox-title="Multiphase Reactor Engineering"
                     data-lightbox-alt="Industrial multiphase reactor and process skid"
                     onclick="
@@ -2889,7 +2882,7 @@
                     "
                   >
                     <img
-                      src="https://images.unsplash.com/photo-1581094271901-8022df4466f9?auto=format&fit=crop&w=900&q=85"
+                      src="multi.png"
                       alt="Industrial multiphase reactor and process skid"
                       class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                       loading="lazy"
@@ -2948,7 +2941,7 @@
                     type="button"
                     class="group relative block h-48 w-full overflow-hidden bg-slate-900 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tts-teal"
                     aria-label="View Heat Transfer & Turnkey EPCM image full size"
-                    data-lightbox-src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+                    data-lightbox-src="heatTransfer.png"
                     data-lightbox-title="Heat Transfer & Turnkey EPCM"
                     data-lightbox-alt="Shell and tube heat transfer equipment"
                     onclick="
@@ -2961,7 +2954,7 @@
                     "
                   >
                     <img
-                      src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=900&q=85"
+                      src="heatTransfer.png"
                       alt="Shell and tube heat transfer equipment"
                       class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                       loading="lazy"
@@ -3769,130 +3762,26 @@
                 <h2
                   class="text-2xl sm:text-3xl font-extrabold text-tts-navy mt-1"
                 >
-                  Industrial Gallery & Image Slots
+                  Project & Engineering Gallery
                 </h2>
                 <p class="text-slate-600 text-sm mt-1">
-                  Dedicated frames pre-configured for your commissioned
-                  distillation towers, jet loop reactors, and 3D piping layouts.
+                  A selection of plant installations, process equipment, and 3D
+                  engineering visuals from the project archive.
                 </p>
               </div>
               <button
                 onclick="navigateTo('gallery')"
                 class="inline-flex items-center gap-2 bg-tts-navy hover:bg-tts-navyLight text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition cursor-pointer self-start md:self-auto"
               >
-                Open Full Gallery & Upload Tester
+                Open Full Gallery
                 <i class="fa-solid fa-images"></i>
               </button>
             </div>
 
-            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              <!-- Preview Slot 1 -->
-              <div
-                onclick="navigateTo('gallery')"
-                class="reveal-scale group cursor-pointer rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm hover:shadow-md transition"
-              >
-                <div class="relative aspect-[4/3] bg-slate-900 overflow-hidden">
-                  <img
-                    src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=800&q=80"
-                    alt="Gallery Slot 01"
-                    class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-                  />
-                  <span
-                    class="absolute top-3 left-3 bg-tts-navy/90 text-tts-teal text-[11px] font-mono px-2.5 py-1 rounded"
-                    >SLOT 01 • ADD PHOTO</span
-                  >
-                </div>
-                <div class="p-4">
-                  <h4 class="font-bold text-sm text-tts-navy">
-                    Fractionating Column Assembly
-                  </h4>
-                  <p class="text-xs text-slate-500 mt-1">
-                    Structured packing & vacuum distillation unit
-                  </p>
-                </div>
-              </div>
-
-              <!-- Preview Slot 2 -->
-              <div
-                onclick="navigateTo('gallery')"
-                class="reveal-scale group cursor-pointer rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm hover:shadow-md transition"
-                style="transition-delay: 80ms"
-              >
-                <div class="relative aspect-[4/3] bg-slate-900 overflow-hidden">
-                  <img
-                    src="https://images.unsplash.com/photo-1581094271901-8022df4466f9?auto=format&fit=crop&w=800&q=80"
-                    alt="Gallery Slot 02"
-                    class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-                  />
-                  <span
-                    class="absolute top-3 left-3 bg-tts-navy/90 text-tts-teal text-[11px] font-mono px-2.5 py-1 rounded"
-                    >SLOT 02 • ADD PHOTO</span
-                  >
-                </div>
-                <div class="p-4">
-                  <h4 class="font-bold text-sm text-tts-navy">
-                    High-Pressure Jet Loop Reactor
-                  </h4>
-                  <p class="text-xs text-slate-500 mt-1">
-                    30 Bar catalytic hydrogenation reactor skid
-                  </p>
-                </div>
-              </div>
-
-              <!-- Preview Slot 3 -->
-              <div
-                onclick="navigateTo('gallery')"
-                class="reveal-scale group cursor-pointer rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm hover:shadow-md transition"
-                style="transition-delay: 160ms"
-              >
-                <div class="relative aspect-[4/3] bg-slate-900 overflow-hidden">
-                  <img
-                    src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=800&q=80"
-                    alt="Gallery Slot 03"
-                    class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-                  />
-                  <span
-                    class="absolute top-3 left-3 bg-tts-navy/90 text-tts-teal text-[11px] font-mono px-2.5 py-1 rounded"
-                    >SLOT 03 • ADD PHOTO</span
-                  >
-                </div>
-                <div class="p-4">
-                  <h4 class="font-bold text-sm text-tts-navy">
-                    3D Equipment & Piping Layout
-                  </h4>
-                  <p class="text-xs text-slate-500 mt-1">
-                    Isometrics, stress analysis & structural steel
-                  </p>
-                </div>
-              </div>
-
-              <!-- Preview Slot 4 -->
-              <div
-                onclick="navigateTo('gallery')"
-                class="reveal-scale group cursor-pointer rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm hover:shadow-md transition"
-                style="transition-delay: 240ms"
-              >
-                <div class="relative aspect-[4/3] bg-slate-900 overflow-hidden">
-                  <img
-                    src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=800&q=80"
-                    alt="Gallery Slot 04"
-                    class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-                  />
-                  <span
-                    class="absolute top-3 left-3 bg-tts-navy/90 text-tts-teal text-[11px] font-mono px-2.5 py-1 rounded"
-                    >SLOT 04 • ADD PHOTO</span
-                  >
-                </div>
-                <div class="p-4">
-                  <h4 class="font-bold text-sm text-tts-navy">
-                    Greenfield Oleochemical Complex
-                  </h4>
-                  <p class="text-xs text-slate-500 mt-1">
-                    Turnkey basic & detailed engineering execution
-                  </p>
-                </div>
-              </div>
-            </div>
+            <div
+              id="home-gallery-preview"
+              class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"
+            ></div>
           </div>
         </div>
 
@@ -4500,44 +4389,81 @@
                   Distillation, Absorption & Stripping Columns
                 </h2>
               </div>
-              <ul class="space-y-3 text-sm text-slate-600">
-                <li class="flex items-start gap-2.5">
-                  <i class="fa-solid fa-circle-check text-tts-teal mt-1"></i>
-                  <span
-                    ><strong>Hydraulic & Internals Design:</strong> Packed
-                    columns (random and structured packings) and tray columns
-                    (Bubble cap, Sieve, and Valve trays) including liquid
-                    distributors, redistributors, and support plates.</span
+              <div
+                class="grid gap-5 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:items-start"
+              >
+                <figure class="min-w-0">
+                  <button
+                    type="button"
+                    class="group relative block aspect-[3/4] w-full overflow-hidden rounded-xl border border-slate-200 bg-gradient-to-br from-slate-100 via-white to-tts-tealLight p-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-tts-teal"
+                    aria-label="View distillation column engineering infographic full size"
+                    onclick="
+                      openImageLightbox(
+                        'distillation.png',
+                        'Distillation, Absorption & Stripping Columns',
+                        'Engineering infographic comparing packed and tray columns, internals, and separation systems',
+                        this,
+                      )
+                    "
                   >
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <i class="fa-solid fa-circle-check text-tts-teal mt-1"></i>
-                  <span
-                    ><strong>Global Technology Heritage:</strong> Extensive
-                    collaboration with former <strong>Norton (USA)</strong>,
-                    <strong>Montz GmbH</strong>, and
-                    <strong>Raschig GmbH (Germany)</strong> packing & tray
-                    rating methodologies.</span
+                    <img
+                      src="distillation.png"
+                      alt=""
+                      class="block h-full w-full rounded-lg object-contain transition duration-500 group-hover:scale-[1.02]"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span
+                      class="absolute bottom-4 right-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/40 bg-tts-navy/80 text-white shadow-lg transition group-hover:scale-110 group-hover:bg-tts-teal"
+                      aria-hidden="true"
+                      ><i class="fa-solid fa-expand text-xs"></i
+                    ></span>
+                  </button>
+                  <figcaption
+                    class="mt-2 text-center text-[11px] font-medium text-slate-500"
                   >
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <i class="fa-solid fa-circle-check text-tts-teal mt-1"></i>
-                  <span
-                    ><strong>Complex Separations:</strong> Process design for
-                    binary, multi-component, high-vacuum, azeotropic, and
-                    extractive distillation systems.</span
-                  >
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <i class="fa-solid fa-circle-check text-tts-teal mt-1"></i>
-                  <span
-                    ><strong>Simulation & Rating Suites:</strong> Proficient in
-                    <strong>ASPEN HYSYS</strong>, <strong>Chemcad</strong>, and
-                    Norton / Koch / Sulzer / Raschig hydraulic rating
-                    programs.</span
-                  >
-                </li>
-              </ul>
+                    Packed & tray columns, internals, and separation systems
+                  </figcaption>
+                </figure>
+                <ul class="space-y-3 text-sm text-slate-600">
+                  <li class="flex items-start gap-2.5">
+                    <i class="fa-solid fa-circle-check text-tts-teal mt-1"></i>
+                    <span
+                      ><strong>Hydraulic & Internals Design:</strong> Packed
+                      columns (random and structured packings) and tray columns
+                      (Bubble cap, Sieve, and Valve trays) including liquid
+                      distributors, redistributors, and support plates.</span
+                    >
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <i class="fa-solid fa-circle-check text-tts-teal mt-1"></i>
+                    <span
+                      ><strong>Global Technology Heritage:</strong> Extensive
+                      collaboration with former <strong>Norton (USA)</strong>,
+                      <strong>Montz GmbH</strong>, and
+                      <strong>Raschig GmbH (Germany)</strong> packing & tray
+                      rating methodologies.</span
+                    >
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <i class="fa-solid fa-circle-check text-tts-teal mt-1"></i>
+                    <span
+                      ><strong>Complex Separations:</strong> Process design for
+                      binary, multi-component, high-vacuum, azeotropic, and
+                      extractive distillation systems.</span
+                    >
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <i class="fa-solid fa-circle-check text-tts-teal mt-1"></i>
+                    <span
+                      ><strong>Simulation & Rating Suites:</strong> Proficient
+                      in <strong>ASPEN HYSYS</strong>, <strong>Chemcad</strong>,
+                      and Norton / Koch / Sulzer / Raschig hydraulic rating
+                      programs.</span
+                    >
+                  </li>
+                </ul>
+              </div>
             </div>
 
             <!-- B. Multiphase Reactors & Other Equipment -->
@@ -4553,227 +4479,476 @@
                   Multiphase Reactors & Heat Transfer
                 </h2>
               </div>
-              <ul class="space-y-3 text-sm text-slate-600">
-                <li class="flex items-start gap-2.5">
-                  <i class="fa-solid fa-circle-check text-tts-teal mt-1"></i>
-                  <span
-                    ><strong>Buss-Type Jet Loop Reactors:</strong> Specialized
-                    high-mass-transfer loop reactor design for catalytic
-                    hydrogenation, chlorination, and ethoxylation up to 40
-                    bar.</span
+              <div
+                class="grid gap-5 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:items-start"
+              >
+                <figure class="min-w-0">
+                  <button
+                    type="button"
+                    class="group relative block aspect-[3/4] w-full overflow-hidden rounded-xl border border-slate-200 bg-gradient-to-br from-slate-100 via-white to-tts-tealLight p-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-tts-teal"
+                    aria-label="View multiphase reactor and heat transfer infographic full size"
+                    onclick="
+                      openImageLightbox(
+                        'multiphase.png',
+                        'Multiphase Reactors & Heat Transfer',
+                        'Engineering infographic showing jet loop, stirred tank, fixed-bed, and thermal equipment systems',
+                        this,
+                      )
+                    "
                   >
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <i class="fa-solid fa-circle-check text-tts-teal mt-1"></i>
-                  <span
-                    ><strong>Gas-Inducing Stirred Tank Reactors:</strong> Custom
-                    gas-inducing impellers and shaft calculations for
-                    gas-liquid-solid reactions (nitro-to-amino reduction, ring
-                    hydrogenation, oxidation).</span
+                    <img
+                      src="multiphase.png"
+                      alt=""
+                      class="block h-full w-full rounded-lg object-contain transition duration-500 group-hover:scale-[1.02]"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span
+                      class="absolute bottom-4 right-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/40 bg-tts-navy/80 text-white shadow-lg transition group-hover:scale-110 group-hover:bg-tts-teal"
+                      aria-hidden="true"
+                      ><i class="fa-solid fa-expand text-xs"></i
+                    ></span>
+                  </button>
+                  <figcaption
+                    class="mt-2 text-center text-[11px] font-medium text-slate-500"
                   >
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <i class="fa-solid fa-circle-check text-tts-teal mt-1"></i>
-                  <span
-                    ><strong>Fixed-Bed & Fluidized Catalytic Reactors:</strong>
-                    Vapor-phase catalytic reactors, continuous catalyst
-                    reformers, and downflow loop reactors.</span
-                  >
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <i class="fa-solid fa-circle-check text-tts-teal mt-1"></i>
-                  <span
-                    ><strong>Thermal & Evaporation Equipment:</strong> Heat
-                    exchangers, falling film reboilers, multi-effect
-                    evaporators, dryers, direct contact heat exchangers, and
-                    humidification/dehumidification towers.</span
-                  >
-                </li>
-              </ul>
+                    Reactor engineering, process applications, and thermal systems
+                  </figcaption>
+                </figure>
+                <ul class="space-y-3 text-sm text-slate-600">
+                  <li class="flex items-start gap-2.5">
+                    <i class="fa-solid fa-circle-check text-tts-teal mt-1"></i>
+                    <span
+                      ><strong>Buss-Type Jet Loop Reactors:</strong> Specialized
+                      high-mass-transfer loop reactor design for catalytic
+                      hydrogenation, chlorination, and ethoxylation up to 40
+                      bar.</span
+                    >
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <i class="fa-solid fa-circle-check text-tts-teal mt-1"></i>
+                    <span
+                      ><strong>Gas-Inducing Stirred Tank Reactors:</strong>
+                      Custom gas-inducing impellers and shaft calculations for
+                      gas-liquid-solid reactions (nitro-to-amino reduction,
+                      ring hydrogenation, oxidation).</span
+                    >
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <i class="fa-solid fa-circle-check text-tts-teal mt-1"></i>
+                    <span
+                      ><strong>Fixed-Bed & Fluidized Catalytic Reactors:</strong>
+                      Vapor-phase catalytic reactors, continuous catalyst
+                      reformers, and downflow loop reactors.</span
+                    >
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <i class="fa-solid fa-circle-check text-tts-teal mt-1"></i>
+                    <span
+                      ><strong>Thermal & Evaporation Equipment:</strong> Heat
+                      exchangers, falling film reboilers, multi-effect
+                      evaporators, dryers, direct contact heat exchangers, and
+                      humidification/dehumidification towers.</span
+                    >
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
 
           <!-- Computational & Software Facilities -->
           <div
-            class="reveal-up bg-tts-navy text-white rounded-2xl p-7 sm:p-9 shadow-md"
+            class="reveal-up blueprint-grid relative isolate overflow-hidden rounded-3xl border border-slate-700/80 p-6 text-white shadow-2xl sm:p-8 lg:p-9"
           >
             <div
-              class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-700 pb-5 mb-6"
+              class="relative mb-8 flex flex-col gap-5 border-b border-white/10 pb-6 sm:flex-row sm:items-end sm:justify-between"
             >
-              <div>
+              <div class="max-w-3xl">
                 <span
-                  class="text-xs font-mono text-tts-teal uppercase tracking-wider"
-                  >In-House Computational Infrastructure</span
+                  class="inline-flex items-center gap-2 rounded-full border border-tts-teal/30 bg-tts-teal/10 px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-tts-teal"
                 >
-                <h2 class="text-2xl font-extrabold mt-1">
-                  Design, Simulation & Drafting Software Suite
+                  <i class="fa-solid fa-microchip" aria-hidden="true"></i>
+                  In-House Computational Infrastructure
+                </span>
+                <h2
+                  class="mt-4 text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl"
+                >
+                  Design, Simulation & Drafting
+                  <span class="text-tts-teal">Software Suite</span>
                 </h2>
+                <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-300">
+                  A connected engineering toolkit, from process modeling to
+                  fabrication-ready drawings.
+                </p>
               </div>
               <span
-                class="px-3 py-1.5 rounded-lg bg-tts-teal/15 border border-tts-teal/40 text-tts-teal font-mono text-xs"
-                >ASME • TEMA • API Compliant</span
+                class="inline-flex w-fit shrink-0 items-center gap-2 rounded-xl border border-tts-teal/30 bg-tts-teal/10 px-3.5 py-2.5 font-mono text-[11px] font-semibold tracking-wide text-tts-teal"
               >
+                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                ASME • TEMA • API Compliant
+              </span>
             </div>
-            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 text-xs">
-              <div
-                class="bg-tts-navyLight p-5 rounded-xl border border-slate-700/80"
+            <div class="relative grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+              <article
+                class="reveal-up group relative isolate h-full overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-tts-navyLight/90 to-slate-900/80 p-5 shadow-lg transition duration-500 motion-safe:hover:-translate-y-1 hover:border-tts-teal/50 hover:shadow-[0_24px_70px_rgba(30,161,178,0.12)] motion-reduce:transition-none"
+                style="transition-delay: 60ms"
               >
-                <i
-                  class="fa-solid fa-diagram-project text-tts-teal text-xl mb-3"
-                ></i>
-                <h3 class="font-bold text-sm text-white">Process Simulation</h3>
-                <p class="text-slate-300 mt-1.5 leading-relaxed">
-                  ASPEN HYSYS & Chemcad for rigorous thermodynamic modeling,
-                  heat & mass balances, and multi-column distillation sequences.
-                </p>
-              </div>
-              <div
-                class="bg-tts-navyLight p-5 rounded-xl border border-slate-700/80"
+                <span
+                  class="pointer-events-none absolute -right-10 -top-10 -z-10 h-28 w-28 rounded-full bg-tts-teal/5 blur-2xl transition duration-700 motion-safe:group-hover:scale-150 group-hover:bg-tts-teal/15 motion-reduce:transition-none"
+                  aria-hidden="true"
+                ></span>
+                <div class="flex items-center justify-between">
+                  <span
+                    class="flex h-12 w-12 items-center justify-center rounded-xl border border-tts-teal/20 bg-tts-teal/10 text-tts-teal transition duration-500 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-3 group-hover:bg-tts-teal/20 motion-reduce:transition-none"
+                    aria-hidden="true"
+                  >
+                    <i class="fa-solid fa-diagram-project text-lg"></i>
+                  </span>
+                  <span
+                    class="font-mono text-[10px] font-medium tracking-[0.16em] text-slate-500"
+                    >01 / 04</span
+                  >
+                </div>
+                <div class="mt-5">
+                  <h3 class="text-base font-bold text-white">
+                    Process Simulation
+                  </h3>
+                  <span
+                    class="mt-3 block h-0.5 w-8 rounded-full bg-tts-teal/70 transition-all duration-500 motion-safe:group-hover:w-14 motion-reduce:transition-none"
+                    aria-hidden="true"
+                  ></span>
+                  <p class="mt-3 text-xs leading-relaxed text-slate-300">
+                    ASPEN HYSYS & Chemcad for rigorous thermodynamic modeling,
+                    heat & mass balances, and multi-column distillation
+                    sequences.
+                  </p>
+                </div>
+                <span
+                  class="pointer-events-none absolute inset-x-5 bottom-0 h-px bg-gradient-to-r from-transparent via-tts-teal/50 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 motion-reduce:transition-none"
+                  aria-hidden="true"
+                ></span>
+              </article>
+              <article
+                class="reveal-up group relative isolate h-full overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-tts-navyLight/90 to-slate-900/80 p-5 shadow-lg transition duration-500 motion-safe:hover:-translate-y-1 hover:border-tts-teal/50 hover:shadow-[0_24px_70px_rgba(30,161,178,0.12)] motion-reduce:transition-none"
+                style="transition-delay: 140ms"
               >
-                <i class="fa-solid fa-sliders text-tts-teal text-xl mb-3"></i>
-                <h3 class="font-bold text-sm text-white">
-                  Column & Internals Rating
-                </h3>
-                <p class="text-slate-300 mt-1.5 leading-relaxed">
-                  Norton, Koch, Sulzer, and Raschig hydraulic rating programs
-                  for packed towers, tray hydraulics, extraction, and absorption
-                  columns.
-                </p>
-              </div>
-              <div
-                class="bg-tts-navyLight p-5 rounded-xl border border-slate-700/80"
+                <span
+                  class="pointer-events-none absolute -right-10 -top-10 -z-10 h-28 w-28 rounded-full bg-tts-teal/5 blur-2xl transition duration-700 motion-safe:group-hover:scale-150 group-hover:bg-tts-teal/15 motion-reduce:transition-none"
+                  aria-hidden="true"
+                ></span>
+                <div class="flex items-center justify-between">
+                  <span
+                    class="flex h-12 w-12 items-center justify-center rounded-xl border border-tts-teal/20 bg-tts-teal/10 text-tts-teal transition duration-500 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-3 group-hover:bg-tts-teal/20 motion-reduce:transition-none"
+                    aria-hidden="true"
+                  >
+                    <i class="fa-solid fa-sliders text-lg"></i>
+                  </span>
+                  <span
+                    class="font-mono text-[10px] font-medium tracking-[0.16em] text-slate-500"
+                    >02 / 04</span
+                  >
+                </div>
+                <div class="mt-5">
+                  <h3 class="text-base font-bold text-white">
+                    Column & Internals Rating
+                  </h3>
+                  <span
+                    class="mt-3 block h-0.5 w-8 rounded-full bg-tts-teal/70 transition-all duration-500 motion-safe:group-hover:w-14 motion-reduce:transition-none"
+                    aria-hidden="true"
+                  ></span>
+                  <p class="mt-3 text-xs leading-relaxed text-slate-300">
+                    Norton, Koch, Sulzer, and Raschig hydraulic rating programs
+                    for packed towers, tray hydraulics, extraction, and
+                    absorption columns.
+                  </p>
+                </div>
+                <span
+                  class="pointer-events-none absolute inset-x-5 bottom-0 h-px bg-gradient-to-r from-transparent via-tts-teal/50 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 motion-reduce:transition-none"
+                  aria-hidden="true"
+                ></span>
+              </article>
+              <article
+                class="reveal-up group relative isolate h-full overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-tts-navyLight/90 to-slate-900/80 p-5 shadow-lg transition duration-500 motion-safe:hover:-translate-y-1 hover:border-tts-teal/50 hover:shadow-[0_24px_70px_rgba(30,161,178,0.12)] motion-reduce:transition-none"
+                style="transition-delay: 220ms"
               >
-                <i class="fa-solid fa-gears text-tts-teal text-xl mb-3"></i>
-                <h3 class="font-bold text-sm text-white">
-                  Mechanical & Vessel Design
-                </h3>
-                <p class="text-slate-300 mt-1.5 leading-relaxed">
-                  Licensed mechanical design software for Pressure Vessels, Heat
-                  Exchangers, and Tall Columns per ASME/TEMA codes, including
-                  reactor agitator shaft calculations.
-                </p>
-              </div>
-              <div
-                class="bg-tts-navyLight p-5 rounded-xl border border-slate-700/80"
+                <span
+                  class="pointer-events-none absolute -right-10 -top-10 -z-10 h-28 w-28 rounded-full bg-tts-teal/5 blur-2xl transition duration-700 motion-safe:group-hover:scale-150 group-hover:bg-tts-teal/15 motion-reduce:transition-none"
+                  aria-hidden="true"
+                ></span>
+                <div class="flex items-center justify-between">
+                  <span
+                    class="flex h-12 w-12 items-center justify-center rounded-xl border border-tts-teal/20 bg-tts-teal/10 text-tts-teal transition duration-500 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-3 group-hover:bg-tts-teal/20 motion-reduce:transition-none"
+                    aria-hidden="true"
+                  >
+                    <i class="fa-solid fa-gears text-lg"></i>
+                  </span>
+                  <span
+                    class="font-mono text-[10px] font-medium tracking-[0.16em] text-slate-500"
+                    >03 / 04</span
+                  >
+                </div>
+                <div class="mt-5">
+                  <h3 class="text-base font-bold text-white">
+                    Mechanical & Vessel Design
+                  </h3>
+                  <span
+                    class="mt-3 block h-0.5 w-8 rounded-full bg-tts-teal/70 transition-all duration-500 motion-safe:group-hover:w-14 motion-reduce:transition-none"
+                    aria-hidden="true"
+                  ></span>
+                  <p class="mt-3 text-xs leading-relaxed text-slate-300">
+                    Licensed mechanical design software for Pressure Vessels,
+                    Heat Exchangers, and Tall Columns per ASME/TEMA codes,
+                    including reactor agitator shaft calculations.
+                  </p>
+                </div>
+                <span
+                  class="pointer-events-none absolute inset-x-5 bottom-0 h-px bg-gradient-to-r from-transparent via-tts-teal/50 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 motion-reduce:transition-none"
+                  aria-hidden="true"
+                ></span>
+              </article>
+              <article
+                class="reveal-up group relative isolate h-full overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-tts-navyLight/90 to-slate-900/80 p-5 shadow-lg transition duration-500 motion-safe:hover:-translate-y-1 hover:border-tts-teal/50 hover:shadow-[0_24px_70px_rgba(30,161,178,0.12)] motion-reduce:transition-none"
+                style="transition-delay: 300ms"
               >
-                <i
-                  class="fa-solid fa-compass-drafting text-tts-teal text-xl mb-3"
-                ></i>
-                <h3 class="font-bold text-sm text-white">
-                  2D/3D CAD & Drafting
-                </h3>
-                <p class="text-slate-300 mt-1.5 leading-relaxed">
-                  AutoCAD and ActCAD workstations for PFD/P&IDs, equipment
-                  fabrication drawings, 3D plant layouts, and piping isometrics.
-                </p>
-              </div>
+                <span
+                  class="pointer-events-none absolute -right-10 -top-10 -z-10 h-28 w-28 rounded-full bg-tts-teal/5 blur-2xl transition duration-700 motion-safe:group-hover:scale-150 group-hover:bg-tts-teal/15 motion-reduce:transition-none"
+                  aria-hidden="true"
+                ></span>
+                <div class="flex items-center justify-between">
+                  <span
+                    class="flex h-12 w-12 items-center justify-center rounded-xl border border-tts-teal/20 bg-tts-teal/10 text-tts-teal transition duration-500 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-3 group-hover:bg-tts-teal/20 motion-reduce:transition-none"
+                    aria-hidden="true"
+                  >
+                    <i class="fa-solid fa-compass-drafting text-lg"></i>
+                  </span>
+                  <span
+                    class="font-mono text-[10px] font-medium tracking-[0.16em] text-slate-500"
+                    >04 / 04</span
+                  >
+                </div>
+                <div class="mt-5">
+                  <h3 class="text-base font-bold text-white">
+                    2D/3D CAD & Drafting
+                  </h3>
+                  <span
+                    class="mt-3 block h-0.5 w-8 rounded-full bg-tts-teal/70 transition-all duration-500 motion-safe:group-hover:w-14 motion-reduce:transition-none"
+                    aria-hidden="true"
+                  ></span>
+                  <p class="mt-3 text-xs leading-relaxed text-slate-300">
+                    AutoCAD and ActCAD workstations for PFD/P&IDs, equipment
+                    fabrication drawings, 3D plant layouts, and piping
+                    isometrics.
+                  </p>
+                </div>
+                <span
+                  class="pointer-events-none absolute inset-x-5 bottom-0 h-px bg-gradient-to-r from-transparent via-tts-teal/50 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 motion-reduce:transition-none"
+                  aria-hidden="true"
+                ></span>
+              </article>
             </div>
           </div>
 
           <!-- 4-Stage Engineering Execution Methodology -->
           <div
-            class="reveal-up bg-white rounded-2xl border border-slate-200 p-7 sm:p-9 shadow-sm"
+            class="reveal-up relative isolate overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-white p-6 shadow-sm sm:p-9"
           >
-            <div class="mb-7">
-              <span
-                class="text-xs font-mono font-semibold uppercase tracking-wider text-tts-teal"
-                >Quality & Delivery Workflow</span
-              >
-              <h2 class="text-2xl font-extrabold text-tts-navy mt-1">
-                Our 4-Stage Engineering Execution Methodology
-              </h2>
-            </div>
-            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              <div
-                class="relative p-5 rounded-xl bg-slate-50 border border-slate-200"
-              >
+            <span
+              class="pointer-events-none absolute -right-16 -top-20 -z-10 h-64 w-64 rounded-full bg-tts-teal/5 blur-3xl"
+              aria-hidden="true"
+            ></span>
+            <div
+              class="relative mb-8 flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end sm:justify-between"
+            >
+              <div>
                 <span
-                  class="inline-block font-mono text-xs font-extrabold text-white bg-tts-navy px-2.5 py-1 rounded mb-3"
-                  >STAGE 01</span
+                  class="inline-flex items-center gap-2 rounded-full border border-tts-teal/20 bg-tts-teal/5 px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-tts-tealDark"
                 >
-                <h3 class="font-bold text-tts-navy text-base">
+                  <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
+                  Quality & Delivery Workflow
+                </span>
+                <h2
+                  class="mt-3 text-2xl font-extrabold tracking-tight text-tts-navy sm:text-3xl"
+                >
+                  Our 4-Stage Engineering Execution Methodology
+                </h2>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                  From feasibility and design through inspection and
+                  commissioning.
+                </p>
+              </div>
+              <span
+                class="inline-flex w-fit shrink-0 items-center gap-2 rounded-xl border border-slate-200 bg-white/80 px-3.5 py-2.5 font-mono text-[11px] font-semibold tracking-wide text-tts-navy shadow-sm"
+              >
+                <i
+                  class="fa-solid fa-arrow-right-long text-tts-teal"
+                  aria-hidden="true"
+                ></i>
+                4 CONNECTED STAGES
+              </span>
+            </div>
+            <div class="relative grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+              <span
+                class="pointer-events-none absolute left-[12.5%] right-[12.5%] top-11 hidden h-px bg-gradient-to-r from-tts-teal/10 via-tts-teal/45 to-tts-teal/10 xl:block"
+                aria-hidden="true"
+              ></span>
+              <article
+                class="reveal-up group relative z-10 h-full rounded-2xl border border-slate-200 bg-white/90 p-5 shadow-sm transition duration-500 motion-safe:hover:-translate-y-1 hover:border-tts-teal/40 hover:shadow-[0_20px_50px_rgba(11,25,44,0.10)] motion-reduce:transition-none"
+                style="transition-delay: 60ms"
+              >
+                <div class="flex items-center justify-between">
+                  <span
+                    class="flex h-12 w-12 items-center justify-center rounded-2xl border border-tts-teal/20 bg-tts-teal/10 text-tts-teal transition duration-500 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-3 group-hover:bg-tts-teal/20 motion-reduce:transition-none"
+                    aria-hidden="true"
+                  >
+                    <i class="fa-solid fa-flask text-lg"></i>
+                  </span>
+                  <span
+                    class="font-mono text-[10px] font-semibold tracking-[0.16em] text-slate-400"
+                    >STAGE 01</span
+                  >
+                </div>
+                <h3 class="mt-5 text-base font-bold leading-snug text-tts-navy">
                   Process Simulation & Feasibility
                 </h3>
-                <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                <p class="mt-2 text-xs leading-relaxed text-slate-600">
                   Lab/pilot data evaluation, ASPEN HYSYS / Chemcad simulation,
                   heat & mass balance, and existing plant adequacy audits.
                 </p>
-              </div>
-              <div
-                class="relative p-5 rounded-xl bg-slate-50 border border-slate-200"
+              </article>
+              <article
+                class="reveal-up group relative z-10 h-full rounded-2xl border border-slate-200 bg-white/90 p-5 shadow-sm transition duration-500 motion-safe:hover:-translate-y-1 hover:border-tts-teal/40 hover:shadow-[0_20px_50px_rgba(11,25,44,0.10)] motion-reduce:transition-none"
+                style="transition-delay: 140ms"
               >
-                <span
-                  class="inline-block font-mono text-xs font-extrabold text-white bg-tts-teal px-2.5 py-1 rounded mb-3"
-                  >STAGE 02</span
-                >
-                <h3 class="font-bold text-tts-navy text-base">
+                <div class="flex items-center justify-between">
+                  <span
+                    class="flex h-12 w-12 items-center justify-center rounded-2xl border border-tts-teal/20 bg-tts-teal/10 text-tts-teal transition duration-500 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-3 group-hover:bg-tts-teal/20 motion-reduce:transition-none"
+                    aria-hidden="true"
+                  >
+                    <i class="fa-solid fa-ruler-combined text-lg"></i>
+                  </span>
+                  <span
+                    class="font-mono text-[10px] font-semibold tracking-[0.16em] text-slate-400"
+                    >STAGE 02</span
+                  >
+                </div>
+                <h3 class="mt-5 text-base font-bold leading-snug text-tts-navy">
                   Basic Engineering Package (BEP)
                 </h3>
-                <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                <p class="mt-2 text-xs leading-relaxed text-slate-600">
                   PFD & P&ID freeze, hydraulic column sizing, reactor sizing,
                   process data sheets, utility summaries, and hazardous area
                   classification.
                 </p>
-              </div>
-              <div
-                class="relative p-5 rounded-xl bg-slate-50 border border-slate-200"
+              </article>
+              <article
+                class="reveal-up group relative z-10 h-full rounded-2xl border border-slate-200 bg-white/90 p-5 shadow-sm transition duration-500 motion-safe:hover:-translate-y-1 hover:border-tts-teal/40 hover:shadow-[0_20px_50px_rgba(11,25,44,0.10)] motion-reduce:transition-none"
+                style="transition-delay: 220ms"
               >
-                <span
-                  class="inline-block font-mono text-xs font-extrabold text-white bg-tts-navy px-2.5 py-1 rounded mb-3"
-                  >STAGE 03</span
-                >
-                <h3 class="font-bold text-tts-navy text-base">
+                <div class="flex items-center justify-between">
+                  <span
+                    class="flex h-12 w-12 items-center justify-center rounded-2xl border border-tts-teal/20 bg-tts-teal/10 text-tts-teal transition duration-500 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-3 group-hover:bg-tts-teal/20 motion-reduce:transition-none"
+                    aria-hidden="true"
+                  >
+                    <i class="fa-solid fa-gears text-lg"></i>
+                  </span>
+                  <span
+                    class="font-mono text-[10px] font-semibold tracking-[0.16em] text-slate-400"
+                    >STAGE 03</span
+                  >
+                </div>
+                <h3 class="mt-5 text-base font-bold leading-snug text-tts-navy">
                   Detailed Multi-Discipline Engineering
                 </h3>
-                <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                <p class="mt-2 text-xs leading-relaxed text-slate-600">
                   ASME/TEMA fabrication drawings, 3D piping & stress analysis,
                   structural steel BOM, MCC/PCC electrical SLDs, and PLC/DCS I/O
                   specs.
                 </p>
-              </div>
-              <div
-                class="relative p-5 rounded-xl bg-slate-50 border border-slate-200"
+              </article>
+              <article
+                class="reveal-up group relative z-10 h-full rounded-2xl border border-slate-200 bg-white/90 p-5 shadow-sm transition duration-500 motion-safe:hover:-translate-y-1 hover:border-tts-teal/40 hover:shadow-[0_20px_50px_rgba(11,25,44,0.10)] motion-reduce:transition-none"
+                style="transition-delay: 300ms"
               >
-                <span
-                  class="inline-block font-mono text-xs font-extrabold text-white bg-tts-teal px-2.5 py-1 rounded mb-3"
-                  >STAGE 04</span
-                >
-                <h3 class="font-bold text-tts-navy text-base">
+                <div class="flex items-center justify-between">
+                  <span
+                    class="flex h-12 w-12 items-center justify-center rounded-2xl border border-tts-teal/20 bg-tts-teal/10 text-tts-teal transition duration-500 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-3 group-hover:bg-tts-teal/20 motion-reduce:transition-none"
+                    aria-hidden="true"
+                  >
+                    <i class="fa-solid fa-clipboard-check text-lg"></i>
+                  </span>
+                  <span
+                    class="font-mono text-[10px] font-semibold tracking-[0.16em] text-slate-400"
+                    >STAGE 04</span
+                  >
+                </div>
+                <h3 class="mt-5 text-base font-bold leading-snug text-tts-navy">
                   Vendor Inspection & Commissioning
                 </h3>
-                <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                <p class="mt-2 text-xs leading-relaxed text-slate-600">
                   Vendor drawing review, stage-wise equipment & transformer
                   inspection, erection supervision, and performance guarantee
                   test runs.
                 </p>
-              </div>
+              </article>
             </div>
           </div>
 
           <!-- Complete Turnkey Activities Undertaken (All 7 Disciplines) -->
           <div>
-            <div class="mb-8">
+            <div
+              class="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
+            >
+              <div>
+                <span
+                  class="inline-flex items-center gap-2 rounded-full border border-tts-teal/20 bg-tts-teal/5 px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-tts-tealDark"
+                >
+                  <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                  End-to-End Project Deliverables
+                </span>
+                <h2
+                  class="mt-3 text-2xl font-extrabold tracking-tight text-tts-navy sm:text-3xl"
+                >
+                  Activities Undertaken Across 7 Engineering Disciplines
+                </h2>
+                <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
+                  Integrated deliverables spanning process, mechanical, civil,
+                  piping, tank farm, electrical, and instrumentation
+                  engineering.
+                </p>
+              </div>
               <span
-                class="text-xs font-mono font-semibold uppercase tracking-wider text-tts-teal"
-                >End-to-End Project Deliverables</span
+                class="inline-flex w-fit shrink-0 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 font-mono text-[11px] font-semibold tracking-wide text-tts-navy shadow-sm"
               >
-              <h2
-                class="text-2xl sm:text-3xl font-extrabold text-tts-navy mt-1"
-              >
-                Activities Undertaken Across 7 Engineering Disciplines
-              </h2>
+                <i class="fa-solid fa-list-check text-tts-teal" aria-hidden="true"></i>
+                07 DISCIPLINES
+              </span>
             </div>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div
+              class="light-grid grid gap-4 rounded-3xl border border-slate-200 bg-slate-50/70 p-3 sm:grid-cols-2 sm:p-5 lg:grid-cols-3"
+            >
               <!-- 1. Basic Engineering Package -->
-              <div
-                class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm"
+              <article
+                class="reveal-up group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-500 motion-safe:hover:-translate-y-1 hover:border-tts-teal/40 hover:shadow-[0_20px_50px_rgba(11,25,44,0.10)] motion-reduce:transition-none"
+                style="transition-delay: 60ms"
               >
                 <div
-                  class="flex items-center gap-2.5 text-tts-navy font-extrabold text-base mb-3"
+                  class="mb-4 flex items-center gap-3 border-b border-slate-100 pb-4"
                 >
-                  <i class="fa-solid fa-file-lines text-tts-teal"></i>
-                  1. Basic Engineering Package
+                  <span
+                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-tts-teal/15 bg-tts-tealLight text-tts-teal transition duration-500 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-3 motion-reduce:transition-none"
+                    aria-hidden="true"
+                    ><i class="fa-solid fa-file-lines text-lg"></i
+                  ></span>
+                  <div class="min-w-0">
+                    <span
+                      class="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-tts-tealDark"
+                      >Discipline 01</span
+                    >
+                    <h3 class="mt-0.5 text-sm font-extrabold text-tts-navy">
+                      Basic Engineering Package
+                    </h3>
+                  </div>
                 </div>
                 <ul class="space-y-1.5 text-xs text-slate-600">
                   <li>• Complete Heat and Mass Balance</li>
@@ -4782,17 +4957,30 @@
                   <li>• Process Flow Diagrams (PFD) & P&IDs</li>
                   <li>• Process Equipment Detailing & Data Sheets</li>
                 </ul>
-              </div>
+              </article>
 
               <!-- 2. Mechanical Equipment Design -->
-              <div
-                class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm"
+              <article
+                class="reveal-up group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-500 motion-safe:hover:-translate-y-1 hover:border-tts-teal/40 hover:shadow-[0_20px_50px_rgba(11,25,44,0.10)] motion-reduce:transition-none"
+                style="transition-delay: 120ms"
               >
                 <div
-                  class="flex items-center gap-2.5 text-tts-navy font-extrabold text-base mb-3"
+                  class="mb-4 flex items-center gap-3 border-b border-slate-100 pb-4"
                 >
-                  <i class="fa-solid fa-industry text-tts-teal"></i>
-                  2. Mechanical Equipment Design
+                  <span
+                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-tts-teal/15 bg-tts-tealLight text-tts-teal transition duration-500 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-3 motion-reduce:transition-none"
+                    aria-hidden="true"
+                    ><i class="fa-solid fa-industry text-lg"></i
+                  ></span>
+                  <div class="min-w-0">
+                    <span
+                      class="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-tts-tealDark"
+                      >Discipline 02</span
+                    >
+                    <h3 class="mt-0.5 text-sm font-extrabold text-tts-navy">
+                      Mechanical Equipment Design
+                    </h3>
+                  </div>
                 </div>
                 <ul class="space-y-1.5 text-xs text-slate-600">
                   <li>• Mechanical Design of Equipment per ASME/TEMA</li>
@@ -4800,17 +4988,30 @@
                   <li>• Technical Data Sheets of Out-Sourced Equipment</li>
                   <li>• Detailing of Utility, Cooling Tower Basins & ETP</li>
                 </ul>
-              </div>
+              </article>
 
               <!-- 3. Civil & Structural Detailing -->
-              <div
-                class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm"
+              <article
+                class="reveal-up group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-500 motion-safe:hover:-translate-y-1 hover:border-tts-teal/40 hover:shadow-[0_20px_50px_rgba(11,25,44,0.10)] motion-reduce:transition-none"
+                style="transition-delay: 180ms"
               >
                 <div
-                  class="flex items-center gap-2.5 text-tts-navy font-extrabold text-base mb-3"
+                  class="mb-4 flex items-center gap-3 border-b border-slate-100 pb-4"
                 >
-                  <i class="fa-solid fa-building-columns text-tts-teal"></i>
-                  3. Civil & Structural Detailing
+                  <span
+                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-tts-teal/15 bg-tts-tealLight text-tts-teal transition duration-500 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-3 motion-reduce:transition-none"
+                    aria-hidden="true"
+                    ><i class="fa-solid fa-building-columns text-lg"></i
+                  ></span>
+                  <div class="min-w-0">
+                    <span
+                      class="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-tts-tealDark"
+                      >Discipline 03</span
+                    >
+                    <h3 class="mt-0.5 text-sm font-extrabold text-tts-navy">
+                      Civil & Structural Detailing
+                    </h3>
+                  </div>
                 </div>
                 <ul class="space-y-1.5 text-xs text-slate-600">
                   <li>• Design of Civil Equipment & Column Foundations</li>
@@ -4818,17 +5019,30 @@
                   <li>• Complete Structural Bill of Materials (BOM)</li>
                   <li>• 2D and 3D Equipment Layout Modeling</li>
                 </ul>
-              </div>
+              </article>
 
               <!-- 4. Piping Layout & Stress Analysis -->
-              <div
-                class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm"
+              <article
+                class="reveal-up group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-500 motion-safe:hover:-translate-y-1 hover:border-tts-teal/40 hover:shadow-[0_20px_50px_rgba(11,25,44,0.10)] motion-reduce:transition-none"
+                style="transition-delay: 240ms"
               >
                 <div
-                  class="flex items-center gap-2.5 text-tts-navy font-extrabold text-base mb-3"
+                  class="mb-4 flex items-center gap-3 border-b border-slate-100 pb-4"
                 >
-                  <i class="fa-solid fa-bezier-curve text-tts-teal"></i>
-                  4. Piping Layout & Stress Analysis
+                  <span
+                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-tts-teal/15 bg-tts-tealLight text-tts-teal transition duration-500 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-3 motion-reduce:transition-none"
+                    aria-hidden="true"
+                    ><i class="fa-solid fa-bezier-curve text-lg"></i
+                  ></span>
+                  <div class="min-w-0">
+                    <span
+                      class="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-tts-tealDark"
+                      >Discipline 04</span
+                    >
+                    <h3 class="mt-0.5 text-sm font-extrabold text-tts-navy">
+                      Piping Layout & Stress Analysis
+                    </h3>
+                  </div>
                 </div>
                 <ul class="space-y-1.5 text-xs text-slate-600">
                   <li>• Piping Specifications, Line Sizing & Detailing</li>
@@ -4837,17 +5051,30 @@
                   <li>• Pipe Rack Layout, Structural & Civil Footings</li>
                   <li>• Piping Support Details, Insulation Design & BOQ</li>
                 </ul>
-              </div>
+              </article>
 
               <!-- 5. Tank Farm Detailing -->
-              <div
-                class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm"
+              <article
+                class="reveal-up group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-500 motion-safe:hover:-translate-y-1 hover:border-tts-teal/40 hover:shadow-[0_20px_50px_rgba(11,25,44,0.10)] motion-reduce:transition-none"
+                style="transition-delay: 300ms"
               >
                 <div
-                  class="flex items-center gap-2.5 text-tts-navy font-extrabold text-base mb-3"
+                  class="mb-4 flex items-center gap-3 border-b border-slate-100 pb-4"
                 >
-                  <i class="fa-solid fa-database text-tts-teal"></i>
-                  5. Tank Farm Detailing (API Codes)
+                  <span
+                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-tts-teal/15 bg-tts-tealLight text-tts-teal transition duration-500 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-3 motion-reduce:transition-none"
+                    aria-hidden="true"
+                    ><i class="fa-solid fa-database text-lg"></i
+                  ></span>
+                  <div class="min-w-0">
+                    <span
+                      class="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-tts-tealDark"
+                      >Discipline 05</span
+                    >
+                    <h3 class="mt-0.5 text-sm font-extrabold text-tts-navy">
+                      Tank Farm Detailing (API Codes)
+                    </h3>
+                  </div>
                 </div>
                 <ul class="space-y-1.5 text-xs text-slate-600">
                   <li>• Storage Tank Design as per API Codes</li>
@@ -4855,17 +5082,30 @@
                   <li>• Tank Foundation Design & Detailing</li>
                   <li>• Tank Farm Layout, Pump House & Piping Detailing</li>
                 </ul>
-              </div>
+              </article>
 
               <!-- 6. Electrical Engineering -->
-              <div
-                class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm"
+              <article
+                class="reveal-up group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-500 motion-safe:hover:-translate-y-1 hover:border-tts-teal/40 hover:shadow-[0_20px_50px_rgba(11,25,44,0.10)] motion-reduce:transition-none"
+                style="transition-delay: 360ms"
               >
                 <div
-                  class="flex items-center gap-2.5 text-tts-navy font-extrabold text-base mb-3"
+                  class="mb-4 flex items-center gap-3 border-b border-slate-100 pb-4"
                 >
-                  <i class="fa-solid fa-bolt text-tts-teal"></i>
-                  6. Complete Electrical Detailing
+                  <span
+                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-tts-teal/15 bg-tts-tealLight text-tts-teal transition duration-500 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-3 motion-reduce:transition-none"
+                    aria-hidden="true"
+                    ><i class="fa-solid fa-bolt text-lg"></i
+                  ></span>
+                  <div class="min-w-0">
+                    <span
+                      class="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-tts-tealDark"
+                      >Discipline 06</span
+                    >
+                    <h3 class="mt-0.5 text-sm font-extrabold text-tts-navy">
+                      Complete Electrical Detailing
+                    </h3>
+                  </div>
                 </div>
                 <ul class="space-y-1.5 text-xs text-slate-600">
                   <li>• Single Line Diagram (SLD) of the Plant</li>
@@ -4874,17 +5114,30 @@
                   <li>• Preparation of Electrical Tender Documents</li>
                   <li>• Stage & Final Inspection of Transformers</li>
                 </ul>
-              </div>
+              </article>
 
               <!-- 7. Instrumentation & Control -->
-              <div
-                class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm md:col-span-2 lg:col-span-3"
+              <article
+                class="reveal-up group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-500 motion-safe:hover:-translate-y-1 hover:border-tts-teal/40 hover:shadow-[0_20px_50px_rgba(11,25,44,0.10)] motion-reduce:transition-none md:col-span-2 lg:col-span-3"
+                style="transition-delay: 420ms"
               >
                 <div
-                  class="flex items-center gap-2.5 text-tts-navy font-extrabold text-base mb-3"
+                  class="mb-4 flex items-center gap-3 border-b border-slate-100 pb-4"
                 >
-                  <i class="fa-solid fa-microchip text-tts-teal"></i>
-                  7. Process Instrumentation & Control Room Engineering
+                  <span
+                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-tts-teal/15 bg-tts-tealLight text-tts-teal transition duration-500 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-3 motion-reduce:transition-none"
+                    aria-hidden="true"
+                    ><i class="fa-solid fa-microchip text-lg"></i
+                  ></span>
+                  <div class="min-w-0">
+                    <span
+                      class="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-tts-tealDark"
+                      >Discipline 07</span
+                    >
+                    <h3 class="mt-0.5 text-sm font-extrabold text-tts-navy">
+                      Process Instrumentation & Control Room Engineering
+                    </h3>
+                  </div>
                 </div>
                 <div
                   class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs text-slate-600"
@@ -4900,7 +5153,7 @@
                   <div>• Field Instrument Location Drawings</div>
                   <div>• Ergonomic Layout of Main Control Room</div>
                 </div>
-              </div>
+              </article>
             </div>
           </div>
         </div>
@@ -5409,10 +5662,14 @@
               >
                 <div class="grid sm:grid-cols-2 gap-5">
                   <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1.5"
+                    <label
+                      for="inquiry-name"
+                      class="block text-xs font-bold text-slate-700 mb-1.5"
                       >Full Name *</label
                     >
                     <input
+                      id="inquiry-name"
+                      name="fullName"
                       type="text"
                       required
                       placeholder="e.g., Rajesh Kulkarni"
@@ -5420,10 +5677,14 @@
                     />
                   </div>
                   <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1.5"
+                    <label
+                      for="inquiry-company"
+                      class="block text-xs font-bold text-slate-700 mb-1.5"
                       >Company / Organization *</label
                     >
                     <input
+                      id="inquiry-company"
+                      name="company"
                       type="text"
                       required
                       placeholder="e.g., Specialty Chemicals Ltd."
@@ -5434,10 +5695,14 @@
 
                 <div class="grid sm:grid-cols-2 gap-5">
                   <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1.5"
+                    <label
+                      for="inquiry-email"
+                      class="block text-xs font-bold text-slate-700 mb-1.5"
                       >Corporate Email *</label
                     >
                     <input
+                      id="inquiry-email"
+                      name="email"
                       type="email"
                       required
                       placeholder="name@company.com"
@@ -5445,10 +5710,14 @@
                     />
                   </div>
                   <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1.5"
+                    <label
+                      for="inquiry-phone"
+                      class="block text-xs font-bold text-slate-700 mb-1.5"
                       >Phone / WhatsApp *</label
                     >
                     <input
+                      id="inquiry-phone"
+                      name="phone"
                       type="tel"
                       required
                       placeholder="+91 98XXX XXXXX"
@@ -5458,10 +5727,14 @@
                 </div>
 
                 <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1.5"
+                  <label
+                    for="inquiry-scope"
+                    class="block text-xs font-bold text-slate-700 mb-1.5"
                     >Engineering Scope / Requirement Area</label
                   >
                   <select
+                    id="inquiry-scope"
+                    name="scope"
                     class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-tts-teal bg-white"
                   >
                     <option>
@@ -5493,10 +5766,14 @@
                 </div>
 
                 <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1.5"
+                  <label
+                    for="inquiry-brief"
+                    class="block text-xs font-bold text-slate-700 mb-1.5"
                     >Process Specifications & Project Brief *</label
                   >
                   <textarea
+                    id="inquiry-brief"
+                    name="projectBrief"
                     rows="4"
                     required
                     placeholder="Describe feed composition, target capacity (TPD / TPA / KLPD), operating pressure/temperature, or timeline..."
@@ -5511,6 +5788,10 @@
                   <i class="fa-solid fa-paper-plane"></i>
                   Send Technical Inquiry
                 </button>
+                <p class="text-xs leading-relaxed text-slate-500">
+                  Submitting opens your email app with these details filled in.
+                  Review the draft and press Send.
+                </p>
               </form>
             </div>
           </div>
@@ -6195,7 +6476,7 @@
       const projectGalleryItems = [
         {
           category: "Plant Site",
-          title: "Illuminated Process Plant at Night",
+          title: "Process Plant",
           desc: "Night view of a multi-level process structure, access platforms, and site equipment.",
           alt: "Illuminated multi-level industrial process plant at night",
           img: "projectGallery/TTS%20site%20photos%20%20(1)-images-0.jpg",
@@ -6307,6 +6588,8 @@
         },
       ];
 
+      const homeGalleryPreviewIndices = [0, 3, 7, 12];
+
       function renderGallery() {
         const grid = document.getElementById("gallery-grid");
         if (!grid) return;
@@ -6333,7 +6616,32 @@
       `,
           )
           .join("");
+
+        renderHomeGalleryPreview();
         setTimeout(initScrollAnimations, 30);
+      }
+
+      function renderHomeGalleryPreview() {
+        const grid = document.getElementById("home-gallery-preview");
+        if (!grid) return;
+
+        grid.innerHTML = homeGalleryPreviewIndices
+          .map((itemIndex, previewIndex) => {
+            const item = projectGalleryItems[itemIndex];
+            return `
+        <button type="button" class="reveal-scale group overflow-hidden rounded-xl border border-slate-200 bg-slate-50 text-left shadow-sm transition hover:-translate-y-1 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-tts-teal" aria-label="Open gallery: ${item.title}" onclick="navigateTo('gallery')" style="transition-delay: ${previewIndex * 80}ms">
+          <span class="relative block aspect-[4/3] overflow-hidden bg-slate-900">
+            <img src="${item.img}" alt="" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" loading="lazy" decoding="async" />
+            <span class="absolute left-3 top-3 rounded bg-tts-navy/90 px-2.5 py-1 font-mono text-[10px] text-tts-teal">${item.category}</span>
+          </span>
+          <span class="block p-4">
+            <span class="block text-sm font-bold text-tts-navy">${item.title}</span>
+            <span class="mt-1 block text-xs leading-relaxed text-slate-500">${item.desc}</span>
+          </span>
+        </button>
+      `;
+          })
+          .join("");
       }
 
       let lightboxReturnFocus = null;
@@ -6357,12 +6665,7 @@
 
       function openLightbox(index, triggerElement = null) {
         const item = projectGalleryItems[index];
-        openImageLightbox(
-          item.img,
-          item.title,
-          item.alt,
-          triggerElement,
-        );
+        openImageLightbox(item.img, item.title, item.alt, triggerElement);
         document.getElementById("lightbox-desc").textContent = item.desc;
         document.getElementById("lightbox-spec").textContent = item.category;
         document.getElementById("lightbox-meta").classList.remove("hidden");
@@ -6535,10 +6838,32 @@
       // =========================================================================
       function handleInquirySubmit(event) {
         event.preventDefault();
-        event.target.reset();
+        const formData = new FormData(event.currentTarget);
+        const value = (name) => String(formData.get(name) || "").trim();
+        const fullName = value("fullName");
+        const body = [
+          "Hello Tejas Technical Services,",
+          "",
+          "Please find my project inquiry below:",
+          "",
+          `Full Name: ${fullName}`,
+          `Company / Organization: ${value("company")}`,
+          `Email: ${value("email")}`,
+          `Phone / WhatsApp: ${value("phone")}`,
+          `Engineering Scope: ${value("scope")}`,
+          "",
+          "Process Specifications & Project Brief:",
+          value("projectBrief"),
+        ].join("\n");
+        const subject = `Technical inquiry - ${fullName}`;
+        const mailtoUrl =
+          `mailto:project@tejastechnical.com?subject=${encodeURIComponent(subject)}` +
+          `&body=${encodeURIComponent(body)}`;
+
+        window.location.href = mailtoUrl;
         showToast(
-          "Project Inquiry Received",
-          "Thank you! Your technical inquiry has been logged for our engineering team (project@tejastechnical.com).",
+          "Continue in your email app",
+          "Your inquiry details are pre-filled. Review the draft and press Send.",
         );
       }
 
