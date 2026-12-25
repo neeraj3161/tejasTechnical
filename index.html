@@ -21,6 +21,10 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
 
     <script>
       tailwind.config = {
@@ -174,6 +178,91 @@
         transform: translateY(-4px);
         border-color: rgba(30, 161, 178, 0.5);
         box-shadow: 0 12px 24px rgba(11, 25, 44, 0.1);
+      }
+
+      .client-map-content {
+        --client-map-height: clamp(260px, calc(100svh - 280px), 400px);
+      }
+
+      .client-map-canvas {
+        height: var(--client-map-height);
+        z-index: 0;
+      }
+
+      .client-map-info-overlay {
+        position: absolute;
+        top: 50%;
+        left: 16px;
+        z-index: 650;
+        display: flex;
+        width: min(440px, calc(50% - 28px));
+        max-height: calc(100% - 32px);
+        flex-direction: column;
+        transform: translateY(-50%);
+        overflow: hidden;
+        border: 1px solid #e2e8f0;
+        border-radius: 1rem;
+        background: #fff;
+        padding: 1rem;
+        box-shadow: 0 16px 40px rgba(11, 25, 44, 0.24);
+      }
+
+      @media (max-width: 767px) {
+        .client-map-info-overlay {
+          width: min(280px, calc(70% - 24px));
+        }
+      }
+
+      .client-map-info-overlay.hidden {
+        display: none;
+      }
+
+      .client-map-info-projects {
+        min-height: 0;
+        overflow-y: auto;
+      }
+
+      @media (min-width: 1024px) {
+        .client-map-content {
+          height: calc(var(--client-map-height) + 3rem);
+        }
+
+        .client-map-sidebar {
+          min-height: 0;
+          overflow: hidden;
+        }
+
+        #client-map-locations,
+        #client-map-selection {
+          flex: 1;
+          min-height: 0;
+        }
+
+        #client-map-locations {
+          overflow-y: auto;
+        }
+
+        #client-map-selection {
+          display: flex;
+          flex-direction: column;
+          overflow: hidden;
+        }
+
+        #client-map-selection > div:first-child {
+          flex-shrink: 0;
+        }
+
+        #client-map-selection .client-map-project-list {
+          max-height: none;
+          min-height: 0;
+          flex: 1;
+        }
+      }
+
+      .client-map-location[aria-pressed="true"] {
+        border-color: rgba(30, 161, 178, 0.55);
+        background: #e6f6f8;
+        color: #0b5963;
       }
 
       .sector-card::before {
@@ -5438,6 +5527,70 @@
             </div>
           </div>
 
+          <section
+            class="reveal-up overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm mb-8"
+            aria-labelledby="client-map-title"
+          >
+            <div
+              class="flex flex-col gap-2 border-b border-slate-100 px-5 py-5 sm:flex-row sm:items-end sm:justify-between sm:px-7"
+            >
+              <div>
+                <span
+                  class="text-xs font-mono font-semibold uppercase tracking-wider text-tts-tealDark"
+                  >Where we work</span
+                >
+                <h2
+                  id="client-map-title"
+                  class="mt-1 text-xl font-extrabold text-tts-navy"
+                >
+                  Project locations around the world
+                </h2>
+              </div>
+              <p class="text-xs text-slate-500">
+                Select a location to highlight it on the map.
+              </p>
+            </div>
+            <div
+              class="client-map-content grid lg:grid-cols-[minmax(0,1fr)_18rem]"
+            >
+              <div class="min-w-0 bg-slate-50 p-3 sm:p-6">
+                <div
+                  id="client-world-map"
+                  class="client-map-canvas w-full rounded-xl border border-slate-200"
+                  role="region"
+                  aria-label="Interactive world map showing featured project locations"
+                >
+                  <div
+                    id="client-map-info-overlay"
+                    class="client-map-info-overlay hidden"
+                    aria-live="polite"
+                  ></div>
+                </div>
+                <p class="mt-2 text-center text-[10px] text-slate-400">
+                  Zoom and drag the map to explore • locations are approximate
+                </p>
+              </div>
+              <div
+                class="client-map-sidebar flex flex-col border-t border-slate-100 p-4 sm:p-5 lg:border-l lg:border-t-0"
+              >
+                <p
+                  class="mb-3 text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-400"
+                >
+                  Featured locations
+                </p>
+                <div
+                  id="client-map-locations"
+                  class="grid grid-cols-2 gap-2 lg:grid-cols-1"
+                ></div>
+                <div
+                  id="client-map-selection"
+                  class="mt-4 rounded-xl bg-tts-navy p-4 text-white"
+                  aria-live="polite"
+                ></div>
+              </div>
+            </div>
+          </section>
+
           <!-- Search & Category Filter Controls -->
           <div
             class="reveal-up bg-white rounded-2xl border border-slate-200 p-5 shadow-sm mb-8"
@@ -6218,6 +6371,8 @@
       </div>
     </div>
 
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
     <!-- JAVASCRIPT APPLICATION LOGIC -->
     <script>
       // =========================================================================
@@ -6242,6 +6397,14 @@
           sec.classList.remove("active");
         });
         target.classList.add("active");
+        if (pageId === "projects" && clientWorldMap) {
+          requestAnimationFrame(() => {
+            clientWorldMap.invalidateSize();
+            if (activeClientMapLocationId === "all-projects") {
+              selectClientMapLocation("all-projects", true);
+            }
+          });
+        }
 
         // Update Desktop & Mobile Nav active styling
         document.querySelectorAll(".nav-btn").forEach((btn) => {
@@ -6599,6 +6762,364 @@
             "100 TPD NMP liquid-liquid extraction & heavy crude distillation (Mehta Petro) and 300 TPD Hexane solid-liquid extraction & miscella refining BEP for Ecooils (Surabaya, Dumai & Johor).",
         },
       ];
+
+      const clientMapLocations = [
+        {
+          id: "western-india",
+          name: "Western India",
+          detail: "Mumbai, Maharashtra and Gujarat industrial hubs",
+          latitude: 19.1,
+          longitude: 73.0,
+          matchTerms: [
+            "maharashtra",
+            "gujarat",
+            "mumbai",
+            "vapi",
+            "jhagadia",
+            "tarapur",
+            "dombivli",
+            "dahej",
+            "khopoli",
+            "mahad",
+            "chiplun",
+            "bharuch",
+            "valia",
+            "vikhroli",
+            "ambernath",
+            "surat",
+            "vadodara",
+            "navi mumbai",
+            "roha",
+            "palghar",
+            "lote",
+          ],
+        },
+        {
+          id: "central-india",
+          name: "Central India",
+          detail: "Nagpur, Indore and nearby project locations",
+          latitude: 21.1,
+          longitude: 79.1,
+          matchTerms: [
+            "nagpur",
+            "indore",
+            "julwania",
+            "nagda",
+            "madhya pradesh",
+          ],
+        },
+        {
+          id: "south-india",
+          name: "South India",
+          detail: "Bengaluru and other southern project locations",
+          latitude: 13.0,
+          longitude: 77.6,
+          matchTerms: ["bengaluru", "bangalore", "karnataka", "telangana"],
+        },
+        {
+          id: "north-india",
+          name: "North India",
+          detail: "Rudrapur, Uttarakhand and northern project locations",
+          latitude: 28.9,
+          longitude: 79.4,
+          matchTerms: ["rudrapur", "uttarakhand"],
+        },
+        {
+          id: "uae",
+          name: "UAE",
+          detail: "Dubai refinery and distillation projects",
+          latitude: 25.2,
+          longitude: 55.3,
+          matchTerms: ["dubai", "uae"],
+        },
+        {
+          id: "oman",
+          name: "Oman",
+          detail: "OMIFCO ammonia plant engineering",
+          latitude: 23.6,
+          longitude: 58.4,
+          matchTerms: ["oman", "omifco"],
+        },
+        {
+          id: "saudi-arabia",
+          name: "Saudi Arabia",
+          detail: "MDEA process engineering projects",
+          latitude: 24.7,
+          longitude: 46.7,
+          matchTerms: ["saudi arabia", "mdea"],
+        },
+        {
+          id: "thailand",
+          name: "Thailand",
+          detail: "Epichlorohydrin plant revamp",
+          latitude: 13.8,
+          longitude: 100.5,
+          matchTerms: ["thailand"],
+        },
+        {
+          id: "malaysia",
+          name: "Malaysia",
+          detail: "Oleochemical, reactor and pharma projects",
+          latitude: 3.1,
+          longitude: 101.7,
+          matchTerms: ["malaysia"],
+        },
+        {
+          id: "indonesia",
+          name: "Indonesia",
+          detail: "Oleochemical and extraction projects",
+          latitude: -6.2,
+          longitude: 106.8,
+          matchTerms: ["indonesia", "surabaya", "dumai"],
+        },
+        {
+          id: "philippines",
+          name: "Philippines",
+          detail: "Glycerin distillation engineering",
+          latitude: 14.6,
+          longitude: 121.0,
+          matchTerms: ["philippines"],
+        },
+        {
+          id: "bangladesh",
+          name: "Bangladesh",
+          detail: "Petrochemical project engineering",
+          latitude: 23.8,
+          longitude: 90.4,
+          matchTerms: ["bangladesh"],
+        },
+      ];
+
+      let clientWorldMap = null;
+      let activeClientMapLocationId = "all-projects";
+      const clientMapMarkers = new Map();
+
+      function selectClientMapLocation(locationId, focusMap = false) {
+        const showAllProjects = locationId === "all-projects";
+        const selected = clientMapLocations.find(
+          (location) => location.id === locationId,
+        );
+        if (!selected && !showAllProjects) return;
+        activeClientMapLocationId = locationId;
+        const searchTerms =
+          selected?.matchTerms.map((term) => term.toLowerCase()) || [];
+        const matchingProjects = showAllProjects
+          ? projectsData
+          : projectsData.filter((project) => {
+              const projectText =
+                `${project.location} ${project.details}`.toLowerCase();
+              return searchTerms.some((term) => projectText.includes(term));
+            });
+        const panelProjectsMarkup = matchingProjects.length
+          ? `<ul class="client-map-project-list mt-3 max-h-72 space-y-2 overflow-y-auto border-t border-white/10 pt-3">
+              ${matchingProjects
+                .map(
+                  (project) => `
+                    <li class="rounded-lg border border-white/10 bg-white/5 p-2.5">
+                      <p class="text-[11px] font-bold">${project.client}</p>
+                      <p class="mt-1 text-[10px] leading-snug text-slate-300">${project.title}</p>
+                      <p class="mt-1 text-[10px] text-tts-teal">${project.location}</p>
+                    </li>
+                  `,
+                )
+                .join("")}
+            </ul>`
+          : `<p class="mt-3 border-t border-white/10 pt-3 text-[11px] leading-relaxed text-slate-300">No featured case studies for this location are listed in the directory.</p>`;
+        const overlayProjectsMarkup = matchingProjects.length
+          ? `<ul class="client-map-info-projects mt-3 space-y-2 border-t border-slate-200 pt-3">
+              ${matchingProjects
+                .map(
+                  (project) => `
+                    <li class="rounded-lg border border-slate-200 bg-slate-50 p-2.5">
+                      <p class="text-[11px] font-bold text-slate-800">${project.client}</p>
+                      <p class="mt-1 text-[10px] leading-snug text-slate-600">${project.title}</p>
+                      <p class="mt-1 text-[10px] text-tts-tealDark">${project.location}</p>
+                    </li>
+                  `,
+                )
+                .join("")}
+            </ul>`
+          : `<p class="mt-2 text-[11px]">No featured case studies for this location are listed in the directory.</p>`;
+
+        document
+          .querySelectorAll("[data-client-map-location]")
+          .forEach((button) => {
+            const isSelected = button.dataset.clientMapLocation === locationId;
+            button.setAttribute("aria-pressed", String(isSelected));
+          });
+        clientMapMarkers.forEach((marker, markerId) => {
+          const isSelected = !showAllProjects && markerId === locationId;
+          marker.setStyle({
+            radius: isSelected ? 10 : 5,
+            weight: isSelected ? 3 : 2,
+            fillColor: isSelected ? "#2563eb" : "#64748b",
+            fillOpacity: isSelected ? 1 : 0.55,
+          });
+        });
+        const title = selected?.name || "All featured projects";
+        const detail =
+          selected?.detail || "Browse projects across every listed location.";
+        document.getElementById("client-map-selection").innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="text-xs font-bold">${title}</p>
+              <p class="mt-1 text-[11px] leading-relaxed text-slate-300">${detail}</p>
+            </div>
+            <span class="shrink-0 rounded-full bg-white/10 px-2 py-1 text-[10px] font-mono text-tts-teal">${matchingProjects.length} ${matchingProjects.length === 1 ? "project" : "projects"}</span>
+          </div>
+          ${panelProjectsMarkup}
+        `;
+        const mapInfoOverlay = document.getElementById(
+          "client-map-info-overlay",
+        );
+        mapInfoOverlay.innerHTML = `
+          <div class="mb-3 flex shrink-0 items-start justify-between gap-3 border-b border-slate-200 pb-3">
+            <div class="min-w-0">
+              <p class="text-[10px] font-mono font-semibold uppercase tracking-wider text-tts-tealDark">${showAllProjects ? "Global coverage" : "Featured location"}</p>
+              <h3 class="mt-1 text-sm font-extrabold text-tts-navy">${title}</h3>
+              <p class="mt-1 text-[11px] leading-relaxed text-slate-500">${detail}</p>
+            </div>
+            <div class="flex shrink-0 items-center gap-2">
+              <span class="rounded-full bg-tts-tealLight px-2 py-1 text-[10px] font-mono font-semibold text-tts-tealDark">${matchingProjects.length} ${matchingProjects.length === 1 ? "project" : "projects"}</span>
+              <button
+                type="button"
+                class="flex h-7 w-7 items-center justify-center rounded-full text-slate-500 transition hover:bg-slate-100 hover:text-tts-navy"
+                data-close-client-map-info
+                aria-label="Close project information"
+              >
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+          ${
+            matchingProjects.length
+              ? overlayProjectsMarkup
+              : `<p class="text-xs leading-relaxed text-slate-600">No featured case studies for this location are listed in the directory.</p>`
+          }
+        `;
+        mapInfoOverlay.classList.remove("hidden");
+
+        if (focusMap && clientWorldMap) {
+          if (showAllProjects) {
+            clientWorldMap.fitWorld({ padding: [24, 24] });
+          } else if (selected) {
+            const zoom = 5;
+            const mapSize = clientWorldMap.getSize();
+            const infoRight =
+              mapInfoOverlay.offsetLeft + mapInfoOverlay.offsetWidth;
+            const markerX = Math.min(infoRight + 36, mapSize.x - 20);
+            const markerOffsetX = markerX - mapSize.x / 2;
+            const shiftedCenter = clientWorldMap
+              .project([selected.latitude, selected.longitude], zoom)
+              .subtract(L.point(markerOffsetX, 0));
+            clientWorldMap.flyTo(
+              clientWorldMap.unproject(shiftedCenter, zoom),
+              zoom,
+              { duration: 0.8 },
+            );
+          }
+        }
+      }
+
+      function renderClientMap() {
+        const locations = document.getElementById("client-map-locations");
+        const mapContainer = document.getElementById("client-world-map");
+        const mapInfoOverlay = document.getElementById(
+          "client-map-info-overlay",
+        );
+        if (!mapContainer || !locations || !mapInfoOverlay) return;
+
+        locations.innerHTML = clientMapLocations
+          .map(
+            (location) => `
+              <button
+                type="button"
+                class="client-map-location flex items-center gap-2 rounded-lg border border-slate-200 px-2.5 py-2 text-left text-[11px] font-semibold text-slate-700 transition hover:border-tts-teal/50 hover:bg-tts-tealLight"
+                data-client-map-location="${location.id}"
+                aria-pressed="false"
+              >
+                <span class="h-2 w-2 shrink-0 rounded-full bg-tts-teal"></span>
+                ${location.name}
+              </button>
+            `,
+          )
+          .join("");
+        locations.insertAdjacentHTML(
+          "afterbegin",
+          `
+            <button
+              type="button"
+              class="client-map-location col-span-full flex items-center justify-between gap-2 rounded-lg border border-slate-200 px-2.5 py-2 text-left text-[11px] font-semibold text-slate-700 transition hover:border-tts-teal/50 hover:bg-tts-tealLight lg:col-span-1"
+              data-client-map-location="all-projects"
+              aria-pressed="false"
+            >
+              <span class="flex items-center gap-2">
+                <span class="h-2 w-2 shrink-0 rounded-full bg-tts-navy"></span>
+                All projects
+              </span>
+              <span class="font-mono text-slate-400">${projectsData.length}</span>
+            </button>
+          `,
+        );
+
+        locations.addEventListener("click", (event) => {
+          const button = event.target.closest?.("[data-client-map-location]");
+          if (button) {
+            selectClientMapLocation(button.dataset.clientMapLocation, true);
+          }
+        });
+        mapInfoOverlay.addEventListener("click", (event) => {
+          if (event.target.closest?.("[data-close-client-map-info]")) {
+            mapInfoOverlay.classList.add("hidden");
+          }
+        });
+
+        if (typeof L === "undefined") {
+          const mapUnavailable = document.createElement("p");
+          mapUnavailable.className =
+            "absolute inset-x-4 top-4 z-[600] rounded-lg bg-white/95 p-3 text-center text-xs text-slate-600 shadow";
+          mapUnavailable.textContent =
+            "The map could not be loaded. Please check your connection and try again.";
+          mapContainer.insertBefore(mapUnavailable, mapInfoOverlay);
+          console.error("Leaflet did not load; the client map is unavailable.");
+          selectClientMapLocation("all-projects");
+          return;
+        }
+
+        clientWorldMap = L.map(mapContainer, {
+          scrollWheelZoom: false,
+        }).setView([19, 86], 2);
+        L.DomEvent.disableClickPropagation(mapInfoOverlay);
+        L.DomEvent.disableScrollPropagation(mapInfoOverlay);
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          maxZoom: 18,
+          attribution:
+            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        }).addTo(clientWorldMap);
+
+        clientMapLocations.forEach((location) => {
+          const marker = L.circleMarker(
+            [location.latitude, location.longitude],
+            {
+              radius: 5,
+              color: "#ffffff",
+              weight: 2,
+              fillColor: "#64748b",
+              fillOpacity: 0.55,
+            },
+          ).on("click", () => selectClientMapLocation(location.id, true))
+            .addTo(clientWorldMap);
+          clientMapMarkers.set(location.id, marker);
+        });
+
+        selectClientMapLocation("all-projects");
+        if (document.getElementById("page-projects").classList.contains("active")) {
+          requestAnimationFrame(() => {
+            clientWorldMap.invalidateSize();
+            selectClientMapLocation("all-projects", true);
+          });
+        }
+      }
 
       let activeProjectFilter = "all";
 
@@ -7117,6 +7638,7 @@
           `#${initialPage}`,
         );
         navigateTo(initialPage, false);
+        renderClientMap();
         renderProjects();
         renderGallery();
         initAccessibleTabGroup(
