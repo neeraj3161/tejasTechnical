@@ -157,52 +157,178 @@
         box-shadow: 0 12px 24px rgba(11, 25, 44, 0.1);
       }
 
-      .info-image {
-        display: block;
-        object-fit: cover;
-        animation: infoImageFloat 5s ease-in-out infinite;
-        transition:
-          transform 300ms ease,
-          filter 300ms ease;
+      .sector-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 1.5rem;
+        width: 2.5rem;
+        height: 2px;
+        background: #1ea1b2;
+        transition: width 300ms ease;
       }
 
-      .group:hover .info-image {
-        transform: scale(1.06);
-        filter: saturate(1.12);
+      .sector-card:hover::before {
+        width: calc(100% - 3rem);
       }
 
-      .sector-image-frame {
-        aspect-ratio: 16 / 9;
-        overflow: hidden;
-        background: rgba(15, 23, 42, 0.6);
+      .execution-phase-tab[aria-selected="true"] {
+        border-color: #1ea1b2;
+        background: #e6f7f8;
+        color: #0b5963;
       }
 
-      .sector-image {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center;
-        transition: transform 500ms ease;
+      .interactive-step-tab[aria-selected="true"] [data-phase-number] {
+        background: #1ea1b2;
+        color: #fff;
+        animation: executionStepPop 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
       }
 
-      .sector-card:hover .sector-image {
-        transform: scale(1.04);
+      .interactive-panel-enter {
+        animation: executionPanelEnter 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
       }
 
-      .lifecycle-image-frame {
-        aspect-ratio: 16 / 10;
-        overflow: hidden;
-        background: #e2e8f0;
+      .interactive-panel-enter li {
+        animation: executionDeliverableEnter 320ms ease-out both;
       }
 
-      @keyframes infoImageFloat {
-        0%,
-        100% {
-          translate: 0 0;
+      .interactive-panel-enter li:nth-child(2) {
+        animation-delay: 60ms;
+      }
+
+      .interactive-panel-enter li:nth-child(3) {
+        animation-delay: 120ms;
+      }
+
+      .interactive-panel-enter li:nth-child(4) {
+        animation-delay: 180ms;
+      }
+
+      #lightbox-modal.lightbox-open {
+        animation: lightboxBackdropIn 220ms ease-out both;
+      }
+
+      #lightbox-modal.lightbox-open [data-lightbox-dialog] {
+        animation: lightboxDialogIn 340ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+
+      #lightbox-modal.lightbox-open #lightbox-img {
+        animation: lightboxImageIn 460ms cubic-bezier(0.2, 0.8, 0.2, 1) 40ms
+          both;
+      }
+
+      @keyframes executionStepPop {
+        0% {
+          transform: scale(0.82);
         }
-        50% {
-          translate: 0 -3px;
+        70% {
+          transform: scale(1.12);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      @keyframes executionPanelEnter {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes executionDeliverableEnter {
+        from {
+          opacity: 0;
+          transform: translateY(5px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes lightboxBackdropIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes lightboxDialogIn {
+        from {
+          opacity: 0;
+          transform: translateY(12px) scale(0.96);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @keyframes lightboxImageIn {
+        from {
+          opacity: 0.6;
+          transform: scale(0.94);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .industry-profile-panel {
+        background:
+          radial-gradient(
+            circle at 90% 10%,
+            rgba(30, 161, 178, 0.2),
+            transparent 34%
+          ),
+          linear-gradient(140deg, #142c43 0%, #0b192c 76%);
+      }
+
+      .industry-vertical-tab[aria-selected="true"] {
+        border-color: rgba(30, 161, 178, 0.65);
+        background: linear-gradient(
+          110deg,
+          rgba(30, 161, 178, 0.2),
+          rgba(15, 35, 52, 0.85)
+        );
+        color: #fff;
+        box-shadow: inset 3px 0 #1ea1b2;
+      }
+
+      .industry-vertical-tab[aria-selected="true"] .industry-tab-icon {
+        border-color: rgba(30, 161, 178, 0.4);
+        background: rgba(30, 161, 178, 0.18);
+        color: #38c0cf;
+      }
+
+      .industry-orbit {
+        animation: industryOrbit 36s linear infinite;
+        transform-origin: center;
+      }
+
+      @keyframes industryOrbit {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .interactive-panel-enter,
+        .interactive-panel-enter li,
+        .interactive-step-tab[aria-selected="true"] [data-phase-number],
+        .industry-orbit,
+        #lightbox-modal.lightbox-open,
+        #lightbox-modal.lightbox-open [data-lightbox-dialog],
+        #lightbox-modal.lightbox-open #lightbox-img {
+          animation: none;
         }
       }
 
@@ -266,7 +392,7 @@
         height: 100%;
         object-fit: cover;
         object-position: center;
-        opacity: 1;
+        opacity: 0.3;
         filter: saturate(0.9) contrast(1.05);
         pointer-events: none;
         animation: heroVideoDrift 18s ease-in-out infinite alternate;
@@ -370,11 +496,19 @@
           padding-top: 2rem;
           padding-bottom: 2rem;
         }
-
       }
 
       .brand-mobile {
         display: none;
+      }
+
+      .home-hero h1 {
+        white-space: nowrap;
+        font-size: clamp(1rem, 3vw, 3rem);
+      }
+
+      .home-hero h1 span {
+        white-space: normal;
       }
 
       @media (max-width: 639px) {
@@ -392,7 +526,8 @@
         }
 
         .home-hero h1 {
-          font-size: clamp(2.25rem, 11vw, 3.25rem);
+          font-size: clamp(1rem, 5.25vw, 3rem);
+          white-space: nowrap;
           line-height: 1;
         }
 
@@ -541,8 +676,7 @@
         .cad-pulse,
         .hero-background-video,
         .hero-animate,
-        .hero-credential-card,
-        .info-image {
+        .hero-credential-card {
           animation: none;
         }
 
@@ -785,15 +919,11 @@
               muted
               loop
               playsinline
-              preload="metadata"
-              poster="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1600&q=85"
+              preload="auto"
               title="Industrial plant background video"
               tabindex="-1"
             >
-              <source
-                src="./11887095-sd_960_540_25fps.mp4"
-                type="video/mp4"
-              />
+              <source src="./mainPage.mp4" type="video/mp4" />
             </video>
           </div>
 
@@ -816,8 +946,7 @@
                   <span
                     class="w-2 h-2 rounded-full bg-tts-teal animate-pulse"
                   ></span>
-                  Founded 1992 • Dr. Satish R. Bhutada (Ph.D., U.D.C.T. / ICT
-                  Mumbai)
+                  PROCESS ENGINEERING • PLANT DESIGN • TURNKEY SOLUTIONS
                 </div>
 
                 <h1
@@ -879,12 +1008,12 @@
                         Proven Industrial Track Record
                       </h2>
                     </div>
-                    <img
+                    <!-- <img
                       src="https://images.unsplash.com/photo-1513828583688-c52646e3b309?auto=format&fit=crop&w=320&q=85"
                       alt="Industrial processing equipment"
                       class="info-image h-14 w-14 sm:h-16 sm:w-16 rounded-xl border border-sky-400/20 object-cover"
                       loading="lazy"
-                    />
+                    /> -->
                   </div>
 
                   <div class="grid grid-cols-2 gap-4">
@@ -1242,8 +1371,8 @@
           class="cad-schematic bg-[#070D1F] py-14 lg:py-20 text-white border-b border-slate-800"
         >
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              <div class="lg:col-span-5 reveal-left">
+            <div class="grid xl:grid-cols-12 gap-8 xl:gap-12 items-center">
+              <div class="min-w-0 xl:col-span-5 reveal-left text-left">
                 <span
                   class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-tts-teal"
                 >
@@ -1265,7 +1394,7 @@
                   with equipment sizing, heat integration and control strategy.
                 </p>
 
-                <div class="mt-7 grid grid-cols-2 gap-3">
+                <div class="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div
                     class="rounded-xl border border-sky-400/20 bg-slate-900/70 p-4"
                   >
@@ -1301,35 +1430,66 @@
                 </button>
               </div>
 
-              <div class="lg:col-span-7 reveal-right">
+              <div class="min-w-0 xl:col-span-7 reveal-right">
                 <div
-                  class="relative rounded-2xl border border-sky-400/30 bg-[#070D1F] p-3 sm:p-5 shadow-2xl"
+                  class="relative min-w-0 max-w-full rounded-2xl border border-sky-400/30 bg-[#070D1F] p-3 shadow-2xl sm:p-5"
                 >
                   <div
                     class="mb-3 flex flex-wrap items-center justify-between gap-3 border-b border-sky-400/15 pb-3 font-mono text-[10px] sm:text-xs"
                   >
-                    <span class="text-sky-300"
-                      >PFD-101: JET LOOP + FRACTIONATION</span
+                    <div class="flex items-center gap-2">
+                      <svg
+                        viewBox="0 0 220 140"
+                        class="h-7 w-11 flex-none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        role="img"
+                        aria-label="TTS logo"
+                      >
+                        <path
+                          d="M 85 12 C 30 22, 4 62, 14 98 C 22 124, 56 138, 96 138 C 64 132, 34 116, 26 90 C 17 58, 42 26, 85 12 Z"
+                          fill="#1EA1B2"
+                        />
+                        <path
+                          d="M 135 128 C 190 118, 216 78, 206 42 C 198 16, 164 2, 124 2 C 156 8, 186 24, 194 50 C 203 82, 178 114, 135 128 Z"
+                          fill="#1EA1B2"
+                        />
+                        <ellipse
+                          cx="110"
+                          cy="70"
+                          rx="78"
+                          ry="52"
+                          fill="none"
+                          stroke="#1EA1B2"
+                          stroke-width="8.5"
+                          transform="rotate(-8 110 70)"
+                        />
+                        <g fill="#1EA1B2">
+                          <path
+                            d="M 54 53 L 91 53 L 88 62 L 77 62 L 77 89 L 66 89 L 66 62 L 51 62 Z"
+                          />
+                          <path
+                            d="M 94 53 L 131 53 L 128 62 L 117 62 L 117 89 L 106 89 L 106 62 L 91 62 Z"
+                          />
+                          <path
+                            d="M 166 53 L 143 53 C 136 53, 132 57, 132 63 C 132 69, 136 73, 143 73 L 154 73 C 156 73, 157 74, 157 76 C 157 78, 156 79, 154 79 L 132 79 L 129 89 L 156 89 C 164 89, 169 84, 169 77 C 169 70, 164 66, 156 66 L 146 66 C 144 66, 143 65, 143 63.5 C 143 62, 144 61, 146 61 L 163 61 Z"
+                          />
+                        </g>
+                      </svg>
+                      <span class="text-sky-300">
+                        FLOW DIAGRAM FOR LOOP REACTOR
+                      </span>
+                    </div>
+                    <span class="text-amber-300"
+                      >SCALE: NTS • REV 0 • 28-01-21</span
                     >
-                    <span class="text-amber-300">SCALE: NTS • REV 01</span>
                   </div>
 
-                  <div
-                    class="mb-3 grid grid-cols-2 gap-2 font-mono text-[9px] sm:text-[11px]"
-                  >
+                  <div class="mb-3 font-mono text-[9px] sm:text-[11px]">
                     <button
                       id="pfd-reactor-tab"
-                      onclick="togglePfdDiagram('reactor')"
-                      class="rounded-lg border border-sky-400 bg-sky-400 px-2 py-2 font-bold text-[#070D1F] transition"
+                      class="w-full rounded-lg border border-sky-400 bg-sky-400 px-2 py-2 font-bold text-[#070D1F]"
                     >
                       UNIT-A: JET LOOP REACTOR
-                    </button>
-                    <button
-                      id="pfd-column-tab"
-                      onclick="togglePfdDiagram('column')"
-                      class="rounded-lg border border-sky-400/30 bg-slate-900 px-2 py-2 font-bold text-sky-300 transition"
-                    >
-                      UNIT-B: DISTILLATION COLUMN
                     </button>
                   </div>
 
@@ -1341,7 +1501,7 @@
                       viewBox="0 0 620 390"
                       class="h-auto w-full"
                       role="img"
-                      aria-label="Animated jet loop reactor process flow diagram"
+                      aria-label="Single-loop reactor process flow diagram"
                     >
                       <g
                         stroke="#38BDF8"
@@ -1357,200 +1517,676 @@
                         <line x1="310" y1="0" x2="310" y2="390" />
                         <line x1="465" y1="0" x2="465" y2="390" />
                       </g>
+                      <!-- Single loop reactor vessel V1 -->
+                      <path
+                        d="M 238 92 Q 238 68 262 68 H 320 Q 344 68 344 92 V 267 Q 344 294 291 305 Q 238 294 238 267 Z"
+                        fill="#091229"
+                        stroke="#38BDF8"
+                        stroke-width="3"
+                      />
+                      <ellipse
+                        cx="291"
+                        cy="92"
+                        rx="53"
+                        ry="12"
+                        fill="#091229"
+                        stroke="#38BDF8"
+                        stroke-width="3"
+                      />
+                      <ellipse
+                        cx="291"
+                        cy="267"
+                        rx="53"
+                        ry="12"
+                        fill="#091229"
+                        stroke="#38BDF8"
+                        stroke-width="2"
+                      />
                       <text
-                        x="20"
-                        y="28"
+                        x="266"
+                        y="188"
+                        fill="#E2E8F0"
+                        font-family="serif"
+                        font-size="28"
+                      >
+                        V1
+                      </text>
+                      <text
+                        x="260"
+                        y="208"
                         fill="#94A3B8"
                         font-family="monospace"
-                        font-size="11"
+                        font-size="8"
                       >
-                        R-101 • BUSS-TYPE JET LOOP REACTOR
+                        LOOP REACTOR
                       </text>
-                      <rect
-                        x="200"
-                        y="70"
-                        width="150"
-                        height="235"
-                        rx="75"
-                        fill="#091229"
-                        stroke="#38BDF8"
-                        stroke-width="3"
-                      />
-                      <rect
-                        x="245"
-                        y="125"
-                        width="60"
-                        height="125"
-                        fill="#091229"
-                        stroke="#F59E0B"
-                        stroke-width="2"
-                        stroke-dasharray="5 4"
-                      />
-                      <polygon
-                        points="260,58 290,58 282,70 268,70"
-                        fill="#F59E0B"
-                      />
-                      <text
-                        x="302"
-                        y="67"
-                        fill="#F59E0B"
-                        font-family="monospace"
-                        font-size="10"
-                      >
-                        GAS / LIQUID EJECTOR
-                      </text>
+
+                      <!-- Feed and gas inlets -->
                       <path
-                        d="M 35 58 H 260"
+                        d="M 45 138 H 238"
                         fill="none"
                         stroke="#38BDF8"
-                        stroke-width="3"
+                        stroke-width="2.5"
                         class="cad-flow"
                       />
-                      <text
-                        x="30"
-                        y="48"
-                        fill="#38BDF8"
-                        font-family="monospace"
-                        font-size="10"
-                      >
-                        H2 / Cl2 / EO • 40 BAR
-                      </text>
                       <path
-                        d="M 275 305 V 350 H 505 V 185"
+                        d="M 45 155 H 238"
                         fill="none"
-                        stroke="#38BDF8"
-                        stroke-width="3"
-                        class="cad-flow"
-                      />
-                      <rect
-                        x="485"
-                        y="95"
-                        width="68"
-                        height="105"
-                        rx="8"
-                        fill="#091229"
                         stroke="#F59E0B"
                         stroke-width="2.5"
-                      />
-                      <line
-                        x1="502"
-                        y1="95"
-                        x2="502"
-                        y2="200"
-                        stroke="#F59E0B"
-                        stroke-width="2"
-                      />
-                      <line
-                        x1="520"
-                        y1="95"
-                        x2="520"
-                        y2="200"
-                        stroke="#F59E0B"
-                        stroke-width="2"
-                      />
-                      <line
-                        x1="538"
-                        y1="95"
-                        x2="538"
-                        y2="200"
-                        stroke="#F59E0B"
-                        stroke-width="2"
-                      />
-                      <text
-                        x="562"
-                        y="137"
-                        fill="#F59E0B"
-                        font-family="monospace"
-                        font-size="10"
-                      >
-                        EXTERNAL
-                      </text>
-                      <text
-                        x="562"
-                        y="151"
-                        fill="#F59E0B"
-                        font-family="monospace"
-                        font-size="10"
-                      >
-                        COOLER
-                      </text>
-                      <path
-                        d="M 519 95 V 58 H 290"
-                        fill="none"
-                        stroke="#38BDF8"
-                        stroke-width="3"
                         class="cad-flow"
                       />
-                      <circle
-                        cx="505"
-                        cy="350"
-                        r="24"
-                        fill="#091229"
+                      <path
+                        d="M 45 230 H 238"
+                        fill="none"
                         stroke="#38BDF8"
-                        stroke-width="3"
+                        stroke-width="2.5"
+                        class="cad-flow"
                       />
                       <polygon
-                        points="495,338 519,350 495,362"
-                        fill="#38BDF8"
+                        points="45,128 68,138 45,148"
+                        fill="#091229"
+                        stroke="#38BDF8"
+                      />
+                      <polygon
+                        points="45,145 68,155 45,165"
+                        fill="#091229"
+                        stroke="#F59E0B"
+                      />
+                      <polygon
+                        points="45,220 68,230 45,240"
+                        fill="#091229"
+                        stroke="#38BDF8"
                       />
                       <text
-                        x="470"
-                        y="382"
-                        fill="#94A3B8"
-                        font-family="monospace"
-                        font-size="10"
-                      >
-                        P-101 RECIRCULATION
-                      </text>
-                      <text
-                        x="50"
-                        y="180"
-                        fill="#E2E8F0"
-                        font-family="monospace"
-                        font-size="11"
-                      >
-                        HIGH KLa
-                      </text>
-                      <text
-                        x="50"
-                        y="196"
-                        fill="#E2E8F0"
-                        font-family="monospace"
-                        font-size="11"
-                      >
-                        MASS TRANSFER
-                      </text>
-                      <text
-                        x="50"
-                        y="212"
+                        x="48"
+                        y="122"
                         fill="#38BDF8"
                         font-family="monospace"
                         font-size="9"
                       >
-                        G-L-S REACTION ZONE
+                        FEED
                       </text>
-                      <circle
-                        cx="275"
-                        cy="180"
-                        r="3"
+                      <text
+                        x="48"
+                        y="176"
+                        fill="#F59E0B"
+                        font-family="monospace"
+                        font-size="9"
+                      >
+                        AIR / O2
+                      </text>
+                      <text
+                        x="48"
+                        y="216"
                         fill="#38BDF8"
-                        class="cad-pulse"
+                        font-family="monospace"
+                        font-size="9"
+                      >
+                        LPS
+                      </text>
+
+                      <!-- Top vent line and vent condenser E2 -->
+                      <path
+                        d="M 291 68 V 48 H 155"
+                        fill="none"
+                        stroke="#38BDF8"
+                        stroke-width="2.5"
+                        class="cad-flow"
+                      />
+                      <path
+                        d="M 142 35 V 12"
+                        fill="none"
+                        stroke="#38BDF8"
+                        stroke-width="2.5"
+                      />
+                      <polygon points="136,16 142,6 148,16" fill="#38BDF8" />
+                      <path
+                        d="M 129 48 H 45"
+                        fill="none"
+                        stroke="#38BDF8"
+                        stroke-width="2.5"
+                        class="cad-flow"
                       />
                       <circle
-                        cx="298"
-                        cy="210"
-                        r="3"
+                        cx="142"
+                        cy="48"
+                        r="13"
+                        fill="#091229"
+                        stroke="#F59E0B"
+                        stroke-width="2"
+                      />
+                      <text
+                        x="135"
+                        y="51"
+                        fill="#F59E0B"
+                        font-family="monospace"
+                        font-size="8"
+                      >
+                        O2
+                      </text>
+                      <text
+                        x="42"
+                        y="40"
                         fill="#38BDF8"
-                        class="cad-pulse"
+                        font-family="monospace"
+                        font-size="9"
+                      >
+                        N2 BLEED
+                      </text>
+                      <text
+                        x="151"
+                        y="20"
+                        fill="#38BDF8"
+                        font-family="monospace"
+                        font-size="9"
+                      >
+                        AIR VENT
+                      </text>
+                      <text
+                        x="113"
+                        y="75"
+                        fill="#94A3B8"
+                        font-family="monospace"
+                        font-size="7"
+                      >
+                        OXYGEN SENSOR
+                      </text>
+                      <rect
+                        x="112"
+                        y="82"
+                        width="75"
+                        height="20"
+                        rx="10"
+                        fill="#091229"
+                        stroke="#38BDF8"
+                        stroke-width="2"
+                      />
+                      <text
+                        x="122"
+                        y="96"
+                        fill="#F59E0B"
+                        font-family="serif"
+                        font-size="20"
+                      >
+                        E2
+                      </text>
+                      <text
+                        x="118"
+                        y="123"
+                        fill="#94A3B8"
+                        font-family="monospace"
+                        font-size="8"
+                      >
+                        VENT CONDENSER
+                      </text>
+                      <path
+                        d="M 125 82 V 72 H 72"
+                        fill="none"
+                        stroke="#38BDF8"
+                        stroke-width="1.5"
+                      />
+                      <path
+                        d="M 174 102 V 112 H 72"
+                        fill="none"
+                        stroke="#38BDF8"
+                        stroke-width="1.5"
+                      />
+                      <text
+                        x="34"
+                        y="75"
+                        fill="#38BDF8"
+                        font-family="monospace"
+                        font-size="8"
+                      >
+                        CWS
+                      </text>
+                      <text
+                        x="34"
+                        y="116"
+                        fill="#38BDF8"
+                        font-family="monospace"
+                        font-size="8"
+                      >
+                        CWR
+                      </text>
+                      <path
+                        d="M 112 92 H 68"
+                        fill="none"
+                        stroke="#38BDF8"
+                        stroke-width="2.5"
+                      />
+                      <path
+                        d="M 187 92 H 238"
+                        fill="none"
+                        stroke="#38BDF8"
+                        stroke-width="2.5"
+                      />
+
+                      <!-- External loop cooler E1 -->
+                      <path
+                        d="M 344 116 H 470 V 150 H 610"
+                        fill="none"
+                        stroke="#38BDF8"
+                        stroke-width="3"
+                        class="cad-flow"
+                      />
+                      <rect
+                        x="455"
+                        y="150"
+                        width="48"
+                        height="125"
+                        rx="22"
+                        fill="#091229"
+                        stroke="#38BDF8"
+                        stroke-width="3"
+                      />
+                      <line
+                        x1="455"
+                        y1="170"
+                        x2="503"
+                        y2="170"
+                        stroke="#38BDF8"
+                        stroke-width="1"
+                      />
+                      <line
+                        x1="455"
+                        y1="255"
+                        x2="503"
+                        y2="255"
+                        stroke="#38BDF8"
+                        stroke-width="1"
+                      />
+                      <text
+                        x="459"
+                        y="220"
+                        fill="#E2E8F0"
+                        font-family="serif"
+                        font-size="25"
+                      >
+                        E1
+                      </text>
+                      <text
+                        x="445"
+                        y="286"
+                        fill="#94A3B8"
+                        font-family="monospace"
+                        font-size="8"
+                      >
+                        LOOP COOLER
+                      </text>
+                      <path
+                        d="M 479 150 V 116 H 344"
+                        fill="none"
+                        stroke="#38BDF8"
+                        stroke-width="3"
+                        class="cad-flow"
+                      />
+                      <path
+                        d="M 503 170 H 550"
+                        fill="none"
+                        stroke="#38BDF8"
+                        stroke-width="2"
+                      />
+                      <path
+                        d="M 503 255 H 550"
+                        fill="none"
+                        stroke="#38BDF8"
+                        stroke-width="2"
+                      />
+                      <text
+                        x="555"
+                        y="174"
+                        fill="#38BDF8"
+                        font-family="monospace"
+                        font-size="8"
+                      >
+                        CWS
+                      </text>
+                      <text
+                        x="555"
+                        y="259"
+                        fill="#38BDF8"
+                        font-family="monospace"
+                        font-size="8"
+                      >
+                        CWR
+                      </text>
+                      <text
+                        x="555"
+                        y="143"
+                        fill="#38BDF8"
+                        font-family="monospace"
+                        font-size="9"
+                      >
+                        PRODUCT
+                      </text>
+                      <polygon
+                        points="610,133 588,143 588,153 610,143"
+                        fill="#091229"
+                        stroke="#38BDF8"
+                      />
+
+                      <!-- Return loop and recirculation pump P1 -->
+                      <path
+                        d="M 479 275 V 320 H 530"
+                        fill="none"
+                        stroke="#38BDF8"
+                        stroke-width="3"
+                        class="cad-flow"
+                      />
+                      <path
+                        d="M 330 305 V 320 H 530"
+                        fill="none"
+                        stroke="#38BDF8"
+                        stroke-width="3"
+                        class="cad-flow"
                       />
                       <circle
-                        cx="255"
-                        cy="238"
-                        r="3"
-                        fill="#38BDF8"
-                        class="cad-pulse"
+                        cx="552"
+                        cy="320"
+                        r="20"
+                        fill="#091229"
+                        stroke="#38BDF8"
+                        stroke-width="3"
                       />
+                      <polygon
+                        points="552,304 568,320 552,336"
+                        fill="#38BDF8"
+                      />
+                      <text
+                        x="537"
+                        y="352"
+                        fill="#E2E8F0"
+                        font-family="serif"
+                        font-size="20"
+                      >
+                        P1
+                      </text>
+                      <text
+                        x="528"
+                        y="365"
+                        fill="#94A3B8"
+                        font-family="monospace"
+                        font-size="8"
+                      >
+                        PUMP
+                      </text>
+                      <path
+                        d="M 572 320 H 610"
+                        fill="none"
+                        stroke="#38BDF8"
+                        stroke-width="3"
+                      />
+                      <path
+                        d="M 610 320 V 116"
+                        fill="none"
+                        stroke="#38BDF8"
+                        stroke-width="2.5"
+                        class="cad-flow"
+                      />
+
+                      <!-- Instrument and valve tags -->
+                      <g fill="#091229" stroke="#F59E0B" stroke-width="1.5">
+                        <circle cx="238" cy="138" r="9" />
+                        <circle cx="238" cy="155" r="9" />
+                        <circle cx="344" cy="116" r="9" />
+                        <circle cx="479" cy="150" r="9" />
+                        <circle cx="479" cy="275" r="9" />
+                        <circle cx="530" cy="320" r="9" />
+                      </g>
+                      <text
+                        x="231"
+                        y="142"
+                        fill="#F59E0B"
+                        font-family="monospace"
+                        font-size="7"
+                      >
+                        PIC
+                      </text>
+                      <text
+                        x="231"
+                        y="159"
+                        fill="#F59E0B"
+                        font-family="monospace"
+                        font-size="7"
+                      >
+                        PT
+                      </text>
+                      <text
+                        x="336"
+                        y="120"
+                        fill="#F59E0B"
+                        font-family="monospace"
+                        font-size="7"
+                      >
+                        TI
+                      </text>
+                      <text
+                        x="471"
+                        y="154"
+                        fill="#F59E0B"
+                        font-family="monospace"
+                        font-size="7"
+                      >
+                        TI
+                      </text>
+                      <text
+                        x="471"
+                        y="279"
+                        fill="#F59E0B"
+                        font-family="monospace"
+                        font-size="7"
+                      >
+                        PI
+                      </text>
+                      <text
+                        x="523"
+                        y="324"
+                        fill="#F59E0B"
+                        font-family="monospace"
+                        font-size="7"
+                      >
+                        PI
+                      </text>
                     </svg>
+                    <div
+                      class="mt-4 max-w-full overflow-x-auto rounded-lg border border-sky-400/20"
+                    >
+                      <div
+                        class="bg-slate-800 px-3 py-2 text-xs font-bold uppercase tracking-wider text-sky-300"
+                      >
+                        Equipment List
+                      </div>
+                      <div class="grid gap-2 p-2 md:hidden">
+                        <article
+                          class="rounded-lg border border-sky-400/10 bg-slate-900/60 p-3"
+                        >
+                          <div class="flex items-start justify-between gap-3">
+                            <p
+                              class="min-w-0 text-xs font-semibold text-slate-100"
+                            >
+                              <span class="mr-1 font-mono text-amber-300"
+                                >01 · V1</span
+                              >
+                              Loop Reactor
+                            </p>
+                            <span
+                              class="shrink-0 text-[10px] font-mono text-slate-300"
+                              >500 LTRS</span
+                            >
+                          </div>
+                          <dl class="mt-2 grid grid-cols-2 gap-2 text-[10px]">
+                            <div>
+                              <dt class="text-slate-500">M.O.C.</dt>
+                              <dd class="mt-0.5 text-slate-300">
+                                GLR / PVDF Lined
+                              </dd>
+                            </div>
+                            <div>
+                              <dt class="text-slate-500">Remark</dt>
+                              <dd class="mt-0.5 text-slate-300">***</dd>
+                            </div>
+                          </dl>
+                        </article>
+                        <article
+                          class="rounded-lg border border-sky-400/10 bg-slate-900/60 p-3"
+                        >
+                          <div class="flex items-start justify-between gap-3">
+                            <p
+                              class="min-w-0 text-xs font-semibold text-slate-100"
+                            >
+                              <span class="mr-1 font-mono text-amber-300"
+                                >02 · E1</span
+                              >
+                              Loop Reactor Cooler
+                            </p>
+                            <span
+                              class="shrink-0 text-[10px] font-mono text-slate-300"
+                              >***</span
+                            >
+                          </div>
+                          <dl class="mt-2 grid grid-cols-2 gap-2 text-[10px]">
+                            <div>
+                              <dt class="text-slate-500">M.O.C.</dt>
+                              <dd class="mt-0.5 text-slate-300">
+                                Ti / Graphite
+                              </dd>
+                            </div>
+                            <div>
+                              <dt class="text-slate-500">Remark</dt>
+                              <dd class="mt-0.5 text-slate-300">***</dd>
+                            </div>
+                          </dl>
+                        </article>
+                        <article
+                          class="rounded-lg border border-sky-400/10 bg-slate-900/60 p-3"
+                        >
+                          <div class="flex items-start justify-between gap-3">
+                            <p
+                              class="min-w-0 text-xs font-semibold text-slate-100"
+                            >
+                              <span class="mr-1 font-mono text-amber-300"
+                                >03 · P1</span
+                              >
+                              L. R. Pump
+                            </p>
+                            <span
+                              class="shrink-0 text-[10px] font-mono text-slate-300"
+                              >***</span
+                            >
+                          </div>
+                          <dl class="mt-2 grid grid-cols-2 gap-2 text-[10px]">
+                            <div>
+                              <dt class="text-slate-500">M.O.C.</dt>
+                              <dd class="mt-0.5 text-slate-300">
+                                PTFE / PVDF Lined
+                              </dd>
+                            </div>
+                            <div>
+                              <dt class="text-slate-500">Remark</dt>
+                              <dd class="mt-0.5 text-slate-300">Magdrive</dd>
+                            </div>
+                          </dl>
+                        </article>
+                        <article
+                          class="rounded-lg border border-sky-400/10 bg-slate-900/60 p-3"
+                        >
+                          <div class="flex items-start justify-between gap-3">
+                            <p
+                              class="min-w-0 text-xs font-semibold text-slate-100"
+                            >
+                              <span class="mr-1 font-mono text-amber-300"
+                                >04 · E2</span
+                              >
+                              Vent Condenser
+                            </p>
+                            <span
+                              class="shrink-0 text-[10px] font-mono text-slate-300"
+                              >***</span
+                            >
+                          </div>
+                          <dl class="mt-2 grid grid-cols-2 gap-2 text-[10px]">
+                            <div>
+                              <dt class="text-slate-500">M.O.C.</dt>
+                              <dd class="mt-0.5 text-slate-300">Ti</dd>
+                            </div>
+                            <div>
+                              <dt class="text-slate-500">Remark</dt>
+                              <dd class="mt-0.5 text-slate-300">PHE or STHE</dd>
+                            </div>
+                          </dl>
+                        </article>
+                      </div>
+                      <table
+                        class="hidden w-full min-w-[640px] border-collapse text-left text-[10px] text-slate-300 md:table sm:text-xs"
+                      >
+                        <thead class="bg-slate-900 text-sky-200">
+                          <tr>
+                            <th class="px-2 py-2">Sr. No.</th>
+                            <th class="px-2 py-2">Tag No.</th>
+                            <th class="px-2 py-2">Description</th>
+                            <th class="px-2 py-2">Capacity</th>
+                            <th class="px-2 py-2">M.O.C.</th>
+                            <th class="px-2 py-2">Remark</th>
+                          </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-700">
+                          <tr>
+                            <td class="px-2 py-2">1</td>
+                            <td class="px-2 py-2 font-mono text-amber-300">
+                              V1
+                            </td>
+                            <td class="px-2 py-2">Loop Reactor</td>
+                            <td class="px-2 py-2">500 LTRS</td>
+                            <td class="px-2 py-2">GLR / PVDF Lined</td>
+                            <td class="px-2 py-2">***</td>
+                          </tr>
+                          <tr>
+                            <td class="px-2 py-2">2</td>
+                            <td class="px-2 py-2 font-mono text-amber-300">
+                              E1
+                            </td>
+                            <td class="px-2 py-2">Loop Reactor Cooler</td>
+                            <td class="px-2 py-2">***</td>
+                            <td class="px-2 py-2">Ti / Graphite</td>
+                            <td class="px-2 py-2">***</td>
+                          </tr>
+                          <tr>
+                            <td class="px-2 py-2">3</td>
+                            <td class="px-2 py-2 font-mono text-amber-300">
+                              P1
+                            </td>
+                            <td class="px-2 py-2">L. R. Pump</td>
+                            <td class="px-2 py-2">***</td>
+                            <td class="px-2 py-2">PTFE / PVDF Lined</td>
+                            <td class="px-2 py-2">Magdrive</td>
+                          </tr>
+                          <tr>
+                            <td class="px-2 py-2">4</td>
+                            <td class="px-2 py-2 font-mono text-amber-300">
+                              E2
+                            </td>
+                            <td class="px-2 py-2">Vent Condenser</td>
+                            <td class="px-2 py-2">***</td>
+                            <td class="px-2 py-2">Ti</td>
+                            <td class="px-2 py-2">PHE or STHE</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <p
+                      class="mt-3 text-[10px] leading-relaxed text-slate-300 sm:text-xs"
+                    >
+                      <span class="font-bold text-amber-300">Note:</span>
+                      All pipes are PVDF / PTFE lined MS pipes.
+                    </p>
+                    <p
+                      class="mt-1 text-[9px] font-mono text-slate-400 sm:text-[10px]"
+                    >
+                      Issued for approval • 28-01-21 • Drawn: WM • Checked: PDM
+                      • Approved: Dr. SRB
+                    </p>
                   </div>
 
                   <div
@@ -1797,10 +2433,8 @@
                     class="w-full h-full object-cover"
                     controls
                     muted
-                    loop
                     playsinline
-                    preload="metadata"
-                    poster="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1600&q=85"
+                    preload="auto"
                     aria-label="Tejas Technical Services project showcase video"
                   >
                     <source
@@ -1815,7 +2449,7 @@
                     <p
                       class="text-[10px] font-mono uppercase tracking-widest text-tts-teal"
                     >
-                      Project Film • Demo
+                      Project Film
                     </p>
                     <p class="mt-0.5 text-xs font-bold text-white">
                       Plant engineering showcase
@@ -1840,86 +2474,293 @@
                   constructability and support reliable plant operation.
                 </p>
 
-                <div class="mt-6 grid grid-cols-2 gap-3">
+                <div
+                  class="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl shadow-tts-navy/5"
+                >
                   <div
-                    class="group overflow-hidden rounded-xl border border-slate-200 bg-slate-50"
+                    class="flex items-center justify-between gap-3 bg-tts-navy px-4 py-3.5 text-white sm:px-5"
                   >
-                    <div class="lifecycle-image-frame">
-                      <img
-                        src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=720&q=85"
-                        alt="Engineer reviewing a process design"
-                        class="info-image h-full w-full object-cover"
-                        loading="lazy"
-                      />
+                    <div class="flex items-center gap-3">
+                      <span
+                        class="flex h-10 w-10 items-center justify-center rounded-xl bg-tts-teal/15 text-tts-teal"
+                        aria-hidden="true"
+                      >
+                        <i class="fa-solid fa-diagram-project text-lg"></i>
+                      </span>
+                      <div>
+                        <p
+                          class="text-[10px] font-mono uppercase tracking-[0.16em] text-tts-teal"
+                        >
+                          Project Execution
+                        </p>
+                        <p class="mt-0.5 text-xs font-semibold text-slate-200">
+                          From scope definition to handover
+                        </p>
+                      </div>
                     </div>
-                    <div class="p-4">
-                      <h3 class="text-sm font-bold text-tts-navy">
-                        Front-End Design
-                      </h3>
-                      <p class="mt-1 text-xs text-slate-500">
-                        Feasibility, process simulation and FEED
-                      </p>
-                    </div>
+                    <span
+                      class="rounded-full border border-slate-500/60 px-2.5 py-1 text-[9px] font-mono tracking-wider text-slate-300"
+                    >
+                      4 PHASES
+                    </span>
                   </div>
+
                   <div
-                    class="group overflow-hidden rounded-xl border border-slate-200 bg-slate-50"
+                    class="grid grid-cols-2 gap-2 border-b border-slate-200 bg-slate-50 p-3"
+                    role="tablist"
+                    aria-label="Project execution phases"
                   >
-                    <div class="lifecycle-image-frame">
-                      <img
-                        src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=720&q=85"
-                        alt="Detailed industrial engineering work"
-                        class="info-image h-full w-full object-cover"
-                        loading="lazy"
-                      />
-                    </div>
-                    <div class="p-4">
-                      <h3 class="text-sm font-bold text-tts-navy">
-                        Detailed Engineering
-                      </h3>
-                      <p class="mt-1 text-xs text-slate-500">
-                        Equipment, piping, civil and MEP design
-                      </p>
-                    </div>
+                    <button
+                      id="execution-tab-feed"
+                      type="button"
+                      role="tab"
+                      aria-selected="true"
+                      aria-controls="execution-panel-feed"
+                      tabindex="0"
+                      data-execution-tab
+                      class="execution-phase-tab interactive-step-tab flex min-h-[58px] items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-left text-slate-600 transition hover:border-tts-teal/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-tts-teal/40"
+                    >
+                      <span
+                        data-phase-number
+                        class="flex h-8 w-8 flex-none items-center justify-center rounded-lg bg-slate-100 text-[10px] font-mono font-bold text-slate-500"
+                        >01</span
+                      >
+                      <span>
+                        <span class="block text-xs font-bold">FEED</span>
+                        <span class="mt-0.5 block text-[10px] text-slate-500"
+                          >Process design</span
+                        >
+                      </span>
+                    </button>
+                    <button
+                      id="execution-tab-engineering"
+                      type="button"
+                      role="tab"
+                      aria-selected="false"
+                      aria-controls="execution-panel-engineering"
+                      tabindex="-1"
+                      data-execution-tab
+                      class="execution-phase-tab interactive-step-tab flex min-h-[58px] items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-left text-slate-600 transition hover:border-tts-teal/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-tts-teal/40"
+                    >
+                      <span
+                        data-phase-number
+                        class="flex h-8 w-8 flex-none items-center justify-center rounded-lg bg-slate-100 text-[10px] font-mono font-bold text-slate-500"
+                        >02</span
+                      >
+                      <span>
+                        <span class="block text-xs font-bold">ENGINEERING</span>
+                        <span class="mt-0.5 block text-[10px] text-slate-500"
+                          >Multi-discipline</span
+                        >
+                      </span>
+                    </button>
+                    <button
+                      id="execution-tab-site"
+                      type="button"
+                      role="tab"
+                      aria-selected="false"
+                      aria-controls="execution-panel-site"
+                      tabindex="-1"
+                      data-execution-tab
+                      class="execution-phase-tab interactive-step-tab flex min-h-[58px] items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-left text-slate-600 transition hover:border-tts-teal/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-tts-teal/40"
+                    >
+                      <span
+                        data-phase-number
+                        class="flex h-8 w-8 flex-none items-center justify-center rounded-lg bg-slate-100 text-[10px] font-mono font-bold text-slate-500"
+                        >03</span
+                      >
+                      <span>
+                        <span class="block text-xs font-bold">EXECUTION</span>
+                        <span class="mt-0.5 block text-[10px] text-slate-500"
+                          >Vendor & site</span
+                        >
+                      </span>
+                    </button>
+                    <button
+                      id="execution-tab-handover"
+                      type="button"
+                      role="tab"
+                      aria-selected="false"
+                      aria-controls="execution-panel-handover"
+                      tabindex="-1"
+                      data-execution-tab
+                      class="execution-phase-tab interactive-step-tab flex min-h-[58px] items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-left text-slate-600 transition hover:border-tts-teal/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-tts-teal/40"
+                    >
+                      <span
+                        data-phase-number
+                        class="flex h-8 w-8 flex-none items-center justify-center rounded-lg bg-slate-100 text-[10px] font-mono font-bold text-slate-500"
+                        >04</span
+                      >
+                      <span>
+                        <span class="block text-xs font-bold">HANDOVER</span>
+                        <span class="mt-0.5 block text-[10px] text-slate-500"
+                          >Start-up support</span
+                        >
+                      </span>
+                    </button>
                   </div>
-                  <div
-                    class="group overflow-hidden rounded-xl border border-slate-200 bg-slate-50"
-                  >
-                    <div class="lifecycle-image-frame">
-                      <img
-                        src="https://images.unsplash.com/photo-1581092335878-2d9ff86ca2bf?auto=format&fit=crop&w=720&q=85"
-                        alt="Industrial plant implementation work"
-                        class="info-image h-full w-full object-cover"
-                        loading="lazy"
-                      />
-                    </div>
-                    <div class="p-4">
-                      <h3 class="text-sm font-bold text-tts-navy">
-                        Implementation
-                      </h3>
-                      <p class="mt-1 text-xs text-slate-500">
-                        Vendor review, site support and erection
+
+                  <div class="p-4 sm:p-5">
+                    <section
+                      id="execution-panel-feed"
+                      role="tabpanel"
+                      aria-labelledby="execution-tab-feed"
+                      tabindex="0"
+                      class="focus:outline-none focus-visible:ring-2 focus-visible:ring-tts-teal/40"
+                    >
+                      <p
+                        class="text-[10px] font-mono font-semibold uppercase tracking-widest text-tts-teal"
+                      >
+                        PHASE 01 / DEFINE
                       </p>
-                    </div>
-                  </div>
-                  <div
-                    class="group overflow-hidden rounded-xl border border-slate-200 bg-slate-50"
-                  >
-                    <div class="lifecycle-image-frame">
-                      <img
-                        src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=720&q=85"
-                        alt="Technician commissioning process equipment"
-                        class="info-image h-full w-full object-cover"
-                        loading="lazy"
-                      />
-                    </div>
-                    <div class="p-4">
-                      <h3 class="text-sm font-bold text-tts-navy">
-                        Startup & Training
+                      <h3 class="mt-1 text-lg font-extrabold text-tts-navy">
+                        Front-End Design & FEED
                       </h3>
-                      <p class="mt-1 text-xs text-slate-500">
-                        Commissioning, optimization and handover
+                      <p class="mt-2 text-xs leading-relaxed text-slate-600">
+                        Establish the process basis, evaluate options and define
+                        the scope before detailed engineering begins.
                       </p>
-                    </div>
+                      <ul
+                        class="mt-4 grid gap-2 text-[11px] text-slate-600 sm:grid-cols-2"
+                      >
+                        <li>
+                          <i class="fa-solid fa-check text-tts-teal mr-2"></i
+                          >Feasibility & process simulation
+                        </li>
+                        <li>
+                          <i class="fa-solid fa-check text-tts-teal mr-2"></i
+                          >Heat & material balances
+                        </li>
+                        <li>
+                          <i class="fa-solid fa-check text-tts-teal mr-2"></i
+                          >PFDs, P&IDs & design basis
+                        </li>
+                        <li>
+                          <i class="fa-solid fa-check text-tts-teal mr-2"></i
+                          >Equipment sizing & datasheets
+                        </li>
+                      </ul>
+                    </section>
+                    <section
+                      id="execution-panel-engineering"
+                      role="tabpanel"
+                      aria-labelledby="execution-tab-engineering"
+                      tabindex="0"
+                      class="hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-tts-teal/40"
+                    >
+                      <p
+                        class="text-[10px] font-mono font-semibold uppercase tracking-widest text-tts-teal"
+                      >
+                        PHASE 02 / DESIGN
+                      </p>
+                      <h3 class="mt-1 text-lg font-extrabold text-tts-navy">
+                        Detailed Multi-Discipline Engineering
+                      </h3>
+                      <p class="mt-2 text-xs leading-relaxed text-slate-600">
+                        Develop coordinated construction-ready engineering
+                        packages across the plant and its supporting systems.
+                      </p>
+                      <ul
+                        class="mt-4 grid gap-2 text-[11px] text-slate-600 sm:grid-cols-2"
+                      >
+                        <li>
+                          <i class="fa-solid fa-check text-tts-teal mr-2"></i
+                          >Process & equipment design
+                        </li>
+                        <li>
+                          <i class="fa-solid fa-check text-tts-teal mr-2"></i
+                          >Piping, layout & stress analysis
+                        </li>
+                        <li>
+                          <i class="fa-solid fa-check text-tts-teal mr-2"></i
+                          >Civil & structural packages
+                        </li>
+                        <li>
+                          <i class="fa-solid fa-check text-tts-teal mr-2"></i
+                          >Electrical & instrumentation
+                        </li>
+                      </ul>
+                    </section>
+                    <section
+                      id="execution-panel-site"
+                      role="tabpanel"
+                      aria-labelledby="execution-tab-site"
+                      tabindex="0"
+                      class="hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-tts-teal/40"
+                    >
+                      <p
+                        class="text-[10px] font-mono font-semibold uppercase tracking-widest text-tts-teal"
+                      >
+                        PHASE 03 / DELIVER
+                      </p>
+                      <h3 class="mt-1 text-lg font-extrabold text-tts-navy">
+                        Procurement & Site Execution
+                      </h3>
+                      <p class="mt-2 text-xs leading-relaxed text-slate-600">
+                        Support procurement and field teams with timely
+                        engineering review and coordinated site assistance.
+                      </p>
+                      <ul
+                        class="mt-4 grid gap-2 text-[11px] text-slate-600 sm:grid-cols-2"
+                      >
+                        <li>
+                          <i class="fa-solid fa-check text-tts-teal mr-2"></i
+                          >Vendor document review
+                        </li>
+                        <li>
+                          <i class="fa-solid fa-check text-tts-teal mr-2"></i
+                          >Technical bid support
+                        </li>
+                        <li>
+                          <i class="fa-solid fa-check text-tts-teal mr-2"></i
+                          >Construction coordination
+                        </li>
+                        <li>
+                          <i class="fa-solid fa-check text-tts-teal mr-2"></i
+                          >Site queries & erection support
+                        </li>
+                      </ul>
+                    </section>
+                    <section
+                      id="execution-panel-handover"
+                      role="tabpanel"
+                      aria-labelledby="execution-tab-handover"
+                      tabindex="0"
+                      class="hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-tts-teal/40"
+                    >
+                      <p
+                        class="text-[10px] font-mono font-semibold uppercase tracking-widest text-tts-teal"
+                      >
+                        PHASE 04 / OPERATE
+                      </p>
+                      <h3 class="mt-1 text-lg font-extrabold text-tts-navy">
+                        Commissioning & Handover
+                      </h3>
+                      <p class="mt-2 text-xs leading-relaxed text-slate-600">
+                        Help transition the completed plant into safe, reliable
+                        operation with structured start-up support.
+                      </p>
+                      <ul
+                        class="mt-4 grid gap-2 text-[11px] text-slate-600 sm:grid-cols-2"
+                      >
+                        <li>
+                          <i class="fa-solid fa-check text-tts-teal mr-2"></i
+                          >Pre-commissioning checks
+                        </li>
+                        <li>
+                          <i class="fa-solid fa-check text-tts-teal mr-2"></i
+                          >Start-up & process optimization
+                        </li>
+                        <li>
+                          <i class="fa-solid fa-check text-tts-teal mr-2"></i
+                          >Operator training
+                        </li>
+                        <li>
+                          <i class="fa-solid fa-check text-tts-teal mr-2"></i
+                          >Documentation & handover
+                        </li>
+                      </ul>
+                    </section>
                   </div>
                 </div>
               </div>
@@ -1953,17 +2794,38 @@
                 class="reveal-up group overflow-hidden bg-white rounded-2xl border border-slate-200 shadow-sm hover:-translate-y-1 hover:border-tts-teal/40 hover:shadow-xl transition duration-300 flex flex-col justify-between"
               >
                 <div>
-                  <div class="relative h-48 overflow-hidden bg-slate-900">
+                  <button
+                    type="button"
+                    class="group relative block h-48 w-full overflow-hidden bg-slate-900 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tts-teal"
+                    aria-label="View Mass Transfer Systems image full size"
+                    data-lightbox-src="/massTransferSystem.png"
+                    data-lightbox-title="Mass Transfer Systems"
+                    data-lightbox-alt="Industrial distillation and mass transfer equipment"
+                    onclick="
+                      openImageLightbox(
+                        this.dataset.lightboxSrc,
+                        this.dataset.lightboxTitle,
+                        this.dataset.lightboxAlt,
+                        this,
+                      )
+                    "
+                  >
                     <img
-                      src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=900&q=85"
+                      src="/massTransferSystem.png"
                       alt="Industrial distillation and mass transfer equipment"
                       class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                       loading="lazy"
                     />
-                    <div
+                    <span
                       class="absolute inset-0 bg-gradient-to-t from-tts-navy/80 via-tts-navy/10 to-transparent"
-                    ></div>
-                  </div>
+                      aria-hidden="true"
+                    ></span>
+                    <span
+                      class="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full border border-white/30 bg-tts-navy/70 text-white opacity-90 transition duration-300 group-hover:scale-110 group-hover:bg-tts-teal group-focus-visible:bg-tts-teal"
+                      aria-hidden="true"
+                      ><i class="fa-solid fa-expand text-xs"></i
+                    ></span>
+                  </button>
                   <div class="p-7 pb-0">
                     <h3 class="text-xl font-bold text-tts-navy">
                       Mass Transfer Systems
@@ -1989,11 +2851,18 @@
                   </div>
                 </div>
                 <button
-                  onclick="navigateTo('capabilities')"
+                  onclick="
+                    openImageLightbox(
+                      '/massTransferSystem.png',
+                      'Column Capabilities',
+                      'Industrial distillation and mass transfer equipment',
+                      this,
+                    )
+                  "
                   class="mx-7 mb-7 mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-tts-teal hover:text-tts-tealDark"
                 >
                   View Column Capabilities
-                  <i class="fa-solid fa-arrow-right text-xs"></i>
+                  <i class="fa-solid fa-expand text-xs"></i>
                 </button>
               </div>
 
@@ -2003,17 +2872,38 @@
                 style="transition-delay: 100ms"
               >
                 <div>
-                  <div class="relative h-48 overflow-hidden bg-slate-900">
+                  <button
+                    type="button"
+                    class="group relative block h-48 w-full overflow-hidden bg-slate-900 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tts-teal"
+                    aria-label="View Multiphase Reactor Engineering image full size"
+                    data-lightbox-src="https://images.unsplash.com/photo-1581094271901-8022df4466f9?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+                    data-lightbox-title="Multiphase Reactor Engineering"
+                    data-lightbox-alt="Industrial multiphase reactor and process skid"
+                    onclick="
+                      openImageLightbox(
+                        this.dataset.lightboxSrc,
+                        this.dataset.lightboxTitle,
+                        this.dataset.lightboxAlt,
+                        this,
+                      )
+                    "
+                  >
                     <img
                       src="https://images.unsplash.com/photo-1581094271901-8022df4466f9?auto=format&fit=crop&w=900&q=85"
                       alt="Industrial multiphase reactor and process skid"
                       class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                       loading="lazy"
                     />
-                    <div
+                    <span
                       class="absolute inset-0 bg-gradient-to-t from-tts-navy/80 via-tts-navy/10 to-transparent"
-                    ></div>
-                  </div>
+                      aria-hidden="true"
+                    ></span>
+                    <span
+                      class="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full border border-white/30 bg-tts-navy/70 text-white opacity-90 transition duration-300 group-hover:scale-110 group-hover:bg-tts-teal group-focus-visible:bg-tts-teal"
+                      aria-hidden="true"
+                      ><i class="fa-solid fa-expand text-xs"></i
+                    ></span>
+                  </button>
                   <div class="p-7 pb-0">
                     <h3 class="text-xl font-bold text-tts-navy">
                       Multiphase Reactor Engineering
@@ -2054,17 +2944,38 @@
                 style="transition-delay: 200ms"
               >
                 <div>
-                  <div class="relative h-48 overflow-hidden bg-slate-900">
+                  <button
+                    type="button"
+                    class="group relative block h-48 w-full overflow-hidden bg-slate-900 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tts-teal"
+                    aria-label="View Heat Transfer & Turnkey EPCM image full size"
+                    data-lightbox-src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+                    data-lightbox-title="Heat Transfer & Turnkey EPCM"
+                    data-lightbox-alt="Shell and tube heat transfer equipment"
+                    onclick="
+                      openImageLightbox(
+                        this.dataset.lightboxSrc,
+                        this.dataset.lightboxTitle,
+                        this.dataset.lightboxAlt,
+                        this,
+                      )
+                    "
+                  >
                     <img
                       src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=900&q=85"
                       alt="Shell and tube heat transfer equipment"
                       class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                       loading="lazy"
                     />
-                    <div
+                    <span
                       class="absolute inset-0 bg-gradient-to-t from-tts-navy/80 via-tts-navy/10 to-transparent"
-                    ></div>
-                  </div>
+                      aria-hidden="true"
+                    ></span>
+                    <span
+                      class="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full border border-white/30 bg-tts-navy/70 text-white opacity-90 transition duration-300 group-hover:scale-110 group-hover:bg-tts-teal group-focus-visible:bg-tts-teal"
+                      aria-hidden="true"
+                      ><i class="fa-solid fa-expand text-xs"></i
+                    ></span>
+                  </button>
                   <div class="p-7 pb-0">
                     <h3 class="text-xl font-bold text-tts-navy">
                       Heat Transfer & Turnkey EPCM
@@ -2121,152 +3032,724 @@
               </p>
             </div>
 
-            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="grid gap-5 lg:grid-cols-12">
               <div
-                class="sector-card reveal-up group overflow-hidden bg-tts-navyLight border border-slate-700/80 rounded-2xl hover:border-tts-teal/60 transition"
+                class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:col-span-4 lg:grid-cols-1"
+                role="tablist"
+                aria-label="Industry verticals"
               >
-                <div class="sector-image-frame">
-                  <img
-                    src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=900&q=85"
-                    alt="Specialty chemical laboratory"
-                    class="sector-image"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="p-6">
-                  <h3 class="text-lg font-bold text-white">
-                    Specialty & Agrochemicals
-                  </h3>
-                  <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-                    Alkylated phenols (PTBP, OTBP, 2,4/2,6-DTBP), chlorinated
-                    phenols, chloro-toluenes, oxalic acid, weedicides,
-                    Bis-pyribac, 2-Coumarone, and export-grade agro-intermediates.
-                  </p>
-                </div>
+                <button
+                  id="industry-tab-specialty"
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  aria-controls="industry-panel-specialty"
+                  tabindex="0"
+                  data-industry-tab
+                  class="industry-vertical-tab interactive-step-tab group flex min-h-[68px] min-w-0 items-center gap-2.5 rounded-xl border border-slate-700 bg-[#0d2032] px-2.5 py-2 text-left transition duration-300 hover:border-tts-teal/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-tts-teal/50 sm:gap-3 sm:px-3"
+                >
+                  <span
+                    data-phase-number
+                    class="flex h-7 w-7 flex-none items-center justify-center rounded-lg bg-white/5 font-mono text-[9px] text-slate-400 sm:h-8 sm:w-8"
+                    >01</span
+                  >
+                  <span
+                    class="industry-tab-icon flex h-8 w-8 flex-none items-center justify-center rounded-lg border border-white/5 bg-white/[0.03] text-slate-400 transition sm:h-9 sm:w-9"
+                    aria-hidden="true"
+                    ><i class="fa-solid fa-flask"></i
+                  ></span>
+                  <span
+                    class="min-w-0 flex-1 text-[10px] font-semibold leading-snug text-slate-200 sm:text-xs"
+                    >Specialty & Agrochemicals</span
+                  >
+                  <i
+                    class="fa-solid fa-arrow-right hidden text-[10px] text-tts-teal transition group-hover:translate-x-1 lg:block"
+                    aria-hidden="true"
+                  ></i>
+                </button>
+                <button
+                  id="industry-tab-oleochemicals"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="industry-panel-oleochemicals"
+                  tabindex="-1"
+                  data-industry-tab
+                  class="industry-vertical-tab interactive-step-tab group flex min-h-[68px] min-w-0 items-center gap-2.5 rounded-xl border border-slate-700 bg-[#0d2032] px-2.5 py-2 text-left transition duration-300 hover:border-tts-teal/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-tts-teal/50 sm:gap-3 sm:px-3"
+                >
+                  <span
+                    data-phase-number
+                    class="flex h-7 w-7 flex-none items-center justify-center rounded-lg bg-white/5 font-mono text-[9px] text-slate-400 sm:h-8 sm:w-8"
+                    >02</span
+                  >
+                  <span
+                    class="industry-tab-icon flex h-8 w-8 flex-none items-center justify-center rounded-lg border border-white/5 bg-white/[0.03] text-slate-400 transition sm:h-9 sm:w-9"
+                    aria-hidden="true"
+                    ><i class="fa-solid fa-droplet"></i
+                  ></span>
+                  <span
+                    class="min-w-0 flex-1 text-[10px] font-semibold leading-snug text-slate-200 sm:text-xs"
+                    >Oleochemicals & Fatty Acids</span
+                  >
+                  <i
+                    class="fa-solid fa-arrow-right hidden text-[10px] text-tts-teal transition group-hover:translate-x-1 lg:block"
+                    aria-hidden="true"
+                  ></i>
+                </button>
+                <button
+                  id="industry-tab-api"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="industry-panel-api"
+                  tabindex="-1"
+                  data-industry-tab
+                  class="industry-vertical-tab interactive-step-tab group flex min-h-[68px] min-w-0 items-center gap-2.5 rounded-xl border border-slate-700 bg-[#0d2032] px-2.5 py-2 text-left transition duration-300 hover:border-tts-teal/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-tts-teal/50 sm:gap-3 sm:px-3"
+                >
+                  <span
+                    data-phase-number
+                    class="flex h-7 w-7 flex-none items-center justify-center rounded-lg bg-white/5 font-mono text-[9px] text-slate-400 sm:h-8 sm:w-8"
+                    >03</span
+                  >
+                  <span
+                    class="industry-tab-icon flex h-8 w-8 flex-none items-center justify-center rounded-lg border border-white/5 bg-white/[0.03] text-slate-400 transition sm:h-9 sm:w-9"
+                    aria-hidden="true"
+                    ><i class="fa-solid fa-capsules"></i
+                  ></span>
+                  <span
+                    class="min-w-0 flex-1 text-[10px] font-semibold leading-snug text-slate-200 sm:text-xs"
+                    >API, Bulk Drugs & Solvents</span
+                  >
+                  <i
+                    class="fa-solid fa-arrow-right hidden text-[10px] text-tts-teal transition group-hover:translate-x-1 lg:block"
+                    aria-hidden="true"
+                  ></i>
+                </button>
+                <button
+                  id="industry-tab-petrochemicals"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="industry-panel-petrochemicals"
+                  tabindex="-1"
+                  data-industry-tab
+                  class="industry-vertical-tab interactive-step-tab group flex min-h-[68px] min-w-0 items-center gap-2.5 rounded-xl border border-slate-700 bg-[#0d2032] px-2.5 py-2 text-left transition duration-300 hover:border-tts-teal/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-tts-teal/50 sm:gap-3 sm:px-3"
+                >
+                  <span
+                    data-phase-number
+                    class="flex h-7 w-7 flex-none items-center justify-center rounded-lg bg-white/5 font-mono text-[9px] text-slate-400 sm:h-8 sm:w-8"
+                    >04</span
+                  >
+                  <span
+                    class="industry-tab-icon flex h-8 w-8 flex-none items-center justify-center rounded-lg border border-white/5 bg-white/[0.03] text-slate-400 transition sm:h-9 sm:w-9"
+                    aria-hidden="true"
+                    ><i class="fa-solid fa-industry"></i
+                  ></span>
+                  <span
+                    class="min-w-0 flex-1 text-[10px] font-semibold leading-snug text-slate-200 sm:text-xs"
+                    >Petrochemicals & Aromatics</span
+                  >
+                  <i
+                    class="fa-solid fa-arrow-right hidden text-[10px] text-tts-teal transition group-hover:translate-x-1 lg:block"
+                    aria-hidden="true"
+                  ></i>
+                </button>
+                <button
+                  id="industry-tab-perfumery"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="industry-panel-perfumery"
+                  tabindex="-1"
+                  data-industry-tab
+                  class="industry-vertical-tab interactive-step-tab group flex min-h-[68px] min-w-0 items-center gap-2.5 rounded-xl border border-slate-700 bg-[#0d2032] px-2.5 py-2 text-left transition duration-300 hover:border-tts-teal/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-tts-teal/50 sm:gap-3 sm:px-3"
+                >
+                  <span
+                    data-phase-number
+                    class="flex h-7 w-7 flex-none items-center justify-center rounded-lg bg-white/5 font-mono text-[9px] text-slate-400 sm:h-8 sm:w-8"
+                    >05</span
+                  >
+                  <span
+                    class="industry-tab-icon flex h-8 w-8 flex-none items-center justify-center rounded-lg border border-white/5 bg-white/[0.03] text-slate-400 transition sm:h-9 sm:w-9"
+                    aria-hidden="true"
+                    ><i class="fa-solid fa-leaf"></i
+                  ></span>
+                  <span
+                    class="min-w-0 flex-1 text-[10px] font-semibold leading-snug text-slate-200 sm:text-xs"
+                    >Perfumery & Aroma</span
+                  >
+                  <i
+                    class="fa-solid fa-arrow-right hidden text-[10px] text-tts-teal transition group-hover:translate-x-1 lg:block"
+                    aria-hidden="true"
+                  ></i>
+                </button>
+                <button
+                  id="industry-tab-fertilizers"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="industry-panel-fertilizers"
+                  tabindex="-1"
+                  data-industry-tab
+                  class="industry-vertical-tab interactive-step-tab group flex min-h-[68px] min-w-0 items-center gap-2.5 rounded-xl border border-slate-700 bg-[#0d2032] px-2.5 py-2 text-left transition duration-300 hover:border-tts-teal/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-tts-teal/50 sm:gap-3 sm:px-3"
+                >
+                  <span
+                    data-phase-number
+                    class="flex h-7 w-7 flex-none items-center justify-center rounded-lg bg-white/5 font-mono text-[9px] text-slate-400 sm:h-8 sm:w-8"
+                    >06</span
+                  >
+                  <span
+                    class="industry-tab-icon flex h-8 w-8 flex-none items-center justify-center rounded-lg border border-white/5 bg-white/[0.03] text-slate-400 transition sm:h-9 sm:w-9"
+                    aria-hidden="true"
+                    ><i class="fa-solid fa-filter"></i
+                  ></span>
+                  <span
+                    class="min-w-0 flex-1 text-[10px] font-semibold leading-snug text-slate-200 sm:text-xs"
+                    >Fertilizers & Gas Scrubbing</span
+                  >
+                  <i
+                    class="fa-solid fa-arrow-right hidden text-[10px] text-tts-teal transition group-hover:translate-x-1 lg:block"
+                    aria-hidden="true"
+                  ></i>
+                </button>
               </div>
 
-              <div
-                class="sector-card reveal-up group overflow-hidden bg-tts-navyLight border border-slate-700/80 rounded-2xl hover:border-tts-teal/60 transition"
-                style="transition-delay: 60ms"
-              >
-                <div class="sector-image-frame">
-                  <img
-                    src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=900&q=85"
-                    alt="Industrial processing equipment"
-                    class="sector-image"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="p-6">
-                  <h3 class="text-lg font-bold text-white">
-                    Oleochemicals & Fatty Acids
-                  </h3>
-                  <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-                    High-pressure fat splitters (25–250 TPD), fatty acid
-                    fractionation (C6–C18, Erucic acid), fatty alcohol plants
-                    (45,000 TPA), USP glycerin distillation, stearic acid
-                    hydrogenation, and soya lecithin plants.
-                  </p>
-                </div>
-              </div>
-
-              <div
-                class="sector-card reveal-up group overflow-hidden bg-tts-navyLight border border-slate-700/80 rounded-2xl hover:border-tts-teal/60 transition"
-                style="transition-delay: 120ms"
-              >
-                <div class="sector-image-frame">
-                  <img
-                    src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=85"
-                    alt="Pharmaceutical production environment"
-                    class="sector-image"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="p-6">
-                  <h3 class="text-lg font-bold text-white">
-                    API, Bulk Drugs & Solvent Recovery
-                  </h3>
-                  <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-                    PLC-automated multipurpose solvent recovery systems for
-                    pharma-grade IPA, Acetone, Methanol, Ethanol, DMF, DMSO, DMAC,
-                    and THF-Toluene, plus catalytic reductive amination units.
-                  </p>
-                </div>
-              </div>
-
-              <div
-                class="sector-card reveal-up group overflow-hidden bg-tts-navyLight border border-slate-700/80 rounded-2xl hover:border-tts-teal/60 transition"
-                style="transition-delay: 180ms"
-              >
-                <div class="sector-image-frame">
-                  <img
-                    src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=900&q=85"
-                    alt="Petrochemical plant equipment"
-                    class="sector-image"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="p-6">
-                  <h3 class="text-lg font-bold text-white">
-                    Petrochemicals & Aromatics
-                  </h3>
-                  <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-                    BTX, naphthalene, heavy aromatics distillation, NMP
-                    liquid-liquid extraction for paraffin dearomatization, MTBE
-                    cracking/extraction, LAB column revamps, and 2,000 TPD
-                    refinery units.
-                  </p>
-                </div>
-              </div>
-
-              <div
-                class="sector-card reveal-up group overflow-hidden bg-tts-navyLight border border-slate-700/80 rounded-2xl hover:border-tts-teal/60 transition"
-                style="transition-delay: 240ms"
-              >
-                <div class="sector-image-frame">
-                  <img
-                    src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=900&q=85"
-                    alt="Botanical ingredients used in aroma chemicals"
-                    class="sector-image"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="p-6">
-                  <h3 class="text-lg font-bold text-white">
-                    Perfumery & Aroma Chemicals
-                  </h3>
-                  <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-                    High-vacuum fractionation with falling film reboilers for
-                    Menthol crystals, Camphor, Terpineol, Alpha-Pinene, Iso-E
-                    Super, Dihydromyrcenol, Ionones, and Castor oil cracking to
-                    Undecylenic acid.
-                  </p>
-                </div>
-              </div>
-
-              <div
-                class="sector-card reveal-up group overflow-hidden bg-tts-navyLight border border-slate-700/80 rounded-2xl hover:border-tts-teal/60 transition"
-                style="transition-delay: 300ms"
-              >
-                <div class="sector-image-frame">
-                  <img
-                    src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=900&q=85"
-                    alt="Industrial power and gas processing infrastructure"
-                    class="sector-image"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="p-6">
-                  <h3 class="text-lg font-bold text-white">
-                    Fertilizers & Gas Scrubbing
-                  </h3>
-                  <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-                    Ammonia plant CO2 absorbers & strippers (Benfield, GV,
-                    MEA/DEA/MDEA), 3.5m–6.0m diameter H2S spray scrubbers,
-                    HCl/HF/NOx/Phosgene abatement towers, and Air Separation
-                    direct contact coolers.
-                  </p>
-                </div>
+              <div class="min-w-0 lg:col-span-8">
+                <section
+                  id="industry-panel-specialty"
+                  role="tabpanel"
+                  aria-labelledby="industry-tab-specialty"
+                  tabindex="0"
+                  class="industry-profile-panel interactive-panel-enter relative isolate flex min-h-[390px] flex-col overflow-hidden rounded-3xl border border-sky-400/20 p-6 shadow-2xl shadow-black/20 sm:p-8"
+                >
+                  <div
+                    class="industry-orbit pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full border border-tts-teal/10"
+                    aria-hidden="true"
+                  >
+                    <span
+                      class="absolute left-1/2 top-0 h-3 w-3 -translate-x-1/2 rounded-full bg-tts-teal shadow-[0_0_18px_#1ea1b2]"
+                    ></span>
+                    <span
+                      class="absolute inset-10 rounded-full border border-sky-300/5"
+                    ></span>
+                  </div>
+                  <span
+                    class="pointer-events-none absolute right-8 top-4 select-none font-mono text-8xl font-bold text-white/[0.035]"
+                    aria-hidden="true"
+                    >01</span
+                  >
+                  <div class="relative z-10 flex flex-1 flex-col">
+                    <div class="flex items-center gap-3">
+                      <span
+                        class="flex h-12 w-12 items-center justify-center rounded-xl border border-tts-teal/30 bg-tts-teal/10 text-tts-teal"
+                        aria-hidden="true"
+                        ><i class="fa-solid fa-flask text-xl"></i
+                      ></span>
+                      <div>
+                        <p
+                          class="text-[10px] font-mono uppercase tracking-[0.18em] text-tts-teal"
+                        >
+                          Industry vertical
+                        </p>
+                        <p class="mt-1 text-[10px] font-mono text-slate-400">
+                          01 <span class="text-slate-600">/</span> 06 · PROCESS
+                          SYSTEMS
+                        </p>
+                      </div>
+                    </div>
+                    <h3
+                      class="mt-8 max-w-xl text-2xl font-extrabold leading-tight text-white sm:text-3xl"
+                    >
+                      Specialty & Agrochemicals
+                    </h3>
+                    <p
+                      class="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300"
+                    >
+                      Alkylated phenols (PTBP, OTBP, 2,4/2,6-DTBP), chlorinated
+                      phenols, chloro-toluenes, oxalic acid, weedicides,
+                      Bis-pyribac, 2-Coumarone, and export-grade
+                      agro-intermediates.
+                    </p>
+                    <div class="mt-auto pt-8">
+                      <p
+                        class="text-[9px] font-mono uppercase tracking-[0.18em] text-slate-500"
+                      >
+                        Representative applications
+                      </p>
+                      <ul
+                        class="mt-3 flex flex-wrap gap-2 text-[10px] font-medium text-slate-200"
+                      >
+                        <li
+                          class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5"
+                        >
+                          Alkylated phenols
+                        </li>
+                        <li
+                          class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5"
+                        >
+                          Chlorinated intermediates
+                        </li>
+                        <li
+                          class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5"
+                        >
+                          Agrochemicals
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </section>
+                <section
+                  id="industry-panel-oleochemicals"
+                  role="tabpanel"
+                  aria-labelledby="industry-tab-oleochemicals"
+                  tabindex="0"
+                  class="industry-profile-panel interactive-panel-enter relative isolate hidden min-h-[390px] flex-col overflow-hidden rounded-3xl border border-sky-400/20 p-6 shadow-2xl shadow-black/20 sm:p-8"
+                >
+                  <div
+                    class="industry-orbit pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full border border-tts-teal/10"
+                    aria-hidden="true"
+                  >
+                    <span
+                      class="absolute left-1/2 top-0 h-3 w-3 -translate-x-1/2 rounded-full bg-tts-teal shadow-[0_0_18px_#1ea1b2]"
+                    ></span>
+                    <span
+                      class="absolute inset-10 rounded-full border border-sky-300/5"
+                    ></span>
+                  </div>
+                  <span
+                    class="pointer-events-none absolute right-8 top-4 select-none font-mono text-8xl font-bold text-white/[0.035]"
+                    aria-hidden="true"
+                    >02</span
+                  >
+                  <div class="relative z-10 flex flex-1 flex-col">
+                    <div class="flex items-center gap-3">
+                      <span
+                        class="flex h-12 w-12 items-center justify-center rounded-xl border border-tts-teal/30 bg-tts-teal/10 text-tts-teal"
+                        aria-hidden="true"
+                        ><i class="fa-solid fa-droplet text-xl"></i
+                      ></span>
+                      <div>
+                        <p
+                          class="text-[10px] font-mono uppercase tracking-[0.18em] text-tts-teal"
+                        >
+                          Industry vertical
+                        </p>
+                        <p class="mt-1 text-[10px] font-mono text-slate-400">
+                          02 <span class="text-slate-600">/</span> 06 ·
+                          RENEWABLE FEEDSTOCKS
+                        </p>
+                      </div>
+                    </div>
+                    <h3
+                      class="mt-8 max-w-xl text-2xl font-extrabold leading-tight text-white sm:text-3xl"
+                    >
+                      Oleochemicals & Fatty Acids
+                    </h3>
+                    <p
+                      class="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300"
+                    >
+                      High-pressure fat splitters (25–250 TPD), fatty acid
+                      fractionation (C6–C18, Erucic acid), fatty alcohol plants
+                      (45,000 TPA), USP glycerin distillation, stearic acid
+                      hydrogenation, and soya lecithin plants.
+                    </p>
+                    <div class="mt-auto pt-8">
+                      <p
+                        class="text-[9px] font-mono uppercase tracking-[0.18em] text-slate-500"
+                      >
+                        Representative applications
+                      </p>
+                      <ul
+                        class="mt-3 flex flex-wrap gap-2 text-[10px] font-medium text-slate-200"
+                      >
+                        <li
+                          class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5"
+                        >
+                          Fat splitting · 25–250 TPD
+                        </li>
+                        <li
+                          class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5"
+                        >
+                          Fatty acid C6–C18
+                        </li>
+                        <li
+                          class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5"
+                        >
+                          Glycerin & fatty alcohol
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </section>
+                <section
+                  id="industry-panel-api"
+                  role="tabpanel"
+                  aria-labelledby="industry-tab-api"
+                  tabindex="0"
+                  class="industry-profile-panel interactive-panel-enter relative isolate hidden min-h-[390px] flex-col overflow-hidden rounded-3xl border border-sky-400/20 p-6 shadow-2xl shadow-black/20 sm:p-8"
+                >
+                  <div
+                    class="industry-orbit pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full border border-tts-teal/10"
+                    aria-hidden="true"
+                  >
+                    <span
+                      class="absolute left-1/2 top-0 h-3 w-3 -translate-x-1/2 rounded-full bg-tts-teal shadow-[0_0_18px_#1ea1b2]"
+                    ></span>
+                    <span
+                      class="absolute inset-10 rounded-full border border-sky-300/5"
+                    ></span>
+                  </div>
+                  <span
+                    class="pointer-events-none absolute right-8 top-4 select-none font-mono text-8xl font-bold text-white/[0.035]"
+                    aria-hidden="true"
+                    >03</span
+                  >
+                  <div class="relative z-10 flex flex-1 flex-col">
+                    <div class="flex items-center gap-3">
+                      <span
+                        class="flex h-12 w-12 items-center justify-center rounded-xl border border-tts-teal/30 bg-tts-teal/10 text-tts-teal"
+                        aria-hidden="true"
+                        ><i class="fa-solid fa-capsules text-xl"></i
+                      ></span>
+                      <div>
+                        <p
+                          class="text-[10px] font-mono uppercase tracking-[0.18em] text-tts-teal"
+                        >
+                          Industry vertical
+                        </p>
+                        <p class="mt-1 text-[10px] font-mono text-slate-400">
+                          03 <span class="text-slate-600">/</span> 06 · PHARMA &
+                          SEPARATIONS
+                        </p>
+                      </div>
+                    </div>
+                    <h3
+                      class="mt-8 max-w-xl text-2xl font-extrabold leading-tight text-white sm:text-3xl"
+                    >
+                      API, Bulk Drugs & Solvent Recovery
+                    </h3>
+                    <p
+                      class="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300"
+                    >
+                      PLC-automated multipurpose solvent recovery systems for
+                      pharma-grade IPA, Acetone, Methanol, Ethanol, DMF, DMSO,
+                      DMAC, and THF-Toluene, plus catalytic reductive amination
+                      units.
+                    </p>
+                    <div class="mt-auto pt-8">
+                      <p
+                        class="text-[9px] font-mono uppercase tracking-[0.18em] text-slate-500"
+                      >
+                        Representative applications
+                      </p>
+                      <ul
+                        class="mt-3 flex flex-wrap gap-2 text-[10px] font-medium text-slate-200"
+                      >
+                        <li
+                          class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5"
+                        >
+                          Automated solvent recovery
+                        </li>
+                        <li
+                          class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5"
+                        >
+                          IPA · DMF · DMSO · THF
+                        </li>
+                        <li
+                          class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5"
+                        >
+                          Reductive amination
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </section>
+                <section
+                  id="industry-panel-petrochemicals"
+                  role="tabpanel"
+                  aria-labelledby="industry-tab-petrochemicals"
+                  tabindex="0"
+                  class="industry-profile-panel interactive-panel-enter relative isolate hidden min-h-[390px] flex-col overflow-hidden rounded-3xl border border-sky-400/20 p-6 shadow-2xl shadow-black/20 sm:p-8"
+                >
+                  <div
+                    class="industry-orbit pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full border border-tts-teal/10"
+                    aria-hidden="true"
+                  >
+                    <span
+                      class="absolute left-1/2 top-0 h-3 w-3 -translate-x-1/2 rounded-full bg-tts-teal shadow-[0_0_18px_#1ea1b2]"
+                    ></span>
+                    <span
+                      class="absolute inset-10 rounded-full border border-sky-300/5"
+                    ></span>
+                  </div>
+                  <span
+                    class="pointer-events-none absolute right-8 top-4 select-none font-mono text-8xl font-bold text-white/[0.035]"
+                    aria-hidden="true"
+                    >04</span
+                  >
+                  <div class="relative z-10 flex flex-1 flex-col">
+                    <div class="flex items-center gap-3">
+                      <span
+                        class="flex h-12 w-12 items-center justify-center rounded-xl border border-tts-teal/30 bg-tts-teal/10 text-tts-teal"
+                        aria-hidden="true"
+                        ><i class="fa-solid fa-industry text-xl"></i
+                      ></span>
+                      <div>
+                        <p
+                          class="text-[10px] font-mono uppercase tracking-[0.18em] text-tts-teal"
+                        >
+                          Industry vertical
+                        </p>
+                        <p class="mt-1 text-[10px] font-mono text-slate-400">
+                          04 <span class="text-slate-600">/</span> 06 · REFINING
+                          & AROMATICS
+                        </p>
+                      </div>
+                    </div>
+                    <h3
+                      class="mt-8 max-w-xl text-2xl font-extrabold leading-tight text-white sm:text-3xl"
+                    >
+                      Petrochemicals & Aromatics
+                    </h3>
+                    <p
+                      class="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300"
+                    >
+                      BTX, naphthalene, heavy aromatics distillation, NMP
+                      liquid-liquid extraction for paraffin dearomatization,
+                      MTBE cracking/extraction, LAB column revamps, and 2,000
+                      TPD refinery units.
+                    </p>
+                    <div class="mt-auto pt-8">
+                      <p
+                        class="text-[9px] font-mono uppercase tracking-[0.18em] text-slate-500"
+                      >
+                        Representative applications
+                      </p>
+                      <ul
+                        class="mt-3 flex flex-wrap gap-2 text-[10px] font-medium text-slate-200"
+                      >
+                        <li
+                          class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5"
+                        >
+                          BTX & naphthalene
+                        </li>
+                        <li
+                          class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5"
+                        >
+                          NMP extraction · MTBE
+                        </li>
+                        <li
+                          class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5"
+                        >
+                          Refinery units · 2,000 TPD
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </section>
+                <section
+                  id="industry-panel-perfumery"
+                  role="tabpanel"
+                  aria-labelledby="industry-tab-perfumery"
+                  tabindex="0"
+                  class="industry-profile-panel interactive-panel-enter relative isolate hidden min-h-[390px] flex-col overflow-hidden rounded-3xl border border-sky-400/20 p-6 shadow-2xl shadow-black/20 sm:p-8"
+                >
+                  <div
+                    class="industry-orbit pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full border border-tts-teal/10"
+                    aria-hidden="true"
+                  >
+                    <span
+                      class="absolute left-1/2 top-0 h-3 w-3 -translate-x-1/2 rounded-full bg-tts-teal shadow-[0_0_18px_#1ea1b2]"
+                    ></span>
+                    <span
+                      class="absolute inset-10 rounded-full border border-sky-300/5"
+                    ></span>
+                  </div>
+                  <span
+                    class="pointer-events-none absolute right-8 top-4 select-none font-mono text-8xl font-bold text-white/[0.035]"
+                    aria-hidden="true"
+                    >05</span
+                  >
+                  <div class="relative z-10 flex flex-1 flex-col">
+                    <div class="flex items-center gap-3">
+                      <span
+                        class="flex h-12 w-12 items-center justify-center rounded-xl border border-tts-teal/30 bg-tts-teal/10 text-tts-teal"
+                        aria-hidden="true"
+                        ><i class="fa-solid fa-leaf text-xl"></i
+                      ></span>
+                      <div>
+                        <p
+                          class="text-[10px] font-mono uppercase tracking-[0.18em] text-tts-teal"
+                        >
+                          Industry vertical
+                        </p>
+                        <p class="mt-1 text-[10px] font-mono text-slate-400">
+                          05 <span class="text-slate-600">/</span> 06 ·
+                          HIGH-VACUUM PROCESSING
+                        </p>
+                      </div>
+                    </div>
+                    <h3
+                      class="mt-8 max-w-xl text-2xl font-extrabold leading-tight text-white sm:text-3xl"
+                    >
+                      Perfumery & Aroma Chemicals
+                    </h3>
+                    <p
+                      class="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300"
+                    >
+                      High-vacuum fractionation with falling film reboilers for
+                      Menthol crystals, Camphor, Terpineol, Alpha-Pinene, Iso-E
+                      Super, Dihydromyrcenol, Ionones, and Castor oil cracking
+                      to Undecylenic acid.
+                    </p>
+                    <div class="mt-auto pt-8">
+                      <p
+                        class="text-[9px] font-mono uppercase tracking-[0.18em] text-slate-500"
+                      >
+                        Representative applications
+                      </p>
+                      <ul
+                        class="mt-3 flex flex-wrap gap-2 text-[10px] font-medium text-slate-200"
+                      >
+                        <li
+                          class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5"
+                        >
+                          High-vacuum fractionation
+                        </li>
+                        <li
+                          class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5"
+                        >
+                          Menthol · Camphor · Terpineol
+                        </li>
+                        <li
+                          class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5"
+                        >
+                          Falling film reboilers
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </section>
+                <section
+                  id="industry-panel-fertilizers"
+                  role="tabpanel"
+                  aria-labelledby="industry-tab-fertilizers"
+                  tabindex="0"
+                  class="industry-profile-panel interactive-panel-enter relative isolate hidden min-h-[390px] flex-col overflow-hidden rounded-3xl border border-sky-400/20 p-6 shadow-2xl shadow-black/20 sm:p-8"
+                >
+                  <div
+                    class="industry-orbit pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full border border-tts-teal/10"
+                    aria-hidden="true"
+                  >
+                    <span
+                      class="absolute left-1/2 top-0 h-3 w-3 -translate-x-1/2 rounded-full bg-tts-teal shadow-[0_0_18px_#1ea1b2]"
+                    ></span>
+                    <span
+                      class="absolute inset-10 rounded-full border border-sky-300/5"
+                    ></span>
+                  </div>
+                  <span
+                    class="pointer-events-none absolute right-8 top-4 select-none font-mono text-8xl font-bold text-white/[0.035]"
+                    aria-hidden="true"
+                    >06</span
+                  >
+                  <div class="relative z-10 flex flex-1 flex-col">
+                    <div class="flex items-center gap-3">
+                      <span
+                        class="flex h-12 w-12 items-center justify-center rounded-xl border border-tts-teal/30 bg-tts-teal/10 text-tts-teal"
+                        aria-hidden="true"
+                        ><i class="fa-solid fa-filter text-xl"></i
+                      ></span>
+                      <div>
+                        <p
+                          class="text-[10px] font-mono uppercase tracking-[0.18em] text-tts-teal"
+                        >
+                          Industry vertical
+                        </p>
+                        <p class="mt-1 text-[10px] font-mono text-slate-400">
+                          06 <span class="text-slate-600">/</span> 06 · GAS
+                          TREATMENT
+                        </p>
+                      </div>
+                    </div>
+                    <h3
+                      class="mt-8 max-w-xl text-2xl font-extrabold leading-tight text-white sm:text-3xl"
+                    >
+                      Fertilizers & Gas Scrubbing
+                    </h3>
+                    <p
+                      class="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300"
+                    >
+                      Ammonia plant CO2 absorbers & strippers (Benfield, GV,
+                      MEA/DEA/MDEA), 3.5m–6.0m diameter H2S spray scrubbers,
+                      HCl/HF/NOx/Phosgene abatement towers, and Air Separation
+                      direct contact coolers.
+                    </p>
+                    <div class="mt-auto pt-8">
+                      <p
+                        class="text-[9px] font-mono uppercase tracking-[0.18em] text-slate-500"
+                      >
+                        Representative applications
+                      </p>
+                      <ul
+                        class="mt-3 flex flex-wrap gap-2 text-[10px] font-medium text-slate-200"
+                      >
+                        <li
+                          class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5"
+                        >
+                          Ammonia CO2 systems
+                        </li>
+                        <li
+                          class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5"
+                        >
+                          H2S scrubbing · 3.5–6.0m
+                        </li>
+                        <li
+                          class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5"
+                        >
+                          Acid gas abatement
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </section>
+                <nav
+                  class="mt-3 flex items-center justify-between gap-3 rounded-xl border border-sky-400/15 bg-[#0b192c] px-3 py-2.5 sm:px-4"
+                  aria-label="Industry vertical navigation"
+                  data-industry-navigation
+                >
+                  <button
+                    type="button"
+                    aria-label="Show previous industry vertical"
+                    data-tab-nav-step="-1"
+                    class="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-700 px-3 text-xs font-semibold text-slate-200 transition hover:border-tts-teal/60 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-tts-teal/50"
+                  >
+                    <i
+                      class="fa-solid fa-arrow-left text-[10px] text-tts-teal"
+                      aria-hidden="true"
+                    ></i>
+                    Previous
+                  </button>
+                  <span
+                    class="font-mono text-[10px] tracking-wider text-slate-400"
+                    aria-live="polite"
+                    aria-atomic="true"
+                    data-tab-nav-status
+                    >01 / 06</span
+                  >
+                  <button
+                    type="button"
+                    aria-label="Show next industry vertical"
+                    data-tab-nav-step="1"
+                    class="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-700 px-3 text-xs font-semibold text-slate-200 transition hover:border-tts-teal/60 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-tts-teal/50"
+                  >
+                    Next
+                    <i
+                      class="fa-solid fa-arrow-right text-[10px] text-tts-teal"
+                      aria-hidden="true"
+                    ></i>
+                  </button>
+                </nav>
               </div>
             </div>
           </div>
@@ -2562,8 +4045,8 @@
                     >project@tejastechnical.com
                   </div>
                   <div>
-                    <i class="fa-solid fa-phone text-tts-teal mr-2"></i>+91
-                    98200 64920 / +91 99608 91890
+                    <i class="fa-solid fa-phone text-tts-teal mr-2"></i>+91 +91
+                    72087 68446
                   </div>
                 </div>
                 <div class="pt-2 flex flex-wrap gap-3">
@@ -2614,12 +4097,12 @@
             <h1 class="text-3xl sm:text-4xl font-extrabold mt-1">
               About Tejas Technical Services
             </h1>
-            <p class="text-slate-300 mt-3 max-w-3xl text-sm sm:text-base">
+            <!-- <p class="text-slate-300 mt-3 max-w-3xl text-sm sm:text-base">
               Founded in 1992 by Dr. Satish R. Bhutada (Ph.D., U.D.C.T. / ICT
               Mumbai), delivering technically sound, innovative, and
               commercially viable process engineering solutions for over three
               decades.
-            </p>
+            </p> -->
           </div>
         </div>
 
@@ -2685,26 +4168,26 @@
               class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm"
             >
               <div
-                class="flex items-center gap-4 pb-5 border-b border-slate-200"
+                class="flex flex-col items-center text-center pb-5 border-b border-slate-200"
               >
-                <div
-                  class="w-16 h-16 rounded-2xl bg-tts-navy text-tts-teal flex items-center justify-center text-2xl font-extrabold flex-shrink-0"
+                <img
+                  src="satishB.png"
+                  alt="Portrait of Dr. Satish R. Bhutada"
+                  class="h-56 w-44 rounded-2xl border-4 border-white object-cover object-top shadow-lg ring-1 ring-slate-200"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span
+                  class="mt-4 text-[11px] font-mono uppercase tracking-wider text-tts-teal font-semibold"
+                  >Founder & Principal Consultant</span
                 >
-                  SB
-                </div>
-                <div>
-                  <span
-                    class="text-[11px] font-mono uppercase tracking-wider text-tts-teal font-semibold"
-                    >Founder & Principal Consultant</span
-                  >
-                  <h3 class="text-xl font-extrabold text-tts-navy">
-                    Dr. Satish R. Bhutada
-                  </h3>
-                  <p class="text-xs text-slate-500 font-medium">
-                    B.Tech (LIT Nagpur), M.Chem.Engg & Ph.D. (Tech), U.D.C.T. /
-                    ICT Mumbai
-                  </p>
-                </div>
+                <h3 class="text-xl font-extrabold text-tts-navy">
+                  Dr. Satish R. Bhutada
+                </h3>
+                <p class="text-xs text-slate-500 font-medium">
+                  B.Tech (LIT Nagpur), M.Chem.Engg & Ph.D. (Tech), U.D.C.T. /
+                  ICT Mumbai
+                </p>
               </div>
               <div class="mt-5 space-y-3 text-xs sm:text-sm text-slate-600">
                 <p class="font-semibold text-tts-navy">
@@ -2738,7 +4221,7 @@
                   <li class="flex items-start gap-2">
                     <i class="fa-solid fa-phone text-tts-teal mt-1"></i>
                     <span
-                      ><strong>Direct Contact:</strong> +91 98200 64920</span
+                      ><strong>Direct Contact:</strong> +91 72087 68446</span
                     >
                   </li>
                 </ul>
@@ -2751,17 +4234,16 @@
             <div class="mb-8">
               <span
                 class="text-xs font-mono font-semibold uppercase tracking-wider text-tts-teal"
-                >Multidisciplinary Strength</span
+                >Integrated Engineering</span
               >
               <h2
                 class="text-2xl sm:text-3xl font-extrabold text-tts-navy mt-1"
               >
-                Core Engineering Leadership & Senior Specialists
+                Engineering Expertise
               </h2>
               <p class="text-slate-600 text-sm mt-1">
-                Backed by experienced chemical, mechanical, and 3D piping
-                engineers alongside a dedicated 12-member CAD & fabrication
-                drafting team.
+                A multidisciplinary team supporting chemical plant design,
+                project delivery, equipment engineering, and in-house drafting.
               </p>
             </div>
 
@@ -2770,28 +4252,12 @@
               <div
                 class="reveal-up bg-white rounded-xl p-6 border border-slate-200 shadow-sm"
               >
-                <div class="flex items-center justify-between mb-3">
-                  <span
-                    class="px-2.5 py-1 rounded bg-tts-tealLight text-tts-tealDark font-mono text-xs font-bold"
-                    >20+ Yrs Exp</span
-                  >
-                  <span class="text-xs font-mono text-slate-400"
-                    >+91 99608 91890</span
-                  >
-                </div>
                 <h3 class="text-lg font-bold text-tts-navy">
-                  Mr. Pradeep D. Mane
+                  Process & Project Engineering
                 </h3>
-                <p
-                  class="text-xs font-semibold text-tts-teal uppercase tracking-wide mt-0.5"
-                >
-                  Senior Chemical Engineer • Process & Projects
-                </p>
                 <p class="text-xs text-slate-600 mt-3 leading-relaxed">
-                  Over 20 years of hands-on experience in chemical process
-                  simulation, PFD/P&ID development, and project execution.
-                  Previously with Resonance Specialities Ltd. (Tarapur); expert
-                  in process simulation and CAD packages.
+                  Process studies, simulation, process documentation, and
+                  project delivery for chemical facilities.
                 </p>
               </div>
 
@@ -2800,29 +4266,12 @@
                 class="reveal-up bg-white rounded-xl p-6 border border-slate-200 shadow-sm"
                 style="transition-delay: 80ms"
               >
-                <div class="flex items-center justify-between mb-3">
-                  <span
-                    class="px-2.5 py-1 rounded bg-tts-tealLight text-tts-tealDark font-mono text-xs font-bold"
-                    >18+ Yrs Exp</span
-                  >
-                  <span class="text-xs font-mono text-slate-400"
-                    >M.Tech (Mech)</span
-                  >
-                </div>
                 <h3 class="text-lg font-bold text-tts-navy">
-                  Mr. Anil Panchal
+                  Mechanical Design & EPCM
                 </h3>
-                <p
-                  class="text-xs font-semibold text-tts-teal uppercase tracking-wide mt-0.5"
-                >
-                  Lead Mechanical Engineer • Design & EPCM
-                </p>
                 <p class="text-xs text-slate-600 mt-3 leading-relaxed">
-                  M.Tech in Mechanical Engineering with 18+ years in pressure
-                  vessel design, manufacturing, and procurement. Former core
-                  engineering specialist at L&T Heavy Engineering, SNC-Lavalin,
-                  Jacobs Engineering, Reliance Industries (EPCM), and OilSERV
-                  (UAE).
+                  Mechanical equipment design, fabrication coordination,
+                  procurement support, and multidisciplinary project delivery.
                 </p>
               </div>
 
@@ -2831,29 +4280,12 @@
                 class="reveal-up bg-white rounded-xl p-6 border border-slate-200 shadow-sm"
                 style="transition-delay: 160ms"
               >
-                <div class="flex items-center justify-between mb-3">
-                  <span
-                    class="px-2.5 py-1 rounded bg-tts-tealLight text-tts-tealDark font-mono text-xs font-bold"
-                    >15+ Yrs Exp</span
-                  >
-                  <span class="text-xs font-mono text-slate-400"
-                    >Ph.D. (BITS Pilani)</span
-                  >
-                </div>
                 <h3 class="text-lg font-bold text-tts-navy">
-                  Dr. Premnath V. Murge
+                  Reactor & Thermal Systems
                 </h3>
-                <p
-                  class="text-xs font-semibold text-tts-teal uppercase tracking-wide mt-0.5"
-                >
-                  Catalyst, Reactor & Hydrogen Specialist
-                </p>
                 <p class="text-xs text-slate-600 mt-3 leading-relaxed">
-                  Ph.D. from BITS Pilani-Hyderabad & M.Tech in Chemical
-                  Engineering. Former researcher at IICT & IISc; specialist in
-                  catalyst development, reactor design, syngas treatment for H2
-                  production, and co-inventor of 3 patents (CO2 capture &
-                  catalysis).
+                  Integrated reactor, reaction-process, heat-transfer, and
+                  process-systems engineering.
                 </p>
               </div>
 
@@ -2862,27 +4294,12 @@
                 class="reveal-up bg-white rounded-xl p-6 border border-slate-200 shadow-sm"
                 style="transition-delay: 240ms"
               >
-                <div class="flex items-center justify-between mb-3">
-                  <span
-                    class="px-2.5 py-1 rounded bg-tts-tealLight text-tts-tealDark font-mono text-xs font-bold"
-                    >22+ Yrs Exp</span
-                  >
-                  <span class="text-xs font-mono text-slate-400"
-                    >Chem. Engg</span
-                  >
-                </div>
                 <h3 class="text-lg font-bold text-tts-navy">
-                  Mr. Mukesh W. Marathe
+                  Operations & Commissioning
                 </h3>
-                <p
-                  class="text-xs font-semibold text-tts-teal uppercase tracking-wide mt-0.5"
-                >
-                  Senior Project & Process Engineer
-                </p>
                 <p class="text-xs text-slate-600 mt-3 leading-relaxed">
-                  Over 22 years of experience in distillation plant operations,
-                  solvent recovery systems, and project commissioning.
-                  Previously associated with Garg Distilleries.
+                  Plant operations support, process optimization, project
+                  coordination, and commissioning.
                 </p>
               </div>
 
@@ -2891,27 +4308,12 @@
                 class="reveal-up bg-white rounded-xl p-6 border border-slate-200 shadow-sm"
                 style="transition-delay: 320ms"
               >
-                <div class="flex items-center justify-between mb-3">
-                  <span
-                    class="px-2.5 py-1 rounded bg-tts-tealLight text-tts-tealDark font-mono text-xs font-bold"
-                    >14+ Yrs Exp</span
-                  >
-                  <span class="text-xs font-mono text-slate-400"
-                    >Chem. Engg</span
-                  >
-                </div>
                 <h3 class="text-lg font-bold text-tts-navy">
-                  Mr. Rinaldo Ernest
+                  Equipment Sizing & Detailed Engineering
                 </h3>
-                <p
-                  class="text-xs font-semibold text-tts-teal uppercase tracking-wide mt-0.5"
-                >
-                  Process & Project Engineer
-                </p>
                 <p class="text-xs text-slate-600 mt-3 leading-relaxed">
-                  14+ years of experience in chemical process calculations,
-                  equipment sizing, and detailed engineering consultancy in
-                  Mumbai.
+                  Process calculations, equipment sizing, and coordinated
+                  engineering packages for plant systems.
                 </p>
               </div>
 
@@ -2920,34 +4322,19 @@
                 class="reveal-up bg-white rounded-xl p-6 border border-slate-200 shadow-sm"
                 style="transition-delay: 400ms"
               >
-                <div class="flex items-center justify-between mb-3">
-                  <span
-                    class="px-2.5 py-1 rounded bg-tts-tealLight text-tts-tealDark font-mono text-xs font-bold"
-                    >7+ Yrs Exp</span
-                  >
-                  <span class="text-xs font-mono text-slate-400"
-                    >3D CAD & Piping</span
-                  >
-                </div>
                 <h3 class="text-lg font-bold text-tts-navy">
-                  Mr. Rajat Nishad
+                  CAD, Piping & Plant Layout
                 </h3>
-                <p
-                  class="text-xs font-semibold text-tts-teal uppercase tracking-wide mt-0.5"
-                >
-                  Mechanical Engineer • 3D Equipment & Piping
-                </p>
                 <p class="text-xs text-slate-600 mt-3 leading-relaxed">
-                  Specializes in 3D plant modeling, equipment layout, and piping
-                  routing for chemical plants across Mumbai and Thane industrial
-                  belts.
+                  3D plant models, equipment layouts, piping routes, and
+                  fabrication-ready drawings.
                 </p>
               </div>
             </div>
           </div>
 
           <!-- Senior Design & Drafting Division + Specialist Associates -->
-          <div class="grid lg:grid-cols-12 gap-8">
+          <div class="grid items-start lg:grid-cols-12 gap-8">
             <!-- Drafting Division -->
             <div
               class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm"
@@ -2956,131 +4343,48 @@
                 Equipment Fabrication & Piping Drafting Division
               </h3>
               <p class="text-xs text-slate-500 mb-5">
-                Our in-house team brings 200+ combined years of General
-                Arrangement (GA), Fabrication, and Piping Isometric drafting
-                expertise:
+                In-house drafting support for equipment, plant layout,
+                fabrication, and piping documentation.
               </p>
               <div class="grid sm:grid-cols-2 gap-3 text-xs">
                 <div
                   class="p-3 rounded-lg bg-slate-50 border border-slate-200/70"
                 >
-                  <div class="font-bold text-tts-navy">
-                    Mr. Jiwan Zade
-                    <span class="text-tts-teal font-mono">(30+ Yrs)</span>
-                  </div>
-                  <div class="text-slate-500 mt-0.5">
-                    Fabrication / GA Drawings & Plant Layout
-                  </div>
+                  <h4 class="font-bold text-tts-navy">
+                    Equipment GA & Fabrication
+                  </h4>
+                  <p class="text-slate-500 mt-0.5">
+                    Equipment layouts and fabrication drawing packages.
+                  </p>
                 </div>
                 <div
                   class="p-3 rounded-lg bg-slate-50 border border-slate-200/70"
                 >
-                  <div class="font-bold text-tts-navy">
-                    Mr. Basavraj S. Balurgi
-                    <span class="text-tts-teal font-mono">(28+ Yrs)</span>
-                  </div>
-                  <div class="text-slate-500 mt-0.5">
-                    Mechanical Fabrication & Equipment GA
-                  </div>
+                  <h4 class="font-bold text-tts-navy">Plant Layout & Piping</h4>
+                  <p class="text-slate-500 mt-0.5">
+                    Plant arrangements, piping routes, and isometric drawings.
+                  </p>
                 </div>
                 <div
                   class="p-3 rounded-lg bg-slate-50 border border-slate-200/70"
                 >
-                  <div class="font-bold text-tts-navy">
-                    Mr. Pankaj Tupe
-                    <span class="text-tts-teal font-mono">(25+ Yrs)</span>
-                  </div>
-                  <div class="text-slate-500 mt-0.5">
-                    Diploma Mech. Engg • Project Execution & Piping
-                  </div>
+                  <h4 class="font-bold text-tts-navy">
+                    Mechanical Project Support
+                  </h4>
+                  <p class="text-slate-500 mt-0.5">
+                    Coordinated design, fabrication, and execution support.
+                  </p>
                 </div>
                 <div
                   class="p-3 rounded-lg bg-slate-50 border border-slate-200/70"
                 >
-                  <div class="font-bold text-tts-navy">
-                    Mr. Prasad Sawant
-                    <span class="text-tts-teal font-mono">(20+ Yrs)</span>
-                  </div>
-                  <div class="text-slate-500 mt-0.5">
-                    Equipment Fabrication Mfg & Plant Layout
-                  </div>
-                </div>
-                <div
-                  class="p-3 rounded-lg bg-slate-50 border border-slate-200/70"
-                >
-                  <div class="font-bold text-tts-navy">
-                    Mrs. Smita B. Balurgi
-                    <span class="text-tts-teal font-mono">(18+ Yrs)</span>
-                  </div>
-                  <div class="text-slate-500 mt-0.5">
-                    Mechanical Fabrication & Equipment GA
-                  </div>
-                </div>
-                <div
-                  class="p-3 rounded-lg bg-slate-50 border border-slate-200/70"
-                >
-                  <div class="font-bold text-tts-navy">
-                    Mr. Amol G. Ramphale
-                    <span class="text-tts-teal font-mono">(16+ Yrs)</span>
-                  </div>
-                  <div class="text-slate-500 mt-0.5">
-                    Fabrication / GA Drawings & Plant Layout
-                  </div>
-                </div>
-                <div
-                  class="p-3 rounded-lg bg-slate-50 border border-slate-200/70"
-                >
-                  <div class="font-bold text-tts-navy">
-                    Mr. Mandar Bhalerao
-                    <span class="text-tts-teal font-mono">(15+ Yrs)</span>
-                  </div>
-                  <div class="text-slate-500 mt-0.5">
-                    Equipment GA & Plant Layout Drafting
-                  </div>
-                </div>
-                <div
-                  class="p-3 rounded-lg bg-slate-50 border border-slate-200/70"
-                >
-                  <div class="font-bold text-tts-navy">
-                    Mr. Tanaji S. Madake
-                    <span class="text-tts-teal font-mono">(14+ Yrs)</span>
-                  </div>
-                  <div class="text-slate-500 mt-0.5">
-                    Mechanical Fabrication & Equipment GA
-                  </div>
-                </div>
-                <div
-                  class="p-3 rounded-lg bg-slate-50 border border-slate-200/70"
-                >
-                  <div class="font-bold text-tts-navy">
-                    Mrs. Minita Sawardekar
-                    <span class="text-tts-teal font-mono">(11+ Yrs)</span>
-                  </div>
-                  <div class="text-slate-500 mt-0.5">
-                    Equipment GA, Piping Layout & Isometrics
-                  </div>
-                </div>
-                <div
-                  class="p-3 rounded-lg bg-slate-50 border border-slate-200/70"
-                >
-                  <div class="font-bold text-tts-navy">
-                    Mr. Augustine P. Alhat
-                    <span class="text-tts-teal font-mono">(10+ Yrs)</span>
-                  </div>
-                  <div class="text-slate-500 mt-0.5">
-                    Equipment GA, Piping Layout & Isometrics
-                  </div>
-                </div>
-                <div
-                  class="p-3 rounded-lg bg-slate-50 border border-slate-200/70 sm:col-span-2"
-                >
-                  <div class="font-bold text-tts-navy">
-                    Mr. Sahil J. Kamble
-                    <span class="text-tts-teal font-mono">(5+ Yrs)</span>
-                  </div>
-                  <div class="text-slate-500 mt-0.5">
-                    Mechanical Draftsman • Equipment Fabrication & GA Drawings
-                  </div>
+                  <h4 class="font-bold text-tts-navy">
+                    CAD & Engineering Documentation
+                  </h4>
+                  <p class="text-slate-500 mt-0.5">
+                    Clear, coordinated drawings for plant and equipment
+                    packages.
+                  </p>
                 </div>
               </div>
             </div>
@@ -3889,7 +5193,7 @@
       </section>
 
       <!-- =====================================================================
-         PAGE 5: GALLERY (DEDICATED IMAGE SLOTS FOR LATER UPLOAD)
+         PAGE 5: PROJECT & ENGINEERING GALLERY
     ====================================================================== -->
       <section id="page-gallery" class="page-section">
         <div class="blueprint-grid text-white py-14">
@@ -3906,53 +5210,24 @@
                   Project & Engineering Gallery
                 </h1>
                 <p class="text-slate-300 mt-2 max-w-2xl text-sm">
-                  Pre-structured gallery frames ready for your actual plant
-                  photographs, fabricated column shots, reactor skids, and 3D
-                  piping layouts.
+                  Explore plant installations, process equipment, construction
+                  progress, and 3D engineering models from the project archive.
                 </p>
               </div>
-              <button
-                onclick="resetGallerySlots()"
-                class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition cursor-pointer self-start md:self-auto"
-              >
-                <i class="fa-solid fa-rotate-left"></i> Restore Demo Photos
-              </button>
             </div>
           </div>
         </div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <!-- Developer / Owner Helper Banner -->
           <div
-            class="bg-tts-tealLight border border-tts-teal/30 rounded-2xl p-5 mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+            class="mb-6 flex flex-col gap-2 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between"
           >
-            <div class="flex items-start gap-3">
-              <i
-                class="fa-solid fa-circle-info text-tts-teal text-lg mt-0.5"
-              ></i>
-              <div class="text-xs sm:text-sm text-tts-navy">
-                <strong>Ready for Your Real Photos:</strong> Each slot below has
-                a clear ID (<code
-                  class="font-mono bg-white px-1.5 py-0.5 rounded border border-tts-teal/20"
-                  >SLOT 01</code
-                >
-                –
-                <code
-                  class="font-mono bg-white px-1.5 py-0.5 rounded border border-tts-teal/20"
-                  >SLOT 12</code
-                >) and recommended dimensions (<code class="font-mono"
-                  >1200×900px</code
-                >). You can click <strong>"Preview Local Image"</strong> on any
-                card to test your own photos live right now, or replace the
-                <code class="font-mono">src</code> URLs in the HTML later.
-              </div>
-            </div>
+            <span>16 project photos and engineering visuals</span>
+            <span>Select any image to view it full size</span>
           </div>
-
-          <!-- 8 Categorized Gallery Slots -->
           <div
             id="gallery-grid"
-            class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"
+            class="grid sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6"
           ></div>
         </div>
       </section>
@@ -4048,19 +5323,19 @@
                           Dr. Satish R. Bhutada (Founder)
                         </div>
                         <a
-                          href="tel:+919820064920"
+                          href="tel:+917208768446"
                           class="text-slate-600 hover:text-tts-teal font-mono"
-                          >+91 98200 64920</a
+                          >+91 72087 68446</a
                         >
                       </div>
                       <div>
                         <div class="font-bold text-tts-navy">
-                          Mr. Pradeep D. Mane (Sr. Chemical Engg)
+                          Project & Technical Inquiries
                         </div>
                         <a
-                          href="tel:+919960891890"
+                          href="tel:+917208768446"
                           class="text-slate-600 hover:text-tts-teal font-mono"
-                          >+91 99608 91890</a
+                          >+91 72087 68446</a
                         >
                       </div>
                     </div>
@@ -4380,8 +5655,7 @@
               >
             </p>
             <p class="font-mono text-slate-300">
-              Dr. Satish R. Bhutada: +91 98200 64920<br />
-              Mr. Pradeep D. Mane: +91 99608 91890
+              Dr. Satish R. Bhutada: +91 72087 68446
             </p>
           </div>
         </div>
@@ -4432,10 +5706,15 @@
     <div
       id="lightbox-modal"
       class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightbox-title"
+      tabindex="-1"
       onclick="closeLightbox(event)"
     >
       <div
         class="bg-white rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl"
+        data-lightbox-dialog
         onclick="event.stopPropagation()"
       >
         <div
@@ -4445,7 +5724,9 @@
             >Gallery Preview</span
           >
           <button
+            id="lightbox-close"
             onclick="closeLightbox()"
+            aria-label="Close image viewer"
             class="text-slate-300 hover:text-white text-lg"
           >
             <i class="fa-solid fa-xmark"></i>
@@ -4458,10 +5739,11 @@
             id="lightbox-img"
             src=""
             alt="Expanded Gallery View"
-            class="max-h-[75vh] w-auto object-contain"
+            class="max-h-[75vh] max-w-full w-auto object-contain"
           />
         </div>
         <div
+          id="lightbox-meta"
           class="p-4 bg-slate-50 flex items-center justify-between text-xs text-slate-600"
         >
           <span id="lightbox-desc"></span>
@@ -4480,17 +5762,23 @@
       // =========================================================================
       let currentPage = "home";
 
-      function navigateTo(pageId) {
+      function navigateTo(pageId, updateHistory = true) {
+        const target = document.getElementById("page-" + pageId);
+        if (!target) {
+          console.error(`Cannot navigate to unknown page "${pageId}".`);
+          return;
+        }
+
+        if (updateHistory && pageId !== currentPage) {
+          window.history.pushState({ pageId }, "", `#${pageId}`);
+        }
         currentPage = pageId;
 
         // Hide all sections & show target section
         document.querySelectorAll(".page-section").forEach((sec) => {
           sec.classList.remove("active");
         });
-        const target = document.getElementById("page-" + pageId);
-        if (target) {
-          target.classList.add("active");
-        }
+        target.classList.add("active");
 
         // Update Desktop & Mobile Nav active styling
         document.querySelectorAll(".nav-btn").forEach((btn) => {
@@ -4531,6 +5819,15 @@
         // Re-trigger scroll reveal observer for newly displayed page elements
         setTimeout(initScrollAnimations, 60);
       }
+
+      window.addEventListener("popstate", (event) => {
+        const requestedPageId =
+          event.state?.pageId || window.location.hash.slice(1);
+        const requestedTarget = document.getElementById(
+          "page-" + requestedPageId,
+        );
+        navigateTo(requestedTarget ? requestedPageId : "home", false);
+      });
 
       function toggleMobileMenu() {
         const mobileMenu = document.getElementById("mobile-menu");
@@ -4893,188 +6190,193 @@
       }
 
       // =========================================================================
-      // 4. GALLERY IMAGE SLOTS (DUMMY PLACEHOLDERS + LIVE LOCAL PREVIEWER)
+      // 4. PROJECT & ENGINEERING GALLERY
       // =========================================================================
-      const defaultGallerySlots = [
+      const projectGalleryItems = [
         {
-          id: "SLOT 01",
-          category: "Mass Transfer",
-          title: "Fractionating & Vacuum Distillation Columns",
-          desc: "High-efficiency structured & random packed distillation columns with falling film reboilers.",
-          spec: "Recommended: 1200×900px (4:3)",
-          img: "https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=1200&q=85",
+          category: "Plant Site",
+          title: "Illuminated Process Plant at Night",
+          desc: "Night view of a multi-level process structure, access platforms, and site equipment.",
+          alt: "Illuminated multi-level industrial process plant at night",
+          img: "projectGallery/TTS%20site%20photos%20%20(1)-images-0.jpg",
         },
         {
-          id: "SLOT 02",
-          category: "Reactor Engineering",
-          title: "High-Pressure Buss-Type Jet Loop Reactor",
-          desc: "30 Bar catalytic hydrogenation reactor skid with external heat exchanger & gas-inducing nozzle.",
-          spec: "Recommended: 1200×900px (4:3)",
-          img: "https://images.unsplash.com/photo-1581094271901-8022df4466f9?auto=format&fit=crop&w=1200&q=85",
+          category: "3D Model",
+          title: "3D Process Plant Model with Equipment & Pipe Racks",
+          desc: "Coordinated three-dimensional model showing process equipment, platforms, structural steel, and interconnecting pipe racks.",
+          alt: "Three-dimensional model of a process plant and pipe racks",
+          img: "projectGallery/TTS%20site%20photos%20%20(1)-images-1.jpg",
         },
         {
-          id: "SLOT 03",
-          category: "3D Modeling & CAD",
-          title: "3D Plant Equipment & Piping Isometric Model",
-          desc: "Complete 3D plant layout, pipe rack routing, flexibility stress analysis, and structural steel.",
-          spec: "Recommended: 1200×900px (4:3)",
-          img: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1200&q=85",
+          category: "3D Model",
+          title: "3D Plant Layout with Vessels & Process Structure",
+          desc: "Engineering model illustrating process vessels, elevated structures, and the overall equipment arrangement.",
+          alt: "Three-dimensional plant layout with vessels and process structures",
+          img: "projectGallery/TTS%20site%20photos%20%20(1)-images-2.jpg",
         },
         {
-          id: "SLOT 04",
-          category: "Greenfield Plant",
-          title: "Integrated Oleochemical & Fat Splitting Plant",
-          desc: "Turnkey basic & detailed engineering for 100–250 TPD fatty acid & USP glycerin distillation.",
-          spec: "Recommended: 1200×900px (4:3)",
-          img: "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=85",
+          category: "Process Columns",
+          title: "Vertical Columns in Multi-Level Process Buildings",
+          desc: "Two site views of vertical process columns, building structure, and associated piping.",
+          alt: "Vertical process columns installed within multi-level industrial buildings",
+          img: "projectGallery/TTS%20site%20photos%20%20(1)-images-3.jpg",
         },
         {
-          id: "SLOT 05",
-          category: "Heat Transfer",
-          title: "ASME / TEMA Shell & Tube Heat Exchangers",
-          desc: "Custom thermal & mechanical fabrication drawings for condensers, reboilers & multi-effect evaporators.",
-          spec: "Recommended: 1200×900px (4:3)",
-          img: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1200&q=85",
+          category: "Plant Construction",
+          title: "Aerial View of Plant-Site Construction",
+          desc: "Elevated site view showing process structures, a tank farm, and ongoing construction activity.",
+          alt: "Aerial view of an industrial process plant and tank farm under construction",
+          img: "projectGallery/TTS%20site%20photos%20%20(1)-images-4.jpg",
         },
         {
-          id: "SLOT 06",
-          category: "Solvent Recovery",
-          title: "PLC-Automated Pharma Solvent Recovery Unit",
-          desc: "Multipurpose azeotropic & extractive columns for pharma-grade IPA, Acetone, Methanol & DMF.",
-          spec: "Recommended: 1200×900px (4:3)",
-          img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=85",
+          category: "Plant Site",
+          title: "Process Structures & Site Equipment",
+          desc: "Two plant views showing process structures, vessels, access platforms, and surrounding facilities.",
+          alt: "Industrial process structures and equipment at a plant site",
+          img: "projectGallery/TTS%20site%20photos%20%20(1)-images-5.jpg",
         },
         {
-          id: "SLOT 07",
-          category: "Gas Scrubbing",
-          title: "Large-Diameter H2S, CO2 & Acid Gas Scrubbers",
-          desc: "3.5m to 6.0m diameter absorption spray columns and packed towers for pollution abatement.",
-          spec: "Recommended: 1200×900px (4:3)",
-          img: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85",
+          category: "Process Equipment",
+          title: "Process Building, Columns & Vertical Piping",
+          desc: "Exterior views of a process building with vertical equipment, pipework, and supporting structures.",
+          alt: "Process building with vertical columns and exterior piping",
+          img: "projectGallery/TTS%20site%20photos%20%20(1)-images-6.jpg",
         },
         {
-          id: "SLOT 08",
-          category: "Commissioning",
-          title: "On-Site Erection & Control Room Commissioning",
-          desc: "Field engineering supervision, hydro-testing, and DCS/PLC control loop commissioning.",
-          spec: "Recommended: 1200×900px (4:3)",
-          img: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=85",
+          category: "Process Equipment",
+          title: "Vertical Process Vessel & Access Structure",
+          desc: "A vertical vessel installed within a steel support frame with platforms, ladders, and connected equipment.",
+          alt: "Vertical industrial process vessel in a steel support structure",
+          img: "projectGallery/TTS%20site%20photos%20%20(1)-images-7.jpg",
         },
         {
-          id: "SLOT 09",
-          category: "Industrial Operations",
-          title: "Process Plant Operations & Field Inspection",
-          desc: "Plant walkdowns, process data review, troubleshooting and operational reliability assessment.",
-          spec: "Recommended: 1200×900px (4:3)",
-          img: "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1200&q=85",
+          category: "Plant Structure",
+          title: "Process Tower & Industrial Steelwork",
+          desc: "Tall process structure with multiple levels of steelwork and equipment at the plant site.",
+          alt: "Tall industrial process tower and surrounding steelwork",
+          img: "projectGallery/TTS%20site%20photos%20%20(1)-images-8.jpg",
         },
         {
-          id: "SLOT 10",
-          category: "Engineering Team",
-          title: "Technical Project & Multidisciplinary Review",
-          desc: "Process and discipline design reviews, HAZOP action closure and construction readiness.",
-          spec: "Recommended: 1200×900px (4:3)",
-          img: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85",
+          category: "Plant Overview",
+          title: "Plant Equipment & Facility Views",
+          desc: "A photo collection showing process vessels, interior equipment, cooling equipment, and facility exteriors.",
+          alt: "Collection of industrial plant equipment and facility views",
+          img: "projectGallery/TTS%20site%20photos%20%20(1)-images-9.jpg",
         },
         {
-          id: "SLOT 11",
-          category: "Instrumentation",
-          title: "Control Room, PLC & DCS Systems",
-          desc: "Instrumentation interface, control philosophy, loop testing and plant automation integration.",
-          spec: "Recommended: 1200×900px (4:3)",
-          img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85",
+          category: "Process Tower",
+          title: "Elevated Process Unit & Equipment Structure",
+          desc: "Multi-level process equipment arranged within an elevated structural frame.",
+          alt: "Elevated multi-level industrial process equipment structure",
+          img: "projectGallery/TTS%20site%20photos%20%20(1)-images-10.jpg",
         },
         {
-          id: "SLOT 12",
-          category: "Plant Expansion",
-          title: "Greenfield & Brownfield Capacity Revamp",
-          desc: "Construction support, debottlenecking studies and expansion of existing process installations.",
-          spec: "Recommended: 1200×900px (4:3)",
-          img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85",
+          category: "Process Columns",
+          title: "Process Columns & Supporting Steelwork",
+          desc: "Paired exterior views of vertical process equipment installed among access platforms and structural steel.",
+          alt: "Vertical process columns and supporting steel structures",
+          img: "projectGallery/TTS%20site%20photos%20%20(1)-images-11.jpg",
+        },
+        {
+          category: "3D Model",
+          title: "3D Process Unit & Piping Layout",
+          desc: "Three-dimensional engineering view of an elevated process unit, connected piping, and equipment layout.",
+          alt: "Three-dimensional process unit and piping layout",
+          img: "projectGallery/TTS%20site%20photos%20%20(1)-images-12.jpg",
+        },
+        {
+          category: "Plant Construction",
+          title: "Plant Structure & Equipment Installation",
+          desc: "Construction-stage view of process structures, steelwork, and equipment installation.",
+          alt: "Industrial process plant structure during equipment installation",
+          img: "projectGallery/TTS%20site%20photos%20%20(1)-images-13.jpg",
+        },
+        {
+          category: "Tank Farm",
+          title: "Process Tower & Storage Tank Area",
+          desc: "Exterior plant view showing a multi-level process tower and an adjacent group of storage tanks.",
+          alt: "Process tower and storage tanks at an industrial site",
+          img: "projectGallery/TTS%20site%20photos%20%20(1)-images-14.jpg",
+        },
+        {
+          category: "Plant Site",
+          title: "Night View of Illuminated Plant Structures",
+          desc: "Illuminated structural steel, elevated platforms, and process equipment during nighttime operation.",
+          alt: "Illuminated process plant structure at night",
+          img: "projectGallery/TTS%20site%20photos%20%20(1)-images-15.jpg",
         },
       ];
-
-      let galleryState = JSON.parse(JSON.stringify(defaultGallerySlots));
 
       function renderGallery() {
         const grid = document.getElementById("gallery-grid");
         if (!grid) return;
 
-        grid.innerHTML = galleryState
+        grid.innerHTML = projectGalleryItems
           .map(
-            (slot, idx) => `
-        <div class="reveal-scale bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:-translate-y-1 hover:border-tts-teal/40 hover:shadow-lg transition duration-300 flex flex-col justify-between">
-          <div>
-            <div class="relative aspect-[4/3] bg-slate-900 overflow-hidden group cursor-pointer" onclick="openLightbox(${idx})">
-              <img src="${slot.img}" alt="${slot.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-              <div class="absolute top-3 left-3 flex items-center gap-1.5">
-                <span class="bg-tts-navy/90 text-tts-teal font-mono text-[10px] font-bold px-2.5 py-1 rounded">${slot.id}</span>
-                <span class="bg-tts-teal text-white text-[10px] font-bold px-2 py-1 rounded">${slot.category}</span>
-              </div>
-              <div class="absolute inset-0 bg-tts-navy/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
-                <span class="bg-white text-tts-navy text-xs font-bold px-3.5 py-2 rounded-lg shadow">
-                  <i class="fa-solid fa-expand mr-1.5 text-tts-teal"></i>Inspect Frame
-                </span>
-              </div>
-            </div>
-
-            <div class="p-4">
-              <h3 class="text-sm font-extrabold text-tts-navy">${slot.title}</h3>
-              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${slot.desc}</p>
-              <p class="text-[11px] font-mono text-slate-400 mt-2">${slot.spec}</p>
-            </div>
+            (item, index) => `
+        <article class="reveal-scale group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-tts-teal/40 hover:shadow-lg">
+          <button type="button" class="relative block aspect-[4/3] w-full overflow-hidden bg-slate-900 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tts-teal" aria-label="View image: ${item.title}" onclick="openLightbox(${index}, this)">
+            <img src="${item.img}" alt="" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" decoding="async" />
+            <span class="absolute left-3 top-3 rounded bg-tts-navy/90 px-2.5 py-1 font-mono text-[10px] font-bold text-tts-teal">${item.category}</span>
+            <span class="absolute inset-0 flex items-center justify-center bg-tts-navy/40 opacity-0 transition group-hover:opacity-100">
+              <span class="rounded-lg bg-white px-3.5 py-2 text-xs font-bold text-tts-navy shadow">
+                <i class="fa-solid fa-expand mr-1.5 text-tts-teal"></i>View full image
+              </span>
+            </span>
+          </button>
+          <div class="p-5">
+            <div class="mb-2 font-mono text-[10px] font-semibold tracking-wider text-tts-teal">PROJECT VISUAL ${String(index + 1).padStart(2, "0")}</div>
+            <h2 class="text-sm font-extrabold text-tts-navy">${item.title}</h2>
+            <p class="mt-2 text-xs leading-relaxed text-slate-600">${item.desc}</p>
           </div>
-
-          <div class="px-4 pb-4 pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
-            <label class="flex-1 inline-flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-tts-tealLight text-tts-navy hover:text-tts-tealDark text-xs font-bold py-2 px-3 rounded-lg cursor-pointer transition">
-              <i class="fa-solid fa-upload text-tts-teal"></i>
-              <span>Preview Local Image</span>
-              <input type="file" accept="image/*" class="hidden" onchange="previewSlotImage(event, ${idx})" />
-            </label>
-          </div>
-        </div>
+        </article>
       `,
           )
           .join("");
+        setTimeout(initScrollAnimations, 30);
       }
 
-      function previewSlotImage(event, index) {
-        const file = event.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = function (e) {
-          galleryState[index].img = e.target.result;
-          renderGallery();
-          showToast(
-            "Gallery Slot Updated",
-            `Loaded "${file.name}" into ${galleryState[index].id} for live preview.`,
-          );
-        };
-        reader.readAsDataURL(file);
+      let lightboxReturnFocus = null;
+
+      function openImageLightbox(src, title, altText, triggerElement = null) {
+        const modal = document.getElementById("lightbox-modal");
+        const image = document.getElementById("lightbox-img");
+        document.getElementById("lightbox-title").textContent = title;
+        image.src = src;
+        image.alt = altText || title;
+        document.getElementById("lightbox-desc").textContent = "";
+        document.getElementById("lightbox-spec").textContent = "";
+        document.getElementById("lightbox-meta").classList.add("hidden");
+        lightboxReturnFocus = triggerElement;
+        modal.classList.remove("hidden");
+        modal.classList.remove("lightbox-open");
+        void modal.offsetWidth;
+        modal.classList.add("lightbox-open");
+        document.getElementById("lightbox-close").focus();
       }
 
-      function resetGallerySlots() {
-        galleryState = JSON.parse(JSON.stringify(defaultGallerySlots));
-        renderGallery();
-        showToast(
-          "Demo Gallery Restored",
-          "All 12 gallery image slots have been reset to the industrial demo imagery.",
+      function openLightbox(index, triggerElement = null) {
+        const item = projectGalleryItems[index];
+        openImageLightbox(
+          item.img,
+          item.title,
+          item.alt,
+          triggerElement,
         );
-      }
-
-      function openLightbox(index) {
-        const slot = galleryState[index];
-        document.getElementById("lightbox-title").textContent =
-          `${slot.id} — ${slot.title}`;
-        document.getElementById("lightbox-img").src = slot.img;
-        document.getElementById("lightbox-desc").textContent = slot.desc;
-        document.getElementById("lightbox-spec").textContent = slot.spec;
-        document.getElementById("lightbox-modal").classList.remove("hidden");
+        document.getElementById("lightbox-desc").textContent = item.desc;
+        document.getElementById("lightbox-spec").textContent = item.category;
+        document.getElementById("lightbox-meta").classList.remove("hidden");
       }
 
       function closeLightbox(event) {
         if (!event || event.target.id === "lightbox-modal") {
-          document.getElementById("lightbox-modal").classList.add("hidden");
+          const modal = document.getElementById("lightbox-modal");
+          modal.classList.add("hidden");
+          modal.classList.remove("lightbox-open");
+          if (lightboxReturnFocus && lightboxReturnFocus.isConnected) {
+            lightboxReturnFocus.focus();
+          }
+          lightboxReturnFocus = null;
         }
       }
 
@@ -5115,7 +6417,7 @@
               <div class="subtitle">Consultants for Chemical Process Industry • Established 1992</div>
               <div class="meta">
                 Office #4, Satguru Elegance, Behind Rutu Park, Majiwada, Thane (W) 400601, Maharashtra, India<br>
-                Email: project@tejastechnical.com | Tel: +91 98200 64920 / +91 99608 91890
+                Email: project@tejastechnical.com | Tel: +91 72087 68446
               </div>
             </div>
             <h2>Corporate Overview & Credentials</h2>
@@ -5200,10 +6502,9 @@
             </p>
             <h3>Leadership & Contact</h3>
             <ul>
-              <li><strong>Dr. Satish R. Bhutada</strong> — Founder (B.Tech LIT Nagpur, M.Chem.Engg & Ph.D. U.D.C.T. Mumbai) | +91 98200 64920</li>
-              <li><strong>Mr. Pradeep D. Mane</strong> — Senior Chemical Engineer (20+ Yrs Exp) | +91 99608 91890</li>
-              <li><strong>Mr. Anil Panchal</strong> — Lead Mechanical Engineer, M.Tech (18+ Yrs Exp)</li>
-              <li><strong>Dr. Premnath V. Murge</strong> — Catalyst, Reactor & Hydrogen Specialist, Ph.D. BITS Pilani (15+ Yrs Exp)</li>
+              <li><strong>Dr. Satish R. Bhutada</strong> — Founder (B.Tech LIT Nagpur, M.Chem.Engg & Ph.D. U.D.C.T. Mumbai) | +91 72087 68446</li>
+              <li><strong>Mechanical Design & EPCM</strong> — Equipment design, fabrication coordination, and project delivery.</li>
+              <li><strong>Reactor & Process Systems</strong> — Integrated reaction engineering and process development.</li>
             </ul>
           </div>
         </body>
@@ -5237,7 +6538,7 @@
         event.target.reset();
         showToast(
           "Project Inquiry Received",
-          "Thank you! Your technical inquiry has been logged for Dr. Satish R. Bhutada & Mr. Pradeep D. Mane (project@tejastechnical.com).",
+          "Thank you! Your technical inquiry has been logged for our engineering team (project@tejastechnical.com).",
         );
       }
 
@@ -5313,13 +6614,112 @@
         counterElements.forEach((el) => revealObserver.observe(el));
       }
 
+      function initAccessibleTabGroup(
+        tabSelector,
+        panelSelector,
+        navigationSelector = null,
+      ) {
+        const tabs = Array.from(document.querySelectorAll(tabSelector));
+        if (!tabs.length) return;
+
+        const panels = Array.from(document.querySelectorAll(panelSelector));
+        const navigation = navigationSelector
+          ? document.querySelector(navigationSelector)
+          : null;
+        const navigationStatus = navigation
+          ? navigation.querySelector("[data-tab-nav-status]")
+          : null;
+        const activateTab = (selectedTab) => {
+          tabs.forEach((tab) => {
+            const isSelected = tab === selectedTab;
+            tab.setAttribute("aria-selected", String(isSelected));
+            tab.tabIndex = isSelected ? 0 : -1;
+          });
+          panels.forEach((panel) => {
+            const isSelected =
+              panel.id === selectedTab.getAttribute("aria-controls");
+            if (panel.classList.contains("industry-profile-panel")) {
+              panel.classList.toggle("flex", isSelected);
+            }
+            panel.classList.toggle("hidden", !isSelected);
+            if (isSelected) {
+              panel.classList.remove("interactive-panel-enter");
+              void panel.offsetWidth;
+              panel.classList.add("interactive-panel-enter");
+            }
+          });
+          if (navigationStatus) {
+            const selectedIndex = tabs.indexOf(selectedTab);
+            navigationStatus.textContent = `${String(selectedIndex + 1).padStart(2, "0")} / ${String(tabs.length).padStart(2, "0")}`;
+          }
+        };
+
+        tabs.forEach((tab, index) => {
+          tab.addEventListener("click", () => activateTab(tab));
+          tab.addEventListener("keydown", (event) => {
+            let nextIndex;
+            if (event.key === "ArrowRight") {
+              nextIndex = (index + 1) % tabs.length;
+            } else if (event.key === "ArrowLeft") {
+              nextIndex = (index - 1 + tabs.length) % tabs.length;
+            } else if (event.key === "Home") {
+              nextIndex = 0;
+            } else if (event.key === "End") {
+              nextIndex = tabs.length - 1;
+            } else {
+              return;
+            }
+
+            event.preventDefault();
+            const nextTab = tabs[nextIndex];
+            activateTab(nextTab);
+            nextTab.focus();
+          });
+        });
+
+        if (navigation) {
+          navigation
+            .querySelectorAll("[data-tab-nav-step]")
+            .forEach((button) => {
+              button.addEventListener("click", () => {
+                const currentIndex = tabs.findIndex(
+                  (tab) => tab.getAttribute("aria-selected") === "true",
+                );
+                const step = Number(button.dataset.tabNavStep);
+                const nextIndex =
+                  (currentIndex + step + tabs.length) % tabs.length;
+                activateTab(tabs[nextIndex]);
+              });
+            });
+        }
+      }
+
       // Initialize App on Load
       window.addEventListener("DOMContentLoaded", () => {
         document.documentElement.classList.add("js-reveal-ready");
 
-        navigateTo("home");
+        const requestedPageId = window.location.hash.slice(1);
+        const requestedTarget = document.getElementById(
+          "page-" + requestedPageId,
+        );
+        const initialPage = requestedTarget ? requestedPageId : "home";
+        window.history.replaceState(
+          { pageId: initialPage },
+          "",
+          `#${initialPage}`,
+        );
+        navigateTo(initialPage, false);
         renderProjects();
         renderGallery();
+        initAccessibleTabGroup(
+          "[data-execution-tab]",
+          '[role="tabpanel"][id^="execution-panel-"]',
+        );
+        initAccessibleTabGroup(
+          "[data-industry-tab]",
+          '[role="tabpanel"][id^="industry-panel-"]',
+          "[data-industry-navigation]",
+        );
 
         requestAnimationFrame(() => {
           requestAnimationFrame(() => {
