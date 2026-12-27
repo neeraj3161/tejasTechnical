@@ -139,6 +139,77 @@
         min-height: 136px;
       }
 
+      .client-logo-carousel {
+        position: relative;
+      }
+
+      .client-logo-viewport {
+        overflow: hidden;
+        width: 100%;
+        mask-image: linear-gradient(
+          to right,
+          transparent 0,
+          #000 4%,
+          #000 96%,
+          transparent 100%
+        );
+        -webkit-mask-image: linear-gradient(
+          to right,
+          transparent 0,
+          #000 4%,
+          #000 96%,
+          transparent 100%
+        );
+      }
+
+      .client-logo-track {
+        display: flex;
+        width: max-content;
+        gap: 1rem;
+        will-change: transform;
+        animation: clientLogoLtr 70s linear infinite;
+      }
+
+      .client-logo-track.reverse {
+        animation-name: clientLogoRtl;
+        animation-duration: 82s;
+      }
+
+      .client-logo-carousel:hover .client-logo-track,
+      .client-logo-viewport:focus-within .client-logo-track {
+        animation-play-state: paused;
+      }
+
+      .client-logo-track .client-logo-item {
+        width: 190px;
+        min-width: 190px;
+      }
+
+      @keyframes clientLogoLtr {
+        from {
+          transform: translateX(-50%);
+        }
+        to {
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes clientLogoRtl {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .client-logo-track {
+          animation: none !important;
+          transform: none !important;
+        }
+      }
+
       .client-logo-item {
         transition:
           transform 220ms ease,
@@ -256,6 +327,17 @@
           max-height: none;
           min-height: 0;
           flex: 1;
+        }
+      }
+
+      #client-map-selection {
+        display: none;
+      }
+
+      @media (max-width: 767px) {
+        #client-map-selection {
+          display: flex;
+          flex-direction: column;
         }
       }
 
@@ -504,7 +586,7 @@
         height: 100%;
         object-fit: cover;
         object-position: center;
-        opacity: 0.3;
+        opacity: 0.6;
         filter: saturate(0.9) contrast(1.05);
         pointer-events: none;
         animation: heroVideoDrift 18s ease-in-out infinite alternate;
@@ -1190,7 +1272,7 @@
                   <div
                     class="mt-6 pt-4 border-t border-slate-700/80 flex items-center justify-between text-xs text-slate-400 font-mono"
                   >
-                    <span>ASME • TEMA • API • ASPEN HYSYS</span>
+                    <span>ASME • TEMA • API • Simulation software</span>
                     <span class="text-tts-teal">ISO-Grade Precision</span>
                   </div>
                 </div>
@@ -1232,9 +1314,33 @@
               </h2>
             </div>
             <div
-              class="client-logo-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4"
+              class="client-logo-carousel"
               id="client-logo-grid"
+              aria-label="Client logos"
             >
+              <div class="client-logo-viewport mb-4">
+                <div class="client-logo-track" id="client-logo-track-a"></div>
+              </div>
+              <div class="client-logo-viewport">
+                <div
+                  class="client-logo-track reverse"
+                  id="client-logo-track-b"
+                ></div>
+              </div>
+              <div class="mt-7 flex justify-center">
+                <button
+                  type="button"
+                  onclick="navigateTo('projects')"
+                  class="group inline-flex items-center gap-3 rounded-full bg-tts-navy px-7 py-3.5 text-sm font-bold text-white shadow-[0_12px_30px_rgba(11,25,44,0.18)] transition duration-300 hover:-translate-y-1 hover:bg-tts-teal hover:shadow-[0_16px_35px_rgba(30,161,178,0.28)]"
+                >
+                  Explore Clients & Projects
+                  <span
+                    class="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 transition-transform duration-300 group-hover:translate-x-1"
+                  >
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                  </span>
+                </button>
+              </div>
               <div
                 class="client-logo-item reveal-scale flex min-h-[112px] flex-col items-center justify-center gap-3 rounded-2xl border border-slate-200/80 bg-white px-5 py-5 text-center shadow-sm transition hover:-translate-y-1 hover:border-tts-teal/50 hover:shadow-lg"
               >
@@ -4043,7 +4149,7 @@
                     >project@tejastechnical.com
                   </div>
                   <div>
-                    <i class="fa-solid fa-phone text-tts-teal mr-2"></i>+91 +91
+                    <i class="fa-solid fa-phone text-tts-teal mr-2"></i>+91
                     72087 68446
                   </div>
                 </div>
@@ -4055,7 +4161,7 @@
                     Request Project Consultation
                   </button>
                   <a
-                    href="https://www.google.com/maps/search/?api=1&query=Satguru+Elegance+Majiwada+Thane+West+400601"
+                    href="https://maps.app.goo.gl/3WP3Kn4yTEaGkyWp8"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-tts-navy text-xs font-semibold px-4 py-2.5 rounded-lg transition"
@@ -4070,7 +4176,7 @@
               >
                 <iframe
                   title="Tejas Technical Services Location Map - Majiwada, Thane"
-                  src="https://maps.google.com/maps?q=Satguru%20Elegance%2C%20Majiwada%2C%20Thane%20West%20400601&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                  src="https://maps.google.com/maps?q=Tejas%20Technical%20Services%2C%20Thane&t=&z=16&ie=UTF8&iwloc=&output=embed"
                   class="w-full h-full border-0"
                   loading="lazy"
                   referrerpolicy="no-referrer-when-downgrade"
@@ -4214,12 +4320,6 @@
                       ><strong>Publications:</strong> Authored 5 peer-reviewed
                       research papers in international chemical engineering
                       journals.</span
-                    >
-                  </li>
-                  <li class="flex items-start gap-2">
-                    <i class="fa-solid fa-phone text-tts-teal mt-1"></i>
-                    <span
-                      ><strong>Direct Contact:</strong> +91 72087 68446</span
                     >
                   </li>
                 </ul>
@@ -4614,9 +4714,12 @@
               Design Capabilities & Turnkey Execution
             </h1>
             <p class="text-slate-300 mt-3 max-w-3xl text-sm sm:text-base">
-              From conceptual process simulations in ASPEN HYSYS & Chemcad to
-              ASME/TEMA mechanical fabrication drawings, 3D piping stress
-              analysis, electrical SLDs, and PLC/DCS instrumentation.
+              From conceptual process simulations using advanced software to
+              ASME/TEMA-compliant mechanical design and fabrication drawings, 3D
+              piping modelling, piping stress analysis, electrical single-line
+              diagrams (SLDs), PLC/DCS-based instrumentation and control
+              systems, and comprehensive pre-commissioning and commissioning
+              services.
             </p>
           </div>
         </div>
@@ -4705,9 +4808,8 @@
                     <i class="fa-solid fa-circle-check text-tts-teal mt-1"></i>
                     <span
                       ><strong>Simulation & Rating Suites:</strong> Proficient
-                      in <strong>ASPEN HYSYS</strong>, <strong>Chemcad</strong>,
-                      and Norton / Koch / Sulzer / Raschig hydraulic rating
-                      programs.</span
+                      in <strong>Simulation software</strong> and Norton / Koch
+                      / Sulzer / Raschig hydraulic rating programs.</span
                     >
                   </li>
                 </ul>
@@ -4871,7 +4973,7 @@
                     aria-hidden="true"
                   ></span>
                   <p class="mt-3 text-xs leading-relaxed text-slate-300">
-                    ASPEN HYSYS & Chemcad for rigorous thermodynamic modeling,
+                    Simulation software for rigorous thermodynamic modeling,
                     heat & mass balances, and multi-column distillation
                     sequences.
                   </p>
@@ -5064,8 +5166,8 @@
                   Process Simulation & Feasibility
                 </h3>
                 <p class="mt-2 text-xs leading-relaxed text-slate-600">
-                  Lab/pilot data evaluation, ASPEN HYSYS / Chemcad simulation,
-                  heat & mass balance, and existing plant adequacy audits.
+                  Lab/pilot data evaluation, Simulation software, heat & mass
+                  balance, and existing plant adequacy audits.
                 </p>
               </article>
               <article
@@ -5895,16 +5997,6 @@
                     <div class="space-y-2 text-xs">
                       <div>
                         <div class="font-bold text-tts-navy">
-                          Dr. Satish R. Bhutada (Founder)
-                        </div>
-                        <a
-                          href="tel:+917208768446"
-                          class="text-slate-600 hover:text-tts-teal font-mono"
-                          >+91 72087 68446</a
-                        >
-                      </div>
-                      <div>
-                        <div class="font-bold text-tts-navy">
                           Project & Technical Inquiries
                         </div>
                         <a
@@ -5944,7 +6036,7 @@
                     Majiwada, Thane (W) Office Map
                   </span>
                   <a
-                    href="https://www.google.com/maps/search/?api=1&query=Satguru+Elegance+Majiwada+Thane+West+400601"
+                    href="https://maps.app.goo.gl/3WP3Kn4yTEaGkyWp8"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="text-[11px] font-semibold text-tts-teal hover:underline"
@@ -5955,7 +6047,7 @@
                 <div class="h-60 w-full">
                   <iframe
                     title="Tejas Technical Services Thane Office Map"
-                    src="https://maps.google.com/maps?q=Satguru%20Elegance%2C%20Majiwada%2C%20Thane%20West%20400601&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                    src="https://maps.google.com/maps?q=Tejas%20Technical%20Services%2C%20Thane&t=&z=16&ie=UTF8&iwloc=&output=embed"
                     class="w-full h-full border-0"
                     loading="lazy"
                     referrerpolicy="no-referrer-when-downgrade"
@@ -6257,9 +6349,7 @@
                 >project@tejastechnical.com</a
               >
             </p>
-            <p class="font-mono text-slate-300">
-              Dr. Satish R. Bhutada: +91 72087 68446
-            </p>
+            <p class="font-mono text-slate-300">+91 72087 68446</p>
           </div>
         </div>
 
@@ -6761,6 +6851,554 @@
           details:
             "100 TPD NMP liquid-liquid extraction & heavy crude distillation (Mehta Petro) and 300 TPD Hexane solid-liquid extraction & miscella refining BEP for Ecooils (Surabaya, Dumai & Johor).",
         },
+        {
+          client: "Shivshakti Oxalates Pvt. Ltd.",
+          location: "Kurkumbh MIDC, Daund, Maharashtra",
+          category: "distillation",
+          tag: "Solvent Recovery",
+          title: "Multipurpose Pharma-Grade Solvent Recovery Plant",
+          details:
+            "Complete process and detailed engineering for a multipurpose distillation facility regenerating pharma-grade solvents from industrial waste streams.",
+        },
+        {
+          client: "Vardaan Petrochemicals",
+          location: "Panoli, Gujarat",
+          category: "distillation",
+          tag: "Solvent Recovery",
+          title: "Pharma-Grade Solvent Regeneration Plant",
+          details:
+            "Greenfield solvent recovery and waste-stream regeneration plant developed with process design, distillation engineering, and project execution scope.",
+        },
+        {
+          client: "Swastik Petrochemicals Pvt. Ltd.",
+          location: "Butibori MIDC, Nagpur",
+          category: "distillation",
+          tag: "Solvent Recovery",
+          title: "Multipurpose Solvent Recovery Facility",
+          details:
+            "Engineering of a multipurpose distillation plant for regeneration of industrial solvents to pharmaceutical and industrial-use specifications.",
+        },
+        {
+          client: "Vyankatesh Udyog",
+          location: "Butibori MIDC, Nagpur",
+          category: "distillation",
+          tag: "Solvent Recovery",
+          title: "Industrial Solvent Recovery & Purification Plant",
+          details:
+            "Process and detailed engineering for solvent recovery, purification, heat integration, and utility systems.",
+        },
+        {
+          client: "Rushi Chemicals",
+          location: "Nardana MIDC, Dhule",
+          category: "distillation",
+          tag: "Solvent Recovery",
+          title: "Solvent Recovery Distillation Plant",
+          details:
+            "Complete engineering scope for regeneration and purification of industrial solvent streams.",
+        },
+        {
+          client: "Vardhaman Industries",
+          location: "Rayagada, Odisha",
+          category: "distillation",
+          tag: "Solvent Recovery",
+          title: "Multipurpose Solvent Recovery Plant",
+          details:
+            "Greenfield process and detailed engineering for recovery and purification of solvent streams.",
+        },
+        {
+          client: "Radiant Recyclers",
+          location: "SEZ Kandla, Gujarat",
+          category: "distillation",
+          tag: "Solvent Conversion",
+          title: "Cellosolve Recovery & Brake Fluid Production",
+          details:
+            "Solvent recovery and conversion facility converting Cellosolve streams to brake-fluid products.",
+        },
+        {
+          client: "Sri Gajanan Industries",
+          location: "Rabale MIDC, Navi Mumbai",
+          category: "distillation",
+          tag: "Solvent Recovery",
+          title: "Pharma-Grade Solvent Recovery Plant",
+          details:
+            "Engineering of a solvent regeneration plant for recovery and purification of pharmaceutical-grade solvents.",
+        },
+        {
+          client: "Garg Distilleries",
+          location: "Shirpur, Dhule",
+          category: "distillation",
+          tag: "Distillation",
+          title: "Solvent Distillation & Recovery Plant",
+          details:
+            "Process and detailed engineering for distillation, recovery, utility integration, and product purification.",
+        },
+        {
+          client: "Padmavati Oil Mills",
+          location: "Shirpur, Dhule",
+          category: "oleochemicals",
+          tag: "Edible Oil Revamp",
+          title: "60 TPD to 145 TPD Edible Oil Refinery Upgrade",
+          details:
+            "Debottlenecking and revamp of an existing Alfa Laval refinery covering bleaching, de-odorization, clay adsorption, and soap removal systems.",
+        },
+        {
+          client: "Mac Industry",
+          location: "Sarigam, Gujarat",
+          category: "oleochemicals",
+          tag: "Castor Oil Derivatives",
+          title: "Undecylenic Acid & Heptaldehyde Plant",
+          details:
+            "Basic and detailed engineering for castor oil cracking, continuous Undecylenic acid synthesis, and catalytic Lauryl aldehyde production.",
+        },
+        {
+          client: "Gitanjali Chemicals Pvt. Ltd.",
+          location: "Jalgaon, Maharashtra",
+          category: "reactors",
+          tag: "Loop Reactor Technology",
+          title: "Chlorinated Phenols Plant Expansion",
+          details:
+            "Reaction and distillation engineering for chlorinated phenols, increasing capacity from 30 TPM to 300 TPM using loop reactor technology.",
+        },
+        {
+          client: "Muez-Hest India Pvt. Ltd.",
+          location: "Mumbai, Maharashtra",
+          category: "oleochemicals",
+          tag: "Oleochemical Engineering",
+          title: "Fat Splitter, Glycerin & Fatty Acid Plant",
+          details:
+            "Engineering for a 25 TPD high-pressure fat splitter, glycerin recovery and distillation, fatty acid distillation, and hydrogenation systems.",
+        },
+        {
+          client: "Rathi Vessels & Systems / Sudarshan Chemicals",
+          location: "Pune & Roha, Maharashtra",
+          category: "distillation",
+          tag: "Solvent Recovery",
+          title: "IPA, DMF & Methanol Recovery System",
+          details:
+            "PLC-controlled solvent recovery distillation system for IPA, DMF, and methanol with detailed engineering and utility integration.",
+        },
+        {
+          client: "Sterling Auxiliaries",
+          location: "Dahej, Gujarat",
+          category: "distillation",
+          tag: "Specialty Separations",
+          title: "Phenoxy Ethanol, MDEA & Glycol Separation Systems",
+          details:
+            "Three-column phenoxy ethanol recovery, pure MDEA separation, and distillation systems for butyl Cellosolve, Carbitol, and triglycol.",
+        },
+        {
+          client: "Altra Pharma-Chem Pvt. Ltd.",
+          location: "Dombivli, Maharashtra",
+          category: "distillation",
+          tag: "Solvent Recovery",
+          title: "Mixed Solvent Recovery & Waste-Solvent Distillation",
+          details:
+            "Solvent recovery engineering for IPA-water, acetone-water, THF-toluene, and commonly available industrial waste solvent mixtures.",
+        },
+        {
+          client: "Aquapharm Chemicals Pvt. Ltd.",
+          location: "Pune, Maharashtra",
+          category: "distillation",
+          tag: "Basic Engineering",
+          title: "10 kL Continuous Xylene Recovery Plant",
+          details:
+            "Basic engineering package for continuous distillation and recovery of xylene.",
+        },
+        {
+          client: "U.K. Aromatics Pvt. Ltd.",
+          location: "Tarapur, Maharashtra",
+          category: "distillation",
+          tag: "Batch Distillation",
+          title: "Batch Distillation Systems & Utility Modifications",
+          details:
+            "Complete basic and detailed engineering for batch distillation systems, including utility modifications, structural design, piping, and equipment layouts.",
+        },
+        {
+          client: "Abhay Cotex & Geeta Refineries",
+          location: "Jalna & Dhule, Maharashtra",
+          category: "oleochemicals",
+          tag: "Lecithin Plant",
+          title: "Phosphatidylcholine & Hydrated Lecithin Plants",
+          details:
+            "Process and detailed engineering for lecithin-based phosphatidylcholine and hydrated lecithin production facilities.",
+        },
+        {
+          client: "Melog Specialties Pvt. Ltd.",
+          location: "Ambernath, Maharashtra",
+          category: "distillation",
+          tag: "Specialty Chemicals",
+          title: "Specialty Chemicals, Tert-Butyl Phenol & Methanol Plants",
+          details:
+            "Engineering for specialty chemical plants, tertiary butyl phenol column revamp, and methanol distillation systems.",
+        },
+        {
+          client: "Ahepra Healthcare Ltd.",
+          location: "Ankleshwar, Gujarat",
+          category: "distillation",
+          tag: "Distillation",
+          title: "Heavy Hydrocarbon, IPA-Water & Methanol-Water Distillation",
+          details:
+            "Continuous heavy hydrocarbon distillation and 25 KLPD IPA-water and methanol-water distillation plants.",
+        },
+        {
+          client: "Sajjan India Ltd.",
+          location: "Ankleshwar, Gujarat",
+          category: "distillation",
+          tag: "Batch Distillation",
+          title: "Batch Distillation Column Engineering",
+          details:
+            "Batch distillation column design and complete detailed engineering services.",
+        },
+        {
+          client: "Gujarat Organics Ltd.",
+          location: "Jhagadia, Gujarat",
+          category: "distillation",
+          tag: "Multipurpose Distillation",
+          title: "Multipurpose Distillation Column Systems",
+          details:
+            "Multipurpose distillation column design and complete detailed engineering services.",
+        },
+        {
+          client: "Naran Lala Ltd.",
+          location: "Navsari, Gujarat",
+          category: "distillation",
+          tag: "Perfume & Solvents",
+          title: "Perfume-Grade Ethanol & Acetic Acid Separation",
+          details:
+            "Ethanol distillation, acetic acid liquid-liquid extraction, ethyl acetate recovery, and triacetin engineering.",
+        },
+        {
+          client: "Oriental Aromatics Ltd.",
+          location: "Nandesari, Gujarat",
+          category: "distillation",
+          tag: "Wastewater & Stripping",
+          title: "Aluminium Chloride Waste Solution Stripping",
+          details:
+            "Stripper column design for removal of organics from aluminium chloride waste solutions.",
+        },
+        {
+          client: "Satyam Petrochemicals",
+          location: "Karad, Maharashtra",
+          category: "distillation",
+          tag: "Distillation",
+          title: "Diacetone Alcohol Distillation Columns",
+          details:
+            "Process design and engineering services for diacetone alcohol distillation.",
+        },
+        {
+          client: "Mangalam Drugs & Organics Ltd.",
+          location: "Vapi, Gujarat",
+          category: "distillation",
+          tag: "Solvent Distillation",
+          title: "Methanol, Ethanol & N-Butanol Distillation",
+          details:
+            "Engineering services for methanol, ethanol, and n-butanol distillation systems.",
+        },
+        {
+          client: "Konark Polymer Pvt. Ltd.",
+          location: "Gujarat",
+          category: "distillation",
+          tag: "Chlorinated Paraffin Wax",
+          title: "3,000 TPM Chlorinated Paraffin Wax Plant",
+          details:
+            "Process design and engineering services for a 3,000 TPM chlorinated paraffin wax plant.",
+        },
+        {
+          client: "Savas Engineering Co. Pvt. Ltd.",
+          location: "Gujarat",
+          category: "distillation",
+          tag: "Solvent Stripping",
+          title: "Solvent Stripping Column",
+          details:
+            "Process design and engineering services for solvent stripping operations.",
+        },
+        {
+          client: "S.H. Engitech Pvt. Ltd.",
+          location: "Vapi, Gujarat",
+          category: "reactors",
+          tag: "Scrubbing Systems",
+          title: "Process Scrubbing Systems",
+          details:
+            "Engineering of scrubbing systems for Roha Dyechem and Mangalam Drugs & Organics operations.",
+        },
+        {
+          client: "Laxmi Organic Industries Ltd.",
+          location: "Mahad, Maharashtra",
+          category: "distillation",
+          tag: "Diketene Validation",
+          title: "Diketene Plant Validation Study",
+          details:
+            "Validation study and engineering review for the diketene production plant.",
+        },
+        {
+          client: "Glamptech Agro Process Pvt. Ltd.",
+          location: "Mumbai, Maharashtra",
+          category: "oleochemicals",
+          tag: "Lecithin Processing",
+          title: "Powder Lecithin Plant",
+          details:
+            "Process design and engineering services for powder lecithin manufacturing.",
+        },
+        {
+          client: "Chemieorganics Chemicals Pvt. Ltd.",
+          location: "Panoli, Gujarat",
+          category: "reactors",
+          tag: "Aromatic Amines",
+          title: "2,5-Dichloroaniline Plant",
+          details:
+            "High-pressure jet loop reactors, methanol distillation, and 2,5-dichloroaniline recovery system engineering.",
+        },
+        {
+          client: "Aloka Oil Industries",
+          location: "Kolkata, West Bengal",
+          category: "oleochemicals",
+          tag: "Oleochemicals",
+          title: "Fat Splitter & Fatty Acid Distillation",
+          details:
+            "Process design and engineering for fat splitting and fatty acid distillation.",
+        },
+        {
+          client: "Dr. Acharya Laboratories Ltd.",
+          location: "Ambernath, Maharashtra",
+          category: "distillation",
+          tag: "Batch Distillation",
+          title: "Batch Distillation Plant",
+          details: "Batch distillation system design and engineering services.",
+        },
+        {
+          client: "Piramal Pharma Ltd.",
+          location: "Telangana",
+          category: "reactors",
+          tag: "Loop Reactor",
+          title: "Pharmaceutical Loop Reactor Engineering",
+          details:
+            "Process design and engineering services for pharmaceutical loop reactor systems.",
+        },
+        {
+          client: "BenzoChem Industries Pvt. Ltd.",
+          location: "Malkapur, Maharashtra",
+          category: "distillation",
+          tag: "ZLD Plant",
+          title: "Low Boiler Stripping Column",
+          details:
+            "Engineering of a low-boiler stripping column for a zero-liquid-discharge plant.",
+        },
+        {
+          client: "Metropolitan Eximchem Pvt. Ltd.",
+          location: "Dombivli & Jhagadia",
+          category: "distillation",
+          tag: "Solvent Distillation",
+          title: "Methanol & Cumene Distillation Columns",
+          details:
+            "Engineering and design services for methanol and cumene distillation columns at two locations.",
+        },
+        {
+          client: "Mehta Petro Refineries Ltd.",
+          location: "Palghar & Dahej, Maharashtra/Gujarat",
+          category: "distillation",
+          tag: "Heavy Aromatics",
+          title: "Heavy Aromatics & Hydrocarbon Distillation",
+          details:
+            "Heavy aromatics distillation, hydrocarbon dearomatization, resin plant engineering, and heavy crude distillation.",
+        },
+        {
+          client: "Kumbh Chemicals",
+          location: "Kurkumbh MIDC, Daund",
+          category: "distillation",
+          tag: "Para-Dichlorobenzene",
+          title: "250 TPM Para-Dichlorobenzene Plant",
+          details:
+            "Complete basic and detailed engineering for para-dichlorobenzene manufacture by benzene chlorination.",
+        },
+        {
+          client: "Aastrid Life Sciences Pvt. Ltd.",
+          location: "Mahad, Maharashtra",
+          category: "distillation",
+          tag: "Multipurpose Distillation",
+          title: "Multipurpose Distillation System",
+          details:
+            "Process design and engineering services for a multipurpose distillation system.",
+        },
+        {
+          client: "Speciochem Products Pvt. Ltd.",
+          location: "Tarapur, Maharashtra",
+          category: "distillation",
+          tag: "Solvent Recovery",
+          title: "Ten-Multipurpose Solvent Recovery Systems",
+          details:
+            "Detailed engineering for multiple solvent recovery distillation systems.",
+        },
+        {
+          client: "Convergence Chemicals Pvt. Ltd.",
+          location: "Dahej, Gujarat",
+          category: "reactors",
+          tag: "Pilot Loop Reactor",
+          title: "Pilot Plant Loop Reactor",
+          details:
+            "Process design and engineering services for a pilot plant loop reactor system.",
+        },
+        {
+          client: "Calibre Chemicals Pvt. Ltd.",
+          location: "Sarigam, Gujarat",
+          category: "reactors",
+          tag: "Reaction & Absorption",
+          title: "Bisulfite Reaction, HCl Absorption & Evaporation",
+          details:
+            "Engineering for bisulfite reaction, hydrochloric acid absorption, and continuous evaporation.",
+        },
+        {
+          client: "Kaveri Industries",
+          location: "Bangalore, Karnataka",
+          category: "distillation",
+          tag: "Solvent Recovery",
+          title: "Multipurpose Solvent Recovery Columns",
+          details:
+            "Detailed engineering of multipurpose solvent recovery distillation columns.",
+        },
+        {
+          client: "Aquatech Systems (Asia) Pvt. Ltd.",
+          location: "Pune, Maharashtra",
+          category: "distillation",
+          tag: "Ammonia Stripping",
+          title: "Ammonia Stripper",
+          details:
+            "Process design and engineering services for ammonia stripping systems.",
+        },
+        {
+          client: "CVO Petrochemicals Ltd.",
+          location: "Bangladesh",
+          category: "distillation",
+          tag: "International",
+          title: "Naphtha Treating Unit",
+          details:
+            "Detailed engineering for naphtha treating liquid-liquid extraction columns through Evergreen Technologies.",
+        },
+        {
+          client: "McClelland Engineers Pvt. Ltd.",
+          location: "Mumbai, Maharashtra",
+          category: "distillation",
+          tag: "HCl Absorption",
+          title: "Hydrochloric Acid Absorption System",
+          details:
+            "Process design and engineering services for hydrochloric acid absorption.",
+        },
+        {
+          client: "Heranba Organics Pvt. Ltd.",
+          location: "Sarigam, Gujarat",
+          category: "distillation",
+          tag: "Solvent Recovery",
+          title: "Isobutylene Recovery",
+          details:
+            "Engineering services for isobutylene recovery and associated distillation operations.",
+        },
+        {
+          client: "Symbiotec Pharmalab Pvt. Ltd.",
+          location: "Indore, Madhya Pradesh",
+          category: "distillation",
+          tag: "Pharma Solvent Recovery",
+          title: "Solvent Recovery Columns & LLE System",
+          details:
+            "Multipurpose solvent recovery distillation columns and liquid-liquid extraction system engineering.",
+        },
+        {
+          client: "Sheel Oils Pvt. Ltd.",
+          location: "Gandhidham, Gujarat",
+          category: "oleochemicals",
+          tag: "Fatty Acid Plant",
+          title: "Fat Splitter & Fatty Acid Distillation",
+          details:
+            "Detailed engineering for fat splitting and fatty acid distillation columns.",
+        },
+        {
+          client: "Advance Petrochemical Ltd.",
+          location: "Ahmedabad, Gujarat",
+          category: "distillation",
+          tag: "Ether Solvents",
+          title: "Methyl & Butyl Cellosolve Plant",
+          details:
+            "Reaction and distillation plant engineering for methyl Cellosolve and butyl Cellosolve.",
+        },
+        {
+          client: "Atvi Technologies Pvt. Ltd.",
+          location: "Ambernath, Maharashtra",
+          category: "distillation",
+          tag: "Solvent Recovery",
+          title: "Multipurpose Solvent Recovery Columns",
+          details:
+            "Engineering services for multipurpose solvent recovery distillation systems.",
+        },
+        {
+          client: "Rosari Biotech Ltd.",
+          location: "Pan-India",
+          category: "distillation",
+          tag: "Phenoxy Ethanol",
+          title: "Phenoxy Ethanol Distillation Project",
+          details:
+            "Process design and engineering services for phenoxy ethanol distillation through Evergreen Technologies.",
+        },
+        {
+          client: "ACME Synthetic Chemicals",
+          location: "Tarapur, Maharashtra",
+          category: "distillation",
+          tag: "Fatty Acid",
+          title: "Fatty Acid Distillation",
+          details:
+            "Engineering services for fatty acid distillation operations.",
+        },
+        {
+          client: "Kodarma Chemical Pvt. Ltd.",
+          location: "Koderma, Jharkhand",
+          category: "distillation",
+          tag: "Aromatics Revamp",
+          title: "Benzol, Naphthalene, Naphtha & MTO Columns",
+          details:
+            "Engineering and revamp services for benzol, naphthalene, naphtha, and MTO columns.",
+        },
+        {
+          client: "M.P. Logichem Pvt. Ltd.",
+          location: "Kolkata, West Bengal",
+          category: "distillation",
+          tag: "Aromatics",
+          title: "BTX, Naphthalene, Naphtha & MTO Columns",
+          details:
+            "Engineering services for BTX, naphthalene, naphtha, and MTO distillation systems.",
+        },
+        {
+          client: "Amiyodaya Petrochem Pvt. Ltd.",
+          location: "Vadodara, Gujarat",
+          category: "distillation",
+          tag: "Aromatics & Solvents",
+          title: "Heavy Aromatics & Solvent Recovery Plant",
+          details:
+            "Engineering services for heavy aromatics processing and solvent recovery.",
+        },
+        {
+          client: "Amitex Agro Products Pvt. Ltd.",
+          location: "Rajpur, Madhya Pradesh",
+          category: "oleochemicals",
+          tag: "Oleochemical Plant",
+          title: "Fat Splitter & Glycerin/Fatty Acid Systems",
+          details:
+            "Engineering of fat splitting, glycerin evaporation and distillation, and fatty acid distillation systems.",
+        },
+        {
+          client: "S.S. Chemical",
+          location: "Mahad, Maharashtra",
+          category: "distillation",
+          tag: "Solvent Recovery",
+          title: "Multipurpose Solvent Recovery Columns",
+          details:
+            "Detailed engineering of multipurpose solvent recovery distillation columns.",
+        },
+        {
+          client: "Abhi Chem",
+          location: "Kurkumbh, Maharashtra",
+          category: "distillation",
+          tag: "Solvent Recovery",
+          title: "Multipurpose Solvent Recovery Columns",
+          details:
+            "Detailed engineering of multipurpose solvent recovery distillation columns.",
+        },
       ];
 
       const clientMapLocations = [
@@ -6891,7 +7529,9 @@
       ];
 
       function getClientMapProjects(location) {
-        const searchTerms = location.matchTerms.map((term) => term.toLowerCase());
+        const searchTerms = location.matchTerms.map((term) =>
+          term.toLowerCase(),
+        );
         return projectsData.filter((project) => {
           const projectText =
             `${project.location} ${project.details}`.toLowerCase();
@@ -7114,13 +7754,16 @@
               fillColor: "#64748b",
               fillOpacity: 0.55,
             },
-          ).on("click", () => selectClientMapLocation(location.id, true))
+          )
+            .on("click", () => selectClientMapLocation(location.id, true))
             .addTo(clientWorldMap);
           clientMapMarkers.set(location.id, marker);
         });
 
         selectClientMapLocation("all-projects");
-        if (document.getElementById("page-projects").classList.contains("active")) {
+        if (
+          document.getElementById("page-projects").classList.contains("active")
+        ) {
           requestAnimationFrame(() => {
             clientWorldMap.invalidateSize();
             selectClientMapLocation("all-projects", true);
@@ -7142,6 +7785,148 @@
           }
         });
         renderProjects();
+      }
+
+      const clientLogoItems = [
+        ["image63.jpeg", "3F Industries Ltd."],
+        ["image34.jpeg", "Alchem"],
+        ["image66.jpeg", "Al Bahr Al Arabi Group"],
+        ["image22.jpeg", "Chemithon Engineers"],
+        ["image59.jpeg", "Farmson Basic Drugs"],
+        ["image18.jpeg", "Jayant Agro-Organics"],
+        ["image55.jpeg", "Heranba Organics"],
+        ["image43.jpeg", "The Dharamsi Morarji Chemical Co."],
+        ["image14.jpeg", "Vinati Organics"],
+        ["image42.jpeg", "Gujarat Organic"],
+        ["image54.jpeg", "CF Petrochemical Refinery"],
+        ["image56.jpeg", "Industrial Client"],
+        ["image19.jpeg", "Fresenius Kabi"],
+        ["image62.jpeg", "Trivedi Group"],
+        ["image11.jpeg", "Aarti Industries"],
+        ["image45.jpeg", "Inventys"],
+        ["image16.png", "Privi Speciality Chemicals"],
+        ["image64.jpeg", "Gujarat Fluorochemicals"],
+        ["image39.png", "Naran Lala"],
+        ["image47.jpeg", "Aditya Birla Grasim"],
+        ["image30.jpeg", "Shankar"],
+        ["image33.png", "Evyap"],
+        ["image57.png", "Rossari"],
+        ["image60.jpeg", "Unilever Oleochemicals"],
+        ["image46.png", "Mangalam Organics"],
+        ["image17.jpeg", "Benzo Chem"],
+        ["image28.png", "Kutch Chemical Industries"],
+        ["image12.jpeg", "Resonance Specialties"],
+        ["image13.jpeg", "Godrej Agrovet"],
+        ["image29.jpeg", "Servotech India"],
+        ["image20.png", "Dabur"],
+        ["image32.png", "Sterling Auxiliaries"],
+        ["image50.jpeg", "Acharya Group"],
+        ["image36.jpeg", "Amitex Agro Product"],
+        ["image51.png", "Piramal Pharma"],
+        ["image2.png", "Industrial Client"],
+        ["image3.png", "Sharp"],
+        ["image4.jpeg", "Everest"],
+        ["image31.jpeg", "Prasol Chemicals"],
+        ["image5.jpeg", "Starxochem"],
+        ["image61.jpeg", "Sunshield Chemicals"],
+        ["image37.jpeg", "Aquapharm"],
+        ["image58.png", "Biocon"],
+        ["image35.jpeg", "Sheel Chand Agroils"],
+        ["image53.jpeg", "Mangalam Drugs & Organics"],
+        ["image24.jpeg", "Muez-Hest"],
+        ["image48.jpeg", "Laxmi Organic Industries"],
+        ["image52.jpeg", "Metropolitan Eximchem"],
+        ["image10.jpeg", "Godrej Industries"],
+        ["image26.jpeg", "Pathi Vessels & Systems"],
+        ["image27.jpeg", "Kemrock Industries"],
+        ["image25.png", "Miura"],
+        ["image7.png", "Ipca Laboratories"],
+        ["image41.jpeg", "Sajjan India"],
+        ["image15.png", "Veeral Organics"],
+        ["image49.jpeg", "EcoOils"],
+        ["image44.jpeg", "Satyam Petrochemicals"],
+        ["image38.png", "SRF"],
+        ["image23.jpeg", "Mehta Petro / Mehta Petro Refineries"],
+        ["image8.png", "GNFC"],
+        ["image21.jpeg", "Smoothline"],
+        ["image40.png", "Oriental Aromatics"],
+        ["image6.jpeg", "Aditya Birla Chemicals"],
+        ["image9.jpeg", "Industrial Client"],
+        ["image1.jpeg", "Indal Drug"],
+        ["image65.jpeg", "Mein-Hardt"],
+      ];
+
+      function renderClientLogos() {
+        const grid = document.getElementById("client-logo-grid");
+        if (!grid) return;
+        Array.from(grid.children).forEach((child) => {
+          if (
+            !child.matches(".client-logo-viewport") &&
+            !child.matches(".mt-7")
+          ) {
+            child.remove();
+          }
+        });
+        const trackA = document.getElementById("client-logo-track-a");
+        const trackB = document.getElementById("client-logo-track-b");
+        if (!trackA || !trackB) return;
+
+        trackA.replaceChildren();
+        trackB.replaceChildren();
+
+        const createLogoItem = ([file, name], index) => {
+          const item = document.createElement("div");
+          item.className =
+            "client-logo-item reveal-scale flex min-h-[112px] flex-col items-center justify-center gap-3 rounded-2xl border border-slate-200/80 bg-white px-5 py-5 text-center shadow-sm transition hover:-translate-y-1 hover:border-tts-teal/50 hover:shadow-lg";
+          item.style.transitionDelay = `${(index % 6) * 40}ms`;
+
+          const img = document.createElement("img");
+          img.src = `client-logos/${encodeURIComponent(file)}`;
+          img.alt = `${name} logo`;
+          img.loading = "lazy";
+          img.decoding = "async";
+          img.className =
+            file.endsWith(".png") || file.endsWith(".jpeg")
+              ? "h-12 max-w-36 w-full object-contain"
+              : "object-contain";
+
+          const label = document.createElement("span");
+          label.className =
+            "text-[12px] font-bold leading-tight text-slate-700";
+          label.textContent = name;
+
+          item.append(img, label);
+          return item;
+        };
+
+        const midpoint = Math.ceil(clientLogoItems.length / 2);
+        const firstRow = clientLogoItems.slice(0, midpoint);
+        const secondRow = clientLogoItems.slice(midpoint).reverse();
+
+        [firstRow, secondRow].forEach((items, rowIndex) => {
+          const track = rowIndex === 0 ? trackA : trackB;
+          [...items, ...items].forEach(([file, name], index) => {
+            track.appendChild(createLogoItem([file, name], index));
+          });
+        });
+
+        grid.querySelectorAll("[data-logo-direction]").forEach((button) => {
+          button.addEventListener("click", () => {
+            const direction = Number(button.dataset.logoDirection);
+            [trackA, trackB].forEach((track) => {
+              const cardWidth = 206;
+              const currentOffset = Number(track.dataset.manualOffset || 0);
+              const nextOffset = currentOffset + direction * cardWidth;
+              track.dataset.manualOffset = String(nextOffset);
+              track.style.animation = "none";
+              track.style.transform = `translateX(${nextOffset}px)`;
+            });
+          });
+        });
+
+        if (typeof initScrollAnimations === "function") {
+          initScrollAnimations();
+        }
       }
 
       function renderProjects() {
@@ -7216,9 +8001,9 @@
       const projectGalleryItems = [
         {
           category: "Plant Site",
-          title: "Process Plant",
-          desc: "Night view of a multi-level process structure, access platforms, and site equipment.",
-          alt: "Illuminated multi-level industrial process plant at night",
+          title: "Pine Chemicals Industry, Terpene Chemistry: Camphor plant",
+          desc: "Camphor plant designed for pine chemicals processing and terpene chemistry applications.",
+          alt: "Camphor plant for pine chemicals and terpene chemistry",
           img: "projectGallery/TTS%20site%20photos%20%20(1)-images-0.jpg",
         },
         {
@@ -7230,100 +8015,100 @@
         },
         {
           category: "3D Model",
-          title: "3D Plant Layout with Vessels & Process Structure",
-          desc: "Engineering model illustrating process vessels, elevated structures, and the overall equipment arrangement.",
-          alt: "Three-dimensional plant layout with vessels and process structures",
+          title: "Refinery Plant",
+          desc: "Three-dimensional engineering model of a refinery plant showing process vessels, elevated structures, pipe racks, and equipment arrangements.",
+          alt: "Three-dimensional refinery plant model with process vessels and pipe racks",
           img: "projectGallery/TTS%20site%20photos%20%20(1)-images-2.jpg",
         },
         {
           category: "Process Columns",
-          title: "Vertical Columns in Multi-Level Process Buildings",
-          desc: "Two site views of vertical process columns, building structure, and associated piping.",
-          alt: "Vertical process columns installed within multi-level industrial buildings",
+          title: "Aromatic & Low-Aromatic Solvents Plant",
+          desc: "Process plant for aromatic and low-aromatic solvent production, featuring vertical process columns, structural buildings, and associated piping.",
+          alt: "Aromatic and low-aromatic solvents plant with vertical process columns",
           img: "projectGallery/TTS%20site%20photos%20%20(1)-images-3.jpg",
         },
         {
           category: "Plant Construction",
-          title: "Aerial View of Plant-Site Construction",
-          desc: "Elevated site view showing process structures, a tank farm, and ongoing construction activity.",
-          alt: "Aerial view of an industrial process plant and tank farm under construction",
+          title: "Oleochemical Plant - Fatty Acid, Glyc",
+          desc: "Oleochemical plant for fatty acid and glycerine production, showing process structures, a tank farm, and associated construction activity.",
+          alt: "Oleochemical fatty acid and glycerine plant under construction",
           img: "projectGallery/TTS%20site%20photos%20%20(1)-images-4.jpg",
         },
         {
           category: "Plant Site",
-          title: "Process Structures & Site Equipment",
-          desc: "Two plant views showing process structures, vessels, access platforms, and surrounding facilities.",
-          alt: "Industrial process structures and equipment at a plant site",
+          title: "Merox Unit",
+          desc: "Merox process unit featuring process structures, vessels, access platforms, piping, and associated refinery facilities.",
+          alt: "Merox process unit with vessels, structures, and piping",
           img: "projectGallery/TTS%20site%20photos%20%20(1)-images-5.jpg",
         },
         {
           category: "Process Equipment",
-          title: "Process Building, Columns & Vertical Piping",
-          desc: "Exterior views of a process building with vertical equipment, pipework, and supporting structures.",
-          alt: "Process building with vertical columns and exterior piping",
+          title: "API/OEM Production Plant",
+          desc: "API/OEM production plant featuring process buildings, vertical equipment, external pipework, and supporting structural systems.",
+          alt: "API and OEM production plant with vertical process equipment",
           img: "projectGallery/TTS%20site%20photos%20%20(1)-images-6.jpg",
         },
         {
           category: "Process Equipment",
-          title: "Vertical Process Vessel & Access Structure",
-          desc: "A vertical vessel installed within a steel support frame with platforms, ladders, and connected equipment.",
-          alt: "Vertical industrial process vessel in a steel support structure",
+          title: "Solvent Recovery Plant",
+          desc: "Solvent recovery plant featuring vertical process vessels installed within steel support frames with platforms, ladders, piping, and connected equipment.",
+          alt: "Solvent recovery plant with vertical vessels and steel support structures",
           img: "projectGallery/TTS%20site%20photos%20%20(1)-images-7.jpg",
         },
         {
           category: "Plant Structure",
-          title: "Process Tower & Industrial Steelwork",
-          desc: "Tall process structure with multiple levels of steelwork and equipment at the plant site.",
-          alt: "Tall industrial process tower and surrounding steelwork",
+          title: "Fatty Alcohol Plant",
+          desc: "Fatty alcohol plant featuring tall process structures with multiple levels of steelwork and installed equipment.",
+          alt: "Fatty alcohol plant with tall process structures and steelwork",
           img: "projectGallery/TTS%20site%20photos%20%20(1)-images-8.jpg",
         },
         {
           category: "Plant Overview",
-          title: "Plant Equipment & Facility Views",
-          desc: "A photo collection showing process vessels, interior equipment, cooling equipment, and facility exteriors.",
-          alt: "Collection of industrial plant equipment and facility views",
+          title: "Soya Protien Plant",
+          desc: "Soya protein plant showing process vessels, interior equipment, cooling systems, and facility exteriors.",
+          alt: "Soya protein plant with process vessels and cooling equipment",
           img: "projectGallery/TTS%20site%20photos%20%20(1)-images-9.jpg",
         },
         {
           category: "Process Tower",
-          title: "Elevated Process Unit & Equipment Structure",
-          desc: "Multi-level process equipment arranged within an elevated structural frame.",
-          alt: "Elevated multi-level industrial process equipment structure",
+          title: "Solvent Recovery Plant",
+          desc: "Solvent recovery plant with multi-level process equipment arranged within an elevated structural frame.",
+          alt: "Solvent recovery plant with elevated multi-level process equipment",
           img: "projectGallery/TTS%20site%20photos%20%20(1)-images-10.jpg",
         },
         {
           category: "Process Columns",
-          title: "Process Columns & Supporting Steelwork",
-          desc: "Paired exterior views of vertical process equipment installed among access platforms and structural steel.",
-          alt: "Vertical process columns and supporting steel structures",
+          title: "SRP",
+          desc: "Solvent recovery plant exterior views showing vertical process equipment, access platforms, and supporting structural steel.",
+          alt: "Solvent recovery plant process columns and steel structures",
           img: "projectGallery/TTS%20site%20photos%20%20(1)-images-11.jpg",
         },
         {
           category: "3D Model",
           title: "3D Process Unit & Piping Layout",
-          desc: "Three-dimensional engineering view of an elevated process unit, connected piping, and equipment layout.",
-          alt: "Three-dimensional process unit and piping layout",
+          desc: "Three-dimensional engineering model of the process unit showing elevated equipment, connected piping, pipe racks, and plant layout.",
+          alt: "Three-dimensional process unit and piping layout model",
           img: "projectGallery/TTS%20site%20photos%20%20(1)-images-12.jpg",
         },
         {
           category: "Plant Construction",
           title: "Plant Structure & Equipment Installation",
-          desc: "Construction-stage view of process structures, steelwork, and equipment installation.",
-          alt: "Industrial process plant structure during equipment installation",
+          desc: "Plant construction-stage view showing process structures, structural steelwork, and equipment installation in progress.",
+          alt: "Industrial plant structure and equipment installation under construction",
           img: "projectGallery/TTS%20site%20photos%20%20(1)-images-13.jpg",
         },
         {
           category: "Tank Farm",
-          title: "Process Tower & Storage Tank Area",
-          desc: "Exterior plant view showing a multi-level process tower and an adjacent group of storage tanks.",
-          alt: "Process tower and storage tanks at an industrial site",
+          title: "Fatty Acid Plant (Erucic Acid Plant)",
+          desc: "Fatty acid plant, including the erucic acid process, with a multi-level process tower and adjacent storage tank farm.",
+          alt: "Erucic acid fatty acid plant with process tower and storage tanks",
           img: "projectGallery/TTS%20site%20photos%20%20(1)-images-14.jpg",
         },
         {
           category: "Plant Site",
           title: "Night View of Illuminated Plant Structures",
-          desc: "Illuminated structural steel, elevated platforms, and process equipment during nighttime operation.",
-          alt: "Illuminated process plant structure at night",
+          desc: "Night view of illuminated plant structures, elevated platforms, structural steel, and process equipment.",
+          alt: "Illuminated industrial plant structures and process equipment at night",
           img: "projectGallery/TTS%20site%20photos%20%20(1)-images-15.jpg",
         },
       ];
@@ -7646,6 +8431,7 @@
         );
         navigateTo(initialPage, false);
         renderClientMap();
+        renderClientLogos();
         renderProjects();
         renderGallery();
         initAccessibleTabGroup(
