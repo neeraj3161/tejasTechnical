@@ -307,11 +307,6 @@
         animation-duration: 82s;
       }
 
-      .client-logo-carousel:hover .client-logo-track,
-      .client-logo-viewport:focus-within .client-logo-track {
-        animation-play-state: paused;
-      }
-
       .client-logo-track .client-logo-item {
         width: 190px;
         min-width: 190px;
@@ -1319,7 +1314,7 @@
               <!-- Right Engineering Spec Card -->
               <div class="lg:col-span-5">
                 <div
-                  class="hero-credential-card relative bg-tts-navyLight/90 backdrop-blur-xl border border-sky-400/20 rounded-2xl p-6 sm:p-8 shadow-2xl before:absolute before:left-6 before:right-6 before:-top-px before:h-px before:bg-gradient-to-r before:from-transparent before:via-tts-teal before:to-transparent"
+                  class="hero-credential-card relative bg-slate-950/55 backdrop-blur-sm border border-sky-400/30 rounded-2xl p-6 sm:p-8 shadow-2xl before:absolute before:left-6 before:right-6 before:-top-px before:h-px before:bg-gradient-to-r before:from-transparent before:via-tts-teal before:to-transparent"
                 >
                   <div
                     class="flex items-center justify-between border-b border-slate-700 pb-4 mb-6"
@@ -1344,7 +1339,7 @@
 
                   <div class="grid grid-cols-2 gap-4">
                     <div
-                      class="bg-tts-navy/80 border border-slate-800 p-4 rounded-xl"
+                      class="bg-slate-950/55 border border-slate-300/20 p-4 rounded-xl"
                     >
                       <div
                         class="text-2xl sm:text-3xl font-extrabold text-tts-teal font-mono counter-metric"
@@ -1358,7 +1353,7 @@
                       </div>
                     </div>
                     <div
-                      class="bg-tts-navy/80 border border-slate-800 p-4 rounded-xl"
+                      class="bg-slate-950/55 border border-slate-300/20 p-4 rounded-xl"
                     >
                       <div
                         class="text-2xl sm:text-3xl font-extrabold text-white font-mono counter-metric"
@@ -1372,21 +1367,21 @@
                       </div>
                     </div>
                     <div
-                      class="bg-tts-navy/80 border border-slate-800 p-4 rounded-xl"
+                      class="bg-slate-950/55 border border-slate-300/20 p-4 rounded-xl"
                     >
                       <div
                         class="text-2xl sm:text-3xl font-extrabold text-white font-mono counter-metric"
-                        data-target="30"
+                        data-target="200"
                         data-suffix="+"
                       >
-                        30+
+                        200+
                       </div>
                       <div class="text-xs text-slate-300 font-medium mt-1">
-                        Jet Loop & Gas-Inducing Reactors Engineered
+                        Projects
                       </div>
                     </div>
                     <div
-                      class="bg-tts-navy/80 border border-slate-800 p-4 rounded-xl"
+                      class="bg-slate-950/55 border border-slate-300/20 p-4 rounded-xl"
                     >
                       <div
                         class="text-2xl sm:text-3xl font-extrabold text-tts-teal font-mono counter-metric"
@@ -6155,10 +6150,15 @@
                     <div
                       class="w-10 h-10 rounded-xl bg-tts-tealLight text-tts-teal flex items-center justify-center flex-shrink-0"
                     >
-                      <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+                      <i
+                        class="fa-brands fa-linkedin-in"
+                        aria-hidden="true"
+                      ></i>
                     </div>
                     <div>
-                      <div class="font-bold text-tts-navy">Connect on LinkedIn</div>
+                      <div class="font-bold text-tts-navy">
+                        Connect on LinkedIn
+                      </div>
                       <a
                         href="https://www.linkedin.com/company/tejas-technical-services/home/"
                         target="_blank"
@@ -6520,7 +6520,10 @@
               class="inline-flex items-center gap-2 text-slate-300 transition hover:text-tts-teal"
               aria-label="Connect with Tejas Technical Services on LinkedIn (opens in a new tab)"
             >
-              <i class="fa-brands fa-linkedin-in text-base" aria-hidden="true"></i>
+              <i
+                class="fa-brands fa-linkedin-in text-base"
+                aria-hidden="true"
+              ></i>
               <span>Connect on LinkedIn</span>
             </a>
           </div>
@@ -6875,7 +6878,7 @@
             "Engineered a 100 kg multipurpose pilot plant (Tarapur), 1,000 kg commercial unit (Dombivli), and 2 kL, 4 kL & 10 kL Jet Loop Reactors for nitro-to-amino and double-bond catalytic reductions.",
         },
         {
-          client: "Munters India / Former Norton Chemical (USA)",
+          client: "Munters(Kevin Enterprises)",
           location: "Pan-India & Oman (OMIFCO)",
           category: "distillation",
           tag: "Mass Transfer & Packed Towers",
@@ -8208,10 +8211,10 @@
           img: "projectGallery/TTS%20site%20photos%20%20(1)-images-4.jpg",
         },
         {
-          category: "Plant Site",
-          title: "Merox Unit",
-          desc: "Merox process unit featuring process structures, vessels, access platforms, piping, and associated refinery facilities.",
-          alt: "Merox process unit with vessels, structures, and piping",
+          category: "De-Sulfurization",
+          title: "Merox De-Sulfurization Unit",
+          desc: "Merox de-sulfurization unit featuring process vessels, structures, access platforms, refinery piping, and associated facilities.",
+          alt: "Merox de-sulfurization unit with process vessels, structures, and piping",
           img: "projectGallery/TTS%20site%20photos%20%20(1)-images-5.jpg",
         },
         {
@@ -8584,8 +8587,39 @@
         }
       }
 
+      function enforceSilentVideos() {
+        const muteVideo = (video) => {
+          video.muted = true;
+          video.defaultMuted = true;
+          video.volume = 0;
+          video.addEventListener("volumechange", () => {
+            if (!video.muted || video.volume !== 0) {
+              video.muted = true;
+              video.volume = 0;
+            }
+          });
+        };
+
+        document.querySelectorAll("video").forEach(muteVideo);
+
+        const videoObserver = new MutationObserver((mutations) => {
+          mutations.forEach((mutation) => {
+            mutation.addedNodes.forEach((node) => {
+              if (node.nodeType !== Node.ELEMENT_NODE) return;
+              if (node.matches("video")) muteVideo(node);
+              node.querySelectorAll?.("video").forEach(muteVideo);
+            });
+          });
+        });
+        videoObserver.observe(document.documentElement, {
+          childList: true,
+          subtree: true,
+        });
+      }
+
       // Initialize App on Load
       window.addEventListener("DOMContentLoaded", () => {
+        enforceSilentVideos();
         document.documentElement.classList.add("js-reveal-ready");
         window.addEventListener("scroll", updateBackToTopButton, {
           passive: true,
